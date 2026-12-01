@@ -17,6 +17,14 @@ namespace IDE.Util
 		{
 			var str;
 
+			// Before the version is stripped, which would turn "wasip1" into "wasip", and before the
+			//  "wasm32" architecture returns Wasm, which is the Emscripten platform
+			for (let elem in str.Split('-'))
+			{
+				if ((elem == "wasi") || (elem == "wasip1"))
+					return .Wasi;
+			}
+
 			// Remove version from the end
 			while (!str.IsEmpty)
 			{

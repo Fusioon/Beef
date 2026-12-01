@@ -1227,6 +1227,8 @@ namespace IDE
 		public bool mKeepNativeConsoleOpen;
 		public String mEmscriptenPath = new .() ~ delete _;
 		public bool mEmscriptenPendingInstall;
+		public String mWasiSdkPath = new .() ~ delete _;
+		public String mWasiRuntimePath = new .() ~ delete _;
 		public bool mEnableDevMode;
 		public TutorialsFinished mTutorialsFinished = .();
 		public String mWSLBeefBinPath = new .() ~ delete _;
@@ -1295,7 +1297,11 @@ namespace IDE
 				sd.Add("KeepNativeConsoleOpen", mKeepNativeConsoleOpen);
 			}
 			using (sd.CreateObject("Wasm"))
+			{
 				sd.Add("EmscriptenPath", mEmscriptenPath);
+				sd.ConditionalAdd("WasiSdkPath", mWasiSdkPath);
+				sd.ConditionalAdd("WasiRuntimePath", mWasiRuntimePath);
+			}
 
 			using (sd.CreateObject("RecentFiles"))
 			{
@@ -1429,7 +1435,11 @@ namespace IDE
 				mKeepNativeConsoleOpen = sd.GetBool("KeepNativeConsoleOpen");
 			}
 			using (sd.Open("Wasm"))
+			{
 				sd.Get("EmscriptenPath", mEmscriptenPath);
+				sd.Get("WasiSdkPath", mWasiSdkPath);
+				sd.Get("WasiRuntimePath", mWasiRuntimePath);
+			}
 
 			using (sd.Open("RecentFiles"))
 			{
