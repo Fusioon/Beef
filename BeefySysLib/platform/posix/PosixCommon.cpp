@@ -3,14 +3,18 @@
 #include <stdlib.h>
 #include <errno.h>
 #include <sys/stat.h>
+#ifndef BF_PLATFORM_WASI
 #include <sys/mman.h>
+#endif
 #ifdef BF_PLATFORM_LINUX
 #include <sys/syscall.h>
 #endif
 #ifndef BF_PLATFORM_DARWIN
 #include <sys/sysinfo.h>
 #endif
+#ifndef BF_PLATFORM_WASI
 #include <sys/wait.h>
+#endif
 #include <poll.h>
 #include <wchar.h>
 #include <fcntl.h>
@@ -19,11 +23,16 @@
 #include <link.h>
 #endif
 #include <dirent.h>
+#ifndef BF_PLATFORM_WASI
 #include <syslog.h>
+#endif
 #include <unistd.h>
+#ifndef BF_PLATFORM_WASI
+// wasi-libc has no signals, process spawning or dynamic loading
 #include <signal.h>
 #include <spawn.h>
 #include <dlfcn.h>
+#endif
 #include "../PlatformInterface.h"
 #include "../PlatformHelper.h"
 #include "../../util/CritSect.h"
@@ -375,6 +384,8 @@ static BfpGlobalData* BfpGetGlobalData()
 	return gBfpGlobal;
 }
 
+// WASI has no child processes or signals, so there is nothing to reap
+#ifndef BF_PLATFORM_WASI
 struct BfpGlobalSpawnData
 {
 	static BfpGlobalSpawnData* s_gBfpGlobalSpawnData;
@@ -532,6 +543,7 @@ struct BfpGlobalSpawnData
 };
 
 BfpGlobalSpawnData* BfpGlobalSpawnData::s_gBfpGlobalSpawnData = NULL;
+#endif
 
 
 #ifdef BFP_HAS_BACKTRACE
@@ -599,6 +611,54 @@ typedef void(*CrashInfoFunc)();
 
 static String gCmdLine;
 static String gExePath;
+
+#ifdef BF_PLATFORM_WASI
+
+// WASI has no signals and wasm has no stack walking from inside the module, so there's no crash catcher. A fatal
+//  error prints the crash info and aborts, which traps, and the host prints the wasm backtrace
+static void Crashed()
+{
+	{
+		AutoCrit autoCrit(BfpGetGlobalData()->mSysCritSect);
+
+		String debugDump;
+		debugDump += "**** FATAL APPLICATION ERROR ****\n";
+
+		for (auto func : BfpGetGlobalData()->mCrashInfoFuncs)
+			func();
+
+		if (!BfpGetGlobalData()->mCrashInfo.IsEmpty())
+		{
+			debugDump += BfpGetGlobalData()->mCrashInfo;
+			debugDump += "\n";
+		}
+
+		BFP_ERRPRINTF("%s", debugDump.c_str());
+		fflush(stderr);
+	}
+
+	abort();
+}
+
+BFP_EXPORT void BFP_CALLTYPE BfpSystem_Init(int version, BfpSystemInitFlags flags)
+{
+	BfpGetGlobalData();
+
+	if (version != BFP_VERSION)
+	{
+		BfpSystem_FatalError(StrFormat("Bfp build version '%d' does not match requested version '%d'", BFP_VERSION, version).c_str(), "BFP FATAL ERROR");
+	}
+}
+
+BFP_EXPORT void BFP_CALLTYPE BfpSystem_InitCrashCatcher(BfpSystemInitFlags flags)
+{
+}
+
+BFP_EXPORT void BFP_CALLTYPE BfpSystem_ShutdownCrashCatcher()
+{
+}
+
+#else
 
 typedef struct _Unwind_Context _Unwind_Context;   // opaque
 
@@ -1012,6 +1072,8 @@ BFP_EXPORT void BFP_CALLTYPE BfpSystem_ShutdownCrashCatcher()
     gWantAltSignalStacks = false;
 }
 
+#endif // BF_PLATFORM_WASI
+
 BFP_EXPORT void BFP_CALLTYPE BfpSystem_SetCommandLine(int argc, char** argv)
 {
 #ifdef BF_PLATFORM_DARWIN
@@ -1091,7 +1153,9 @@ void BfpSystem_Shutdown()
         gFileWatchManager = NULL;
     }
 
+#ifndef BF_PLATFORM_WASI
 	BfpGlobalSpawnData::Shutdown();
+#endif
 }
 
 BFP_EXPORT uint32 BFP_CALLTYPE BfpSystem_TickCount()
@@ -1258,11 +1322,16 @@ BFP_EXPORT void BFP_CALLTYPE BfpSystem_CreateGUID(BfpGUID* outGuid)
 
 	uint8* ptr = (uint8*)outGuid;
 
+#ifdef BF_PLATFORM_WASI
+	// Straight from the host's random_get, which also keeps libc++'s random_device out of the module
+	getentropy(ptr, 16);
+#else
 	std::random_device rd;
 	std::mt19937 gen(rd());
 	std::uniform_int_distribution<uint8> dis(0, 255);
 	for (int i = 0; i < 16; i++)
 		ptr[i] = dis(gen);
+#endif
 
 	// variant must be 10xxxxxx
 	ptr[8] &= 0xBF;
@@ -1279,6 +1348,9 @@ BFP_EXPORT void BFP_CALLTYPE BfpSystem_GetComputerName(char* outStr, int* inOutS
 	gethostname(hostName, 1024);
 	TryStringOut(hostName, outStr, inOutStrSize, (BfpResult*)outResult);
 }
+
+// WASI preview1 has no processes, threads or dynamic libraries; platform/wasi/WasiCommon.cpp implements this section for it
+#ifndef BF_PLATFORM_WASI
 
 // BfpProcess
 
@@ -2787,6 +2859,8 @@ BFP_EXPORT void* BFP_CALLTYPE BfpDynLib_GetProcAddress(BfpDynLib* lib, const cha
     return dlsym((void*)lib, name);
 }
 
+#endif // BF_PLATFORM_WASI
+
 BFP_EXPORT void BFP_CALLTYPE BfpDirectory_Create(const char* path, BfpFileResult* outResult)
 {
     if (mkdir(path, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) != 0)
@@ -2906,6 +2980,11 @@ BFP_EXPORT BfpFile* BFP_CALLTYPE BfpFile_Create(const char* inName, BfpFileCreat
 
 		if ((createFlags & BfpFileCreateFlag_Pipe) != 0)
 		{
+#ifdef BF_PLATFORM_WASI
+			// WASI has no named pipes
+			OUTRESULT(BfpFileResult_UnknownError);
+			return -1;
+#else
 #ifdef BF_PLATFORM_ANDROID
 			// Android has no /tmp: a pipe goes in the temp folder (TMPDIR, which an app sets to its
 			// cache and adb's shell to /data/local/tmp), else /data/local/tmp.
@@ -2937,6 +3016,7 @@ BFP_EXPORT BfpFile* BFP_CALLTYPE BfpFile_Create(const char* inName, BfpFileCreat
 					return -1;
 				}
 			}
+#endif
 		}
 		else
 		{
@@ -3260,6 +3340,8 @@ BFP_EXPORT BfpFileAttributes BFP_CALLTYPE BfpFile_GetAttributes(const char* path
 	if (S_ISLNK(fileStat.st_mode))
 		attributes = (BfpFileAttributes)(attributes | BfpFileAttribute_SymLink);
 
+	// WASI preview1 has no users or permission bits, so there is no readonly to report
+#ifndef BF_PLATFORM_WASI
 	// Check file uid, gid and determine if it is readonly for current user
 	const bool userReadonly = (fileStat.st_mode & (S_IRUSR | S_IWUSR)) == S_IRUSR;
 	const bool groupReadonly = (fileStat.st_mode & (S_IRGRP | S_IWGRP)) == S_IRGRP;
@@ -3312,6 +3394,7 @@ BFP_EXPORT BfpFileAttributes BFP_CALLTYPE BfpFile_GetAttributes(const char* path
 			}
 		}
 	}
+#endif
 
 	const bool isBlock = (S_ISCHR(fileStat.st_mode) || S_ISBLK(fileStat.st_mode) || S_ISFIFO(fileStat.st_mode) || S_ISSOCK(fileStat.st_mode));
 
@@ -3602,7 +3685,14 @@ BFP_EXPORT void BFP_CALLTYPE BfpFile_GetTempFileName(char* outName, int* inOutNa
 
     Beefy::HashContext ctx;
     ctx.Mixin(uniqueIdx);
+#ifdef BF_PLATFORM_WASI
+    // No process ID to tell this process's names from another's
+    uint64 entropy = 0;
+    getentropy(&entropy, sizeof(entropy));
+    ctx.Mixin(entropy);
+#else
     ctx.Mixin(getpid());
+#endif
     ctx.Mixin(Beefy::BFGetTickCountMicro());
 
     uint64 hash = ctx.Finish64();
@@ -3941,8 +4031,10 @@ BFP_EXPORT BfpFileAttributes BFP_CALLTYPE BfpFindFileData_GetFileAttributes(BfpF
         flags = (BfpFileAttributes)(flags | BfpFileAttribute_Normal);
     else if (!S_ISLNK(findData->mStat.st_mode))
         flags = (BfpFileAttributes)(flags | BfpFileAttribute_Device);
+#ifndef BF_PLATFORM_WASI // No permission bits
     if ((findData->mStat.st_mode & S_IRUSR) == 0)
         flags = (BfpFileAttributes)(flags | BfpFileAttribute_ReadOnly);
+#endif
     return flags;
 }
 

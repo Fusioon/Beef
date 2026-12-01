@@ -210,6 +210,13 @@ void Thread::StartInternal()
 	internalThread->mThreadHandle = BfpThread_Create(CStartProc, (void*)this, GetMaxStackSize(), (BfpThreadCreateFlags)(BfpThreadCreateFlag_StackSizeReserve), &internalThread->mThreadId);
 	SetInternalThread(internalThread);
 #endif
+
+#ifdef BF_PLATFORM_WASI
+	// WASI preview1 can't create threads. Failing here, rather than treating the thread as already
+	//  finished, keeps a program that depends on the thread's work from silently going wrong
+	if (internalThread->mThreadHandle == NULL)
+		BF_FATAL("Threads are not supported on WASI 0.1 (wasm32-wasip1): Thread.Start cannot create a thread");
+#endif
 }
 
 void Thread::RequestExitNotify()
