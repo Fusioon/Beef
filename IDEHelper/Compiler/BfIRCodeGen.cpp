@@ -6660,6 +6660,17 @@ bool BfIRCodeGen::WriteObjectFile(const StringImpl& outFileName)
 
 	PM.add(new llvm::TargetLibraryInfoWrapperPass(TLII));
 
+	if (theTriple.isWasm())
+	{
+		// wasm has no DLL storage class: wasm-export-name exports [Export] methods, and keeps them. Set here, so it
+		//  carries the function's final name
+		for (auto& func : *mLLVMModule)
+		{
+			if ((func.hasDLLExportStorageClass()) && (!func.isDeclaration()) && (!func.hasLocalLinkage()))
+				func.addFnAttr("wasm-export-name", func.getName());
+		}
+	}
+
 	// Add the target data from the target machine, if it exists, or the module.
 	//PM.add(new DataLayoutPass());
 	RunOptimizationPipeline(theTriple);
