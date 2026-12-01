@@ -32,7 +32,7 @@ namespace System
 	[CRepr]
 	struct VarArgs
 	{
-#if BF_PLATFORM_WINDOWS || BF_PLATFORM_WASM || (BF_PLATFORM_MACOS && BF_MACHINE_AARCH64)
+#if BF_PLATFORM_WINDOWS || BF_MACHINE_WASM32 || BF_MACHINE_WASM64 || (BF_PLATFORM_MACOS && BF_MACHINE_AARCH64)
 		void* mVAList;
 #else
 		int[5] mVAList; // Conservative size for va_list
@@ -67,7 +67,7 @@ namespace System
 
 		public void* ToVAList() mut
 		{
-#if BF_PLATFORM_WINDOWS || BF_PLATFORM_WASM || (BF_PLATFORM_MACOS && BF_MACHINE_AARCH64)
+#if BF_PLATFORM_WINDOWS || BF_MACHINE_WASM32 || BF_MACHINE_WASM64 || (BF_PLATFORM_MACOS && BF_MACHINE_AARCH64)
 			return mVAList;
 #else
 			return &mVAList;
@@ -126,10 +126,14 @@ namespace System
 		[Intrinsic("returnaddress")]
 		public static extern void* GetReturnAddress(int32 level = 0);
 
-#if BF_PLATFORM_WASM
+#if BF_PLATFORM_WASM || BF_PLATFORM_WASI
+		// The module runs its own tests: an Emscripten module runs in a browser and a WASI one under a
+		//  WASI runtime, and neither can reach the test manager's pipe the runtime's runner uses
 		static int32 sTestIdx;
 		static int32 sRanTestCount;
 		static int32 sErrorCount;
+		static int32 sFailedCount;
+		static bool sIncludeIgnored;
 		class TestEntry
 		{
 			public String mName ~ delete _;
@@ -144,14 +148,38 @@ namespace System
 		}
 		static List<TestEntry> sTestEntries ~ DeleteContainerAndItems!(_);
 
+		static void Test_Output(StringView str)
+		{
+#if BF_PLATFORM_WASI
+			Console.Write(str);
+#else
+			Debug.Write(str);
+#endif
+		}
+
+		static void Test_OutputLine(StringView str)
+		{
+#if BF_PLATFORM_WASI
+			Console.WriteLine(str);
+#else
+			Debug.WriteLine(str);
+#endif
+		}
+
 		[CallingConvention(.Cdecl), LinkName("Test_Init_Wasm")]
 		static void Test_Init(char8* testData)
 		{
 			sTestEntries = new .();
 
+#if BF_PLATFORM_WASI && !BF_RUNTIME_DISABLE
+			sIncludeIgnored = StringView(GetCommandLineArgs()).Contains("--include-ignored");
+#endif
+
 			for (var cmd in StringView(testData).Split('\n'))
 			{
 				List<StringView> cmdParts = scope .(cmd.Split('\t'));
+				if (cmdParts.Count < 5)
+					continue;
 				let attribs = cmdParts[1];
 
 				TestEntry testEntry = new TestEntry();
@@ -182,13 +210,22 @@ namespace System
 		static void Test_Error(char8* error)
 		{
 			sErrorCount++;
-			Debug.WriteLine(scope $"TEST ERROR: {StringView(error)}");
+			if ((sTestIdx > 0) && (sTestIdx <= sTestEntries.Count))
+			{
+				var testEntry = sTestEntries[sTestIdx - 1];
+				if (!testEntry.mFailed)
+				{
+					testEntry.mFailed = true;
+					sFailedCount++;
+				}
+			}
+			Test_OutputLine(scope $"ERROR: Test failed. {StringView(error)}");
 		}
 
 		[CallingConvention(.Cdecl), LinkName("Test_Write_Wasm")]
 		static void Test_Write(char8* str)
 		{
-			Debug.Write(StringView(str));
+			Test_Output(StringView(str));
 		}
 
 		[CallingConvention(.Cdecl), LinkName("Test_Query_Wasm")]
@@ -197,13 +234,21 @@ namespace System
 			while (sTestIdx < sTestEntries.Count)
 			{
 				var testEntry = sTestEntries[sTestIdx];
-				if ((testEntry.mIgnore) || (testEntry.mShouldFail))
+				// A failing test can end the process, so one expected to fail is not run here
+				if (((testEntry.mIgnore) && (!sIncludeIgnored)) || (testEntry.mShouldFail))
 				{
+#if BF_PLATFORM_WASI
+					if (testEntry.mShouldFail)
+						Test_OutputLine(scope $"Test skipped, ShouldFail tests are not run on this platform: {testEntry.mName}");
+					else
+						Test_OutputLine(scope $"Test Ignored: {testEntry.mName}");
+#endif
 					sTestIdx++;
 					continue;
 				}
 
-				Debug.WriteLine($"Test '{testEntry.mName}'");
+				Test_OutputLine(scope $"Test '{testEntry.mName}'");
+				testEntry.mExecuted = true;
 				break;
 			}
 
@@ -212,17 +257,27 @@ namespace System
 		}
 
 		[CallingConvention(.Cdecl), LinkName("Test_Finish_Wasm")]
+#if BF_PLATFORM_WASI
+		static int32 Test_Finish()
+#else
 		static void Test_Finish()
+#endif
 		{
 			sRanTestCount--;
 
-			String completeStr = scope $"Completed {sRanTestCount} of {sTestEntries.Count} tests.'";
-			Debug.WriteLine(completeStr);
+			Test_OutputLine(scope $"Completed {sRanTestCount} of {sTestEntries.Count} tests");
+#if BF_PLATFORM_WASI
+			if (sFailedCount > 0)
+				Test_OutputLine(scope $"ERROR: Failed {sFailedCount} test{((sFailedCount != 1) ? "s" : "")}");
+			// The compiler returns this from main, so a failed test fails the process
+			return (sFailedCount > 0) ? 1 : 0;
+#else
 			if (sErrorCount > 0)
 			{
 				String failStr = scope $"ERROR: Failed {sErrorCount} test{((sErrorCount != 1) ? "s" : "")}";
-				Debug.WriteLine(failStr);
+				Test_OutputLine(failStr);
 			}
+#endif
 		}
 #else
 		[CallingConvention(.Cdecl)]

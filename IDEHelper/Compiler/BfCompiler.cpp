@@ -1135,9 +1135,15 @@ void BfCompiler::EmitTestMethod(BfVDataModule* bfModule, Array<TestMethod>& test
 	bfModule->mBfIRBuilder->SetInsertPoint(testEndBlock);
 
 	irArgs.clear();
-	bfModule->mBfIRBuilder->CreateCall(testFinishMethod.mFunc, irArgs);
+	auto finishResult = bfModule->mBfIRBuilder->CreateCall(testFinishMethod.mFunc, irArgs);
 
-	retValue = bfModule->mBfIRBuilder->CreateConst(BfTypeCode_Int32, 0);
+	// A Test_Finish that returns a value is a test runner inside the module (WASI), and its result
+	//  is the process exit code. The runtime's runner reports to the test manager instead
+	BfType* finishReturnType = (testFinishMethod.mMethodInstance != NULL) ? testFinishMethod.mMethodInstance->mReturnType : NULL;
+	if ((finishReturnType != NULL) && (finishReturnType->IsInteger()))
+		retValue = bfModule->mBfIRBuilder->CreateNumericCast(finishResult, finishReturnType->IsSigned(), BfTypeCode_Int32);
+	else
+		retValue = bfModule->mBfIRBuilder->CreateConst(BfTypeCode_Int32, 0);
 }
 
 void BfCompiler::CreateVData(BfVDataModule* bfModule)
@@ -1659,7 +1665,7 @@ void BfCompiler::CreateVData(BfVDataModule* bfModule)
 
 		if ((module->mHasForceLinkMarker) &&
 			((!isHotCompile) || (module->mHadHotObjectWrites)) &&
-			(mOptions.mPlatformType != BfPlatformType_Wasm))
+			(mOptions.mMachineType != BfMachineType_Wasm32) && (mOptions.mMachineType != BfMachineType_Wasm64))
 			forceLinkValues.Add(bfModule->CreateForceLinkMarker(module, NULL));
 	}		
 
@@ -1927,7 +1933,10 @@ void BfCompiler::CreateVData(BfVDataModule* bfModule)
 			paramTypes.push_back(int32Type);
 			paramTypes.push_back(nullPtrType);
 			mainFuncType = bfModule->mBfIRBuilder->CreateFunctionType(int32Type, paramTypes, false);
-            mainFunc = bfModule->mBfIRBuilder->CreateFunction(mainFuncType, BfIRLinkageType_External, "main");
+			// wasi-libc's _start reaches main through __main_void, which calls __main_argc_argv: the
+			//  name clang gives main(int, char**) on WASI. A function named "main" is never called there
+			String mainName = (mOptions.mPlatformType == BfPlatformType_Wasi) ? "__main_argc_argv" : "main";
+            mainFunc = bfModule->mBfIRBuilder->CreateFunction(mainFuncType, BfIRLinkageType_External, mainName);
 			bfModule->SetupIRMethod(NULL, mainFunc, false);
 		}
 		else if (isDllMain)
@@ -11285,6 +11294,14 @@ BF_EXPORT const char* BF_CALLTYPE BfCompiler_HotResolve_Finish(BfCompiler* bfCom
 
 static BfPlatformType GetPlatform(StringView str)
 {
+	// Before the version is stripped, which would turn "wasip1" into "wasip", and before the
+	//  "wasm32" architecture returns Wasm, which is the Emscripten platform
+	for (auto elem : str.Split('-'))
+	{
+		if ((elem == "wasi") || (elem == "wasip1"))
+			return BfPlatformType_Wasi;
+	}
+
 	while (!str.IsEmpty())
 	{
 		char c = str[str.mLength - 1];

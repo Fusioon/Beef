@@ -2067,7 +2067,11 @@ void BfIRCodeGen::InitTarget()
 	else if (mCodeGenOptions.mOptLevel == BfOptLevel_O3)
 		optLvl = llvm::CodeGenOptLevel::Aggressive;
 
-	if (theTriple.isWasm())
+	// WASI 0.1 is single-threaded with unshared memory. Without +atomics LLVM lowers atomic ops
+	//  to plain ones and thread-locals to globals, so no runtime has to support threads
+	if (theTriple.isOSWASI())
+		featuresStr = "+bulk-memory,+mutable-globals,+sign-ext";
+	else if (theTriple.isWasm())
 		featuresStr = "+atomics,+bulk-memory,+mutable-globals,+sign-ext";
 	else if (theTriple.isX86())
 		featuresStr = GetTargetFeatures(mCodeGenOptions.mSIMDSetting, mCodeGenOptions.mFMASetting);
