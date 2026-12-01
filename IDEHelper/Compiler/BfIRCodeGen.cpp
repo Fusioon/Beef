@@ -6661,6 +6661,19 @@ bool BfIRCodeGen::WriteObjectFile(const StringImpl& outFileName)
 
 	PM.add(new llvm::TargetLibraryInfoWrapperPass(TLII));
 
+	if (theTriple.isWasm())
+	{
+		// A wasm object has no DLL storage class, so an [Export] method would otherwise only reach the
+		//  module's export table through a linker flag naming it. This attribute makes the linker
+		//  export the function, and keep it, by itself. It's set here rather than when the method is
+		//  declared so that it carries the name the function ends up with
+		for (auto& func : *mLLVMModule)
+		{
+			if ((func.hasDLLExportStorageClass()) && (!func.isDeclaration()) && (!func.hasLocalLinkage()))
+				func.addFnAttr("wasm-export-name", func.getName());
+		}
+	}
+
 	// Add the target data from the target machine, if it exists, or the module.
 	//PM.add(new DataLayoutPass());
 	RunOptimizationPipeline(theTriple);
