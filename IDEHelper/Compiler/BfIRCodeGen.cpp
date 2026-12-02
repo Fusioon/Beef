@@ -5128,6 +5128,15 @@ void BfIRCodeGen::HandleNextCmd()
 			((llvm::Function*)func)->setLinkage(LLVMMapLinkageType(linkageType));
 		}
 		break;
+	case BfIRCmd_Func_SetWasmImport:
+		{
+			CMD_PARAM(llvm::Function*, func);
+			CMD_PARAM(String, moduleName);
+			CMD_PARAM(String, importName);
+			func->addFnAttr("wasm-import-module", moduleName.c_str());
+			func->addFnAttr("wasm-import-name", importName.c_str());
+		}
+		break;
 	case BfIRCmd_SaveDebugLocation:
 		{
 			mSavedDebugLocs.push_back(mIRBuilder->getCurrentDebugLocation());
