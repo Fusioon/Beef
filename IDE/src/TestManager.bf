@@ -47,6 +47,9 @@ namespace IDE
 			public String mWorkingDir ~ delete _;
 			public NamedPipe mPipeServer ~ delete _;
 			public int32 mCurTestIdx = -1;
+			// From the module's last ":TestRun" line; empty outside of a test
+			public String mResumeState = new .() ~ delete _;
+			public String mResumeMessage = new .() ~ delete _;
 		}
 
 		public bool mIsDone;
@@ -203,6 +206,55 @@ namespace IDE
 			}
 		}
 
+		// The ":TestRun" lines of a module run with --test-managed (see Test_Query in corlib's Internal.bf). One may follow
+		//  unfinished test output, so it's looked for anywhere in the line
+		static bool ParseTestRunLine(StringView line, out int lineStart, String outState, String outMessage)
+		{
+			const String cPrefix = ":TestRun";
+
+			lineStart = -1;
+			int checkIdx = 0;
+			while (true)
+			{
+				int idx = line.IndexOf(cPrefix, checkIdx);
+				if (idx == -1)
+					return false;
+				checkIdx = idx + 1;
+
+				StringView content = line.Substring(idx + cPrefix.Length);
+				if (content.IsEmpty)
+				{
+					lineStart = idx;
+					return true;
+				}
+				if (content[0] != '\t')
+					continue;
+				content.RemoveFromStart(1);
+
+				// No message when the module reported the result itself
+				int stateEnd = content.IndexOf('\t');
+				if (stateEnd == -1)
+					stateEnd = content.Length;
+				StringView state = content.Substring(0, stateEnd);
+				int32 partCount = 0;
+				bool isValid = true;
+				for (var part in state.Split(':'))
+				{
+					partCount++;
+					if (int32.Parse(part) case .Err)
+						isValid = false;
+				}
+				if ((!isValid) || (partCount != 3))
+					continue;
+
+				lineStart = idx;
+				outState.Append(state);
+				if (stateEnd < content.Length)
+					outMessage.Append(content.Substring(stateEnd + 1));
+				return true;
+			}
+		}
+
 		void ForwardOutputProc(TestInstance testInstance, bool isError)
 		{
 			FileStream fileStream = scope FileStream();
@@ -219,12 +271,32 @@ namespace IDE
 			StreamReader streamReader = scope StreamReader(fileStream, null, false, 4096);
 
 			String buffer = scope String();
+			String resumeState = scope String();
+			String resumeMessage = scope String();
 			while (true)
 			{
 				buffer.Clear();
 				if (streamReader.ReadLine(buffer) case .Err)
 					break;
 				buffer.TrimEnd();
+
+				if (!isError)
+				{
+					resumeState.Clear();
+					resumeMessage.Clear();
+					if (ParseTestRunLine(buffer, let lineStart, resumeState, resumeMessage))
+					{
+						using (mMonitor.Enter())
+						{
+							testInstance.mResumeState.Set(resumeState);
+							testInstance.mResumeMessage.Set(resumeMessage);
+						}
+						if (lineStart == 0)
+							continue;
+						buffer.RemoveToEnd(lineStart);
+					}
+				}
+
 				QueueOutputLine((StringView)buffer);
 			}
 		}
@@ -233,50 +305,99 @@ namespace IDE
 		{
 			var curProjectInfo = GetCurProjectInfo();
 
-			var startInfo = scope ProcessStartInfo();
-			startInfo.CreateNoWindow = true;
-			startInfo.UseShellExecute = false;
-			startInfo.RedirectStandardOutput = true;
-			startInfo.RedirectStandardError = true;
-			startInfo.SetFileName(testInstance.mLaunchPath);
-			startInfo.SetArguments(testInstance.mArgs);
-			startInfo.SetWorkingDirectory(curProjectInfo.mWorkingDir);
-			testInstance.mProcess = new SpawnedProcess();
-			if (testInstance.mProcess.Start(startInfo) case .Err)
-			{
-				TestFailed();
-				QueueOutputLine("ERROR: Failed execute '{0}'", testInstance.mLaunchPath);
-				return;
-			}
+			// A test that ends the module, by a fatal error or a trap, is followed by a new instance for the rest
+			String resumeState = scope .();
+			int32 resumeTestIdx = -1;
 
-			testInstance.mErrorThread = new Thread(new () => { ForwardOutputProc(testInstance, true); });
-			testInstance.mErrorThread.Start(false);
-			testInstance.mOutputThread = new Thread(new () => { ForwardOutputProc(testInstance, false); });
-			testInstance.mOutputThread.Start(false);
-
-			bool killed = false;
-			while (!testInstance.mProcess.WaitFor(20))
+			while (true)
 			{
-				if ((mWantsStop) && (!killed))
+				String args = scope .(testInstance.mArgs);
+				if (!resumeState.IsEmpty)
+					args.Append(" --test-resume=", resumeState);
+
+				var startInfo = scope ProcessStartInfo();
+				startInfo.CreateNoWindow = true;
+				startInfo.UseShellExecute = false;
+				startInfo.RedirectStandardOutput = true;
+				startInfo.RedirectStandardError = true;
+				startInfo.SetFileName(testInstance.mLaunchPath);
+				startInfo.SetArguments(args);
+				startInfo.SetWorkingDirectory(curProjectInfo.mWorkingDir);
+				testInstance.mProcess = new SpawnedProcess();
+				if (testInstance.mProcess.Start(startInfo) case .Err)
 				{
-					testInstance.mProcess.Kill();
-					killed = true;
+					TestFailed();
+					QueueOutputLine("ERROR: Failed execute '{0}'", testInstance.mLaunchPath);
+					return;
 				}
-			}
-			int exitCode = testInstance.mProcess.ExitCode;
 
-			// The process is gone, so the readers are just finishing their last reads
-			testInstance.mErrorThread.Join(2000);
-			testInstance.mOutputThread.Join(2000);
+				testInstance.mErrorThread = new Thread(new () => { ForwardOutputProc(testInstance, true); });
+				testInstance.mErrorThread.Start(false);
+				testInstance.mOutputThread = new Thread(new () => { ForwardOutputProc(testInstance, false); });
+				testInstance.mOutputThread.Start(false);
 
-			if (mWantsStop)
-			{
-				QueueOutputLine("Tests aborted");
-			}
-			else if (exitCode != 0)
-			{
-				QueueOutputLine("ERROR: Test process exited with error code: {0}", exitCode);
-				TestFailed();
+				bool killed = false;
+				while (!testInstance.mProcess.WaitFor(20))
+				{
+					if ((mWantsStop) && (!killed))
+					{
+						testInstance.mProcess.Kill();
+						killed = true;
+					}
+				}
+				int exitCode = testInstance.mProcess.ExitCode;
+
+				// The process is gone, so the readers are just finishing their last reads
+				bool readersDone = testInstance.mErrorThread.Join(2000);
+				readersDone &= testInstance.mOutputThread.Join(2000);
+
+				if (mWantsStop)
+				{
+					QueueOutputLine("Tests aborted");
+					return;
+				}
+
+				String resumeMessage = scope .();
+				resumeState.Clear();
+				using (mMonitor.Enter())
+				{
+					resumeState.Set(testInstance.mResumeState);
+					resumeMessage.Set(testInstance.mResumeMessage);
+					testInstance.mResumeState.Clear();
+					testInstance.mResumeMessage.Clear();
+				}
+
+				// Each instance has to get further than the one before it
+				int32 nextTestIdx = -1;
+				if (readersDone)
+				{
+					for (var part in resumeState.Split(':'))
+					{
+						if (int32.Parse(part) case .Ok(let testIdx))
+							nextTestIdx = testIdx;
+						break;
+					}
+				}
+
+				if (nextTestIdx > resumeTestIdx)
+				{
+					// It ended during a test
+					if (!resumeMessage.IsEmpty)
+						QueueOutputLine((StringView)resumeMessage);
+					resumeTestIdx = nextTestIdx;
+
+					DeleteAndNullify!(testInstance.mErrorThread);
+					DeleteAndNullify!(testInstance.mOutputThread);
+					DeleteAndNullify!(testInstance.mProcess);
+					continue;
+				}
+
+				if (exitCode != 0)
+				{
+					QueueOutputLine("ERROR: Test process exited with error code: {0}", exitCode);
+					TestFailed();
+				}
+				return;
 			}
 		}
 
@@ -787,8 +908,10 @@ namespace IDE
 				{
 					mTestInstance.mLaunchPath = new String(curProjectInfo.mTestExePath);
 					mTestInstance.mArgs = new String();
+					// For the ":TestRun" lines
+					mTestInstance.mArgs.Append("--test-managed");
 					if (mIncludeIgnored)
-						mTestInstance.mArgs.Append("--include-ignored");
+						mTestInstance.mArgs.Append(" --include-ignored");
 					mTestInstance.mWorkingDir = new String(curProjectInfo.mWorkingDir);
 					if (!gApp.GetWasiLaunch(mTestInstance.mLaunchPath, mTestInstance.mArgs))
 					{

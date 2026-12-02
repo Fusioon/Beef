@@ -147,6 +147,106 @@ namespace System
 		}
 		static List<TestEntry> sTestEntries ~ DeleteContainerAndItems!(_);
 
+#if BF_PLATFORM_WASI
+		// A fatal error or trap ends the module, so the tests after it run in a new instance, passed --test-resume=<state>.
+		//  With --test-managed (BeefBuild, IDE), ":TestRun\t<state>\t<message>" precedes each test: the state, and the result
+		//  to report, if the module ends in it. A bare ":TestRun" follows the last test
+		const String cTestResumeArg = "--test-resume=";
+		static bool sTestManaged;
+		static TestEntry sCurTestEntry;
+
+		static void Test_GetResumeState(int32 failedCount, String outState)
+		{
+			outState.AppendF($"{sTestIdx}:{sRanTestCount}:{failedCount}");
+		}
+
+		// The test that just returned to the runner
+		static void Test_Finished()
+		{
+			let testEntry = sCurTestEntry;
+			if (testEntry == null)
+				return;
+			sCurTestEntry = null;
+
+			if (!testEntry.mShouldFail)
+				return;
+			if (testEntry.mFailed)
+			{
+				Test_OutputLine(scope $"Test expectedly failed: {testEntry.mName}");
+			}
+			else
+			{
+				sFailedCount++;
+				Test_OutputLine(scope $"ERROR: Test should have failed but didn't: '{testEntry.mName}' defined at line {testEntry.mLine + 1}:{testEntry.mColumn + 1} in {testEntry.mFilePath}");
+			}
+		}
+
+		// A fatal error in a test; outside of one it is left to the runtime
+		static void Test_Fatal(char8* error)
+		{
+			let testEntry = sCurTestEntry;
+			if (testEntry == null)
+				return;
+			sCurTestEntry = null;
+
+			if (testEntry.mShouldFail)
+			{
+				Test_OutputLine(scope $"Test expectedly failed: {testEntry.mName}");
+			}
+			else
+			{
+				if (!testEntry.mFailed)
+				{
+					testEntry.mFailed = true;
+					sFailedCount++;
+				}
+				Test_OutputLine(scope $"ERROR: Test failed. {StringView(error)}");
+			}
+
+			String resumeState = scope .();
+			Test_GetResumeState(sFailedCount, resumeState);
+			if (sTestManaged)
+			{
+				Test_OutputLine(scope $":TestRun\t{resumeState}\t");
+				Environment.Exit(1);
+			}
+
+			if (sTestIdx >= sTestEntries.Count)
+				Environment.Exit(Test_Finish());
+			Test_OutputLine(scope $"Tests stopped by a fatal error. Run the module again with {cTestResumeArg}{resumeState} for the remaining tests");
+			Environment.Exit(1);
+		}
+
+		static void Test_ParseArgs()
+		{
+#if !BF_RUNTIME_DISABLE
+			for (var arg in StringView(GetCommandLineArgs()).Split(' ', StringSplitOptions.RemoveEmptyEntries))
+			{
+				if (arg == "--include-ignored")
+					sIncludeIgnored = true;
+				else if (arg == "--test-managed")
+					sTestManaged = true;
+				else if (arg.StartsWith(cTestResumeArg))
+				{
+					// The results of the earlier instances
+					List<StringView> stateParts = scope .(arg.Substring(cTestResumeArg.Length).Split(':'));
+					if ((stateParts.Count == 3) && (int32.Parse(stateParts[0]) case .Ok(let testIdx)) &&
+						(int32.Parse(stateParts[1]) case .Ok(let ranTestCount)) && (int32.Parse(stateParts[2]) case .Ok(let failedCount)))
+					{
+						sTestIdx = Math.Clamp(testIdx, 0, (int32)sTestEntries.Count);
+						sRanTestCount = ranTestCount;
+						sFailedCount = failedCount;
+					}
+					else
+						Runtime.FatalError(scope $"Invalid test argument '{arg}'");
+				}
+			}
+
+			Runtime.[Friend]sTestFatalError = => Test_Fatal;
+#endif
+		}
+#endif
+
 		static void Test_Output(StringView str)
 		{
 #if BF_PLATFORM_WASI
@@ -169,10 +269,6 @@ namespace System
 		static void Test_Init(char8* testData)
 		{
 			sTestEntries = new .();
-
-#if BF_PLATFORM_WASI && !BF_RUNTIME_DISABLE
-			sIncludeIgnored = StringView(GetCommandLineArgs()).Contains("--include-ignored");
-#endif
 
 			for (var cmd in StringView(testData).Split('\n'))
 			{
@@ -203,11 +299,24 @@ namespace System
 				}
 				sTestEntries.Add(testEntry);
 			}
+
+#if BF_PLATFORM_WASI
+			Test_ParseArgs();
+#endif
 		}
 
 		[CallingConvention(.Cdecl), LinkName("Test_Error_Wasm")]
 		static void Test_Error(char8* error)
 		{
+#if BF_PLATFORM_WASI
+			// The failure a ShouldFail test is there for
+			if ((sCurTestEntry != null) && (sCurTestEntry.mShouldFail))
+			{
+				sCurTestEntry.mFailed = true;
+				return;
+			}
+#endif
+
 			sErrorCount++;
 			if ((sTestIdx > 0) && (sTestIdx <= sTestEntries.Count))
 			{
@@ -230,29 +339,55 @@ namespace System
 		[CallingConvention(.Cdecl), LinkName("Test_Query_Wasm")]
 		static int32 Test_Query()
 		{
+#if BF_PLATFORM_WASI
+			Test_Finished();
+#endif
+
 			while (sTestIdx < sTestEntries.Count)
 			{
 				var testEntry = sTestEntries[sTestIdx];
-				// A failing test can end the process, so one expected to fail is not run here
-				if (((testEntry.mIgnore) && (!sIncludeIgnored)) || (testEntry.mShouldFail))
-				{
 #if BF_PLATFORM_WASI
-					if (testEntry.mShouldFail)
-						Test_OutputLine(scope $"Test skipped, ShouldFail tests are not run on this platform: {testEntry.mName}");
-					else
-						Test_OutputLine(scope $"Test Ignored: {testEntry.mName}");
-#endif
+				if ((testEntry.mIgnore) && (!sIncludeIgnored))
+				{
+					Test_OutputLine(scope $"Test Ignored: {testEntry.mName}");
 					sTestIdx++;
 					continue;
 				}
+#else
+				// Nothing restarts an Emscripten module that a failing test ends
+				if (((testEntry.mIgnore) && (!sIncludeIgnored)) || (testEntry.mShouldFail))
+				{
+					sTestIdx++;
+					continue;
+				}
+#endif
 
 				Test_OutputLine(scope $"Test '{testEntry.mName}'");
 				testEntry.mExecuted = true;
-				break;
+				sRanTestCount++;
+				sTestIdx++;
+
+#if BF_PLATFORM_WASI
+				sCurTestEntry = testEntry;
+				if (sTestManaged)
+				{
+					String resumeState = scope .();
+					Test_GetResumeState(sFailedCount + (testEntry.mShouldFail ? 0 : 1), resumeState);
+					if (testEntry.mShouldFail)
+						Test_OutputLine(scope $":TestRun\t{resumeState}\tTest expectedly failed: {testEntry.mName}");
+					else
+						Test_OutputLine(scope $":TestRun\t{resumeState}\tERROR: Failed test '{testEntry.mName}' defined at line {testEntry.mLine + 1}:{testEntry.mColumn + 1} in {testEntry.mFilePath}");
+				}
+#endif
+				return sTestIdx - 1;
 			}
 
-			sRanTestCount++;
-			return sTestIdx++;
+#if BF_PLATFORM_WASI
+			if (sTestManaged)
+				Test_OutputLine(":TestRun");
+#endif
+			// Past the last test, which ends the run
+			return (int32)sTestEntries.Count;
 		}
 
 		[CallingConvention(.Cdecl), LinkName("Test_Finish_Wasm")]
@@ -262,8 +397,6 @@ namespace System
 		static void Test_Finish()
 #endif
 		{
-			sRanTestCount--;
-
 			Test_OutputLine(scope $"Completed {sRanTestCount} of {sTestEntries.Count} tests");
 #if BF_PLATFORM_WASI
 			if (sFailedCount > 0)

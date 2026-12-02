@@ -515,8 +515,17 @@ namespace System
 		public static function int32(char8* kind, char8* arg1, char8* arg2, int arg3) CheckErrorHandler;
 		public static function void*(char8* filePath) LibraryLoadCallback;
 
+#if BF_PLATFORM_WASI
+		// The test runner in a WASI module sees fatal errors first
+		static function void(char8* error) sTestFatalError;
+#endif
+
 		public static int32 CheckErrorHandler_Thunk(char8* kind, char8* arg1, char8* arg2, int arg3)
 		{
+#if BF_PLATFORM_WASI
+			if ((sTestFatalError != null) && (StringView(kind) == "FatalError"))
+				sTestFatalError(arg1);
+#endif
 			if (CheckErrorHandler != null)
 				return CheckErrorHandler(kind, arg1, arg2, arg3);
 			return 0;
