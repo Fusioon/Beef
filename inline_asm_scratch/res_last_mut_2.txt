@@ -1,0 +1,39 @@
+(9700, 2, 545)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public static mixin Mix(var a, var b)
+	{
+		int64 res; int64 mv = 0; It loc = default; It* it = &loc; float f = 1; double d = 2; int32 rr = 4;
+		apush sm (in rcx = a, in y = b, out res, out rax = mv)
+		{
+		again:
+			+ cK]
+			add ra 8 +mov res, rcx
+			add res, y
+			mov rax, qword ptr [rcx + y 8 + cK]
+			add ra 8  cK]
+x, loc.mC
+			sub rcx, (sizeof(int32))
+			jnz again
+		}
+		res + mv
+	}
+	public static void UseMix() { int64 q = Mix!(3, 4); delegate int64(int64 a, int64 b) dlg = scope (a, b) => { int64 res; int64 mv = 0; It loc = default; It* it = &loc; float f = 1; double d = 2; int32 rr = 4;
+		asm (in rcx = a, in y = b, out res, out rax = mv)
+		{
+		again:
+			mov res, rcx
+			add res, y
+			mov rax, qword ptr [rcx + y * 8 + cK]
+			add rax, loc.mC
+			sub rcx, (sizeof(int32))
+			jnz again
+		}
+		return res; }; }
+	public static void Main() { }
+}

@@ -1,0 +1,5 @@
+FileVersion = 1
+Projects = {good = {Path = "."}}
+
+[Workspace]
+StartupProject = "good"

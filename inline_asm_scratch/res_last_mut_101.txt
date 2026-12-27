@@ -1,0 +1,16 @@
+(328, 2, 355)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public void Inst(int64 a, int64 b, It* it, ref int32 rr)
+	{
+		int64 res; int64 mv asm = 0; It locall c = default; float f = 1; double d = 2;
+		 f + d; mv = (.)qesdo { let q = f + d; mv = (.)qes; int64 mv = 0; I; if (rr > 3) break; it.mB += (int32)(q * 4)hile (mv < 3); asm = 3;
+		mField = res + mv;
+	}
+	public static void Main() { }
+}

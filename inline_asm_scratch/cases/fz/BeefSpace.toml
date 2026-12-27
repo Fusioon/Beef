@@ -1,0 +1,39 @@
+FileVersion = 1
+Projects = {fz = {Path = "."}}
+
+[Workspace]
+StartupProject = "fz"
+
+[Configs.TestO0.Win64]
+BuildKind = "Test"
+BfOptimizationLevel = "O0"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO2.Win64]
+BuildKind = "Test"
+BfOptimizationLevel = "O2"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO3.Win64]
+BuildKind = "Test"
+BfOptimizationLevel = "O3"
+EmitDebugInfo = "No"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+EnableObjectDebugFlags = false
+EmitObjectAccessCheck = false
+
+[Configs.TestOg.Win64]
+BuildKind = "Test"
+BfOptimizationLevel = "OgPlus"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+
+[Configs.TestAVX.Win64]
+BuildKind = "Test"
+BfOptimizationLevel = "O3"
+BfSIMDSetting = "AVX2"
+EmitDebugInfo = "No"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"

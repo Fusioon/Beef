@@ -1,0 +1,25 @@
+FileVersion = 1
+Projects = {w32 = {Path = "."}}
+
+[Workspace]
+StartupProject = "w32"
+
+[Configs.Og.Win32]
+BfOptimizationLevel = "OgPlus"
+
+[Configs.Dbg.Win32]
+
+[Configs.O2.Win32]
+BfOptimizationLevel = "O2"
+
+[Configs.Og.Win64]
+BfOptimizationLevel = "OgPlus"
+
+[Configs.O2.Win64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.Hot.Win64]
+BfOptimizationLevel = "OgPlus"
+AllowHotSwapping = true
+EnableRealtimeLeakCheck = false

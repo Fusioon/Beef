@@ -1,0 +1,8 @@
+ac890cdad41d492ce41f873a5d267af7 *IDE/dist/BeefIDE.exe
+8e3fe0e8f7360b4b34ea86eaf483082b *IDE/dist/BeefIDE_d.exe
+164836697a178599be2c6552b9593182 *IDE/dist/BeefLsp_d.exe
+3c5cdc423e4a6b5d2ea1f13d1f3b8e8b *IDE/dist/BeefBuild.exe
+509ed9f7e192ed9f952d718813f84266 *IDE/dist/BeefBuild_boot.exe
+c3d4c94528d9e83e20f3c18882109575 *IDE/dist/BeefBuild_bootd.exe
+7f215a3c018554f6be994fd685d74af5 *IDE/dist/BeefBuild_d.exe
+9a2342fa4bc55e514e44b76c48fd2994 *IDE/dist/IDEHelper64.dll

@@ -1,0 +1,40 @@
+FileVersion = 1
+Projects = {ce = {Path = "."}}
+
+[Workspace]
+StartupProject = "ce"
+
+[Configs.TestO0.Win64]
+
+BfOptimizationLevel = "O0"
+PreprocessorMacros = []
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO2.Win64]
+
+BfOptimizationLevel = "O2"
+PreprocessorMacros = []
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO3.Win64]
+
+BfOptimizationLevel = "O3"
+EmitDebugInfo = "No"
+PreprocessorMacros = []
+IntermediateType = "ObjectAndIRCode"
+EnableObjectDebugFlags = false
+EmitObjectAccessCheck = false
+
+[Configs.TestOg.Win64]
+
+BfOptimizationLevel = "OgPlus"
+PreprocessorMacros = []
+
+[Configs.TestO0.wasm32]
+BfOptimizationLevel = "O0"
+
+[Configs.TestO0.Win32]
+BfOptimizationLevel = "O0"
+
+[Configs.TestO0.Linux64]
+BfOptimizationLevel = "O2"

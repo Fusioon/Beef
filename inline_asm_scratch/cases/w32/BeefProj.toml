@@ -1,0 +1,5 @@
+FileVersion = 1
+
+[Project]
+Name = "w32"
+StartupObject = "w32.Program"

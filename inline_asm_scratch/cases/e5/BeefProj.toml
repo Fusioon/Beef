@@ -1,0 +1,6 @@
+FileVersion = 1
+Dependencies = {corlib = "*"}
+
+[Project]
+Name = "e5"
+StartupObject = "e5.Program"

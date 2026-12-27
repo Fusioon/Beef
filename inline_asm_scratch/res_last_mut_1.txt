@@ -1,0 +1,18 @@
+(12000, 8, 525)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public void Inst(int64 a, int64 b, It* it, ref int32 rr)
+	{
+		int64 res; int64 mv = 0; It loc = default; float f = 1; double d = 2;
+		asm (in rsi = it, in rcx = 4, out rdi = mv, out res) { cld; rep movsb; mov res, f}
+		mField = res + mv;
+s:[0]; .byte 1, 2; cpuid; xopush r res, res; mov [it.mA], eax; mov eax, rr; vmovups zmm0{k1}, zmm1 }
+		mField = res + mv;
+	}
+	public static void Main() { }
+}

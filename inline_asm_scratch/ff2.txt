@@ -1,0 +1,4 @@
+== mut 22 reached 12000 / 12000 of env None
+1 (False, ('Beefy::BfAutoComplete::FixitGetMemberInsertPos BfAutoComplete.cpp:3525', 'Beefy::BfAutoComplete::FixitAddMethod BfAutoComplete.cpp:4058', 'Beefy::BfExprEvaluator::MatchMethod BfExprEvaluator.cpp:11344')) crash_mut_22_1060.txt
+1 (False, ('Beefy::BFFatalError Platform.cpp:429', 'Beefy::BFFatalError Common.cpp:1410', 'Beefy::StringImpl::operator[] String.h:753')) crash_mut_22_1613.txt
+== trunc 0 reached 18006 / 0 of env None

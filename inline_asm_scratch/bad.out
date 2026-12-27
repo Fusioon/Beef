@@ -1,0 +1,283 @@
+[                              ]***********ERROR: Cannot infer what 'call' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 10:17 P.bf
+  asm (in fn) { call fn }
+                ^^^^
+ERROR: Cannot infer what 'syscall' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 11:9 P.bf
+  asm { syscall }
+        ^^^^^^^
+ERROR: Cannot infer what 'int' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 12:9 P.bf
+  asm { int 3 }
+        ^^^
+ERROR: Cannot infer what '.byte' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 14:9 P.bf
+  asm { .byte 0x90 }
+        ^^^^^
+ERROR: Cannot infer what '_emit' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 15:9 P.bf
+  asm { _emit 0x90 }
+        ^^^^^
+ERROR: Cannot infer what 'sysenter' modifies; add a 'clobbers(...)' clause listing the registers it changes, or 'clobbers(callersaved)' for a normal function call at line 16:9 P.bf
+  asm { sysenter }
+        ^^^^^^^^
+ERROR: 'ret' cannot be used because an asm block must be left through its end at line 21:9 P.bf
+  asm { ret }
+        ^^^
+ERROR: 'iretq' cannot be used because an asm block must be left through its end at line 22:22 P.bf
+  asm (clobbers()) { iretq }
+                     ^^^^^
+ERROR: An indirect 'jmp' cannot be used because an asm block must be left through its end at line 23:16 P.bf
+  asm (in a) { jmp a }
+               ^^^
+ERROR: An indirect 'jmp' cannot be used because an asm block must be left through its end at line 24:28 P.bf
+  asm (in a, clobbers()) { jmp a }
+                           ^^^
+ERROR: 'a' is not a label of this asm block at line 25:13 P.bf
+  asm { jmp a }
+            ^
+ERROR: An indirect 'jmp' cannot be used because an asm block must be left through its end at line 26:9 P.bf
+  asm { jmp qword ptr [rax] }
+        ^^^
+ERROR: A far 'call' cannot be used in an asm block at line 27:22 P.bf
+  asm (clobbers()) { call fword ptr [rax] }
+                     ^^^^
+ERROR: Invalid instruction: invalid operand for instruction at line 28:9 P.bf
+  asm { jmp 5 }
+        ^^^^^
+ERROR: 'nowhere' is not a label of this asm block at line 29:13 P.bf
+  asm { jmp nowhere }
+            ^^^^^^^
+ERROR: 'nowhere' is not a label of this asm block at line 30:12 P.bf
+  asm { jz nowhere }
+           ^^^^^^^
+ERROR: Invalid instruction: invalid operand for instruction at line 31:22 P.bf
+  asm (clobbers()) { call 5 }
+                     ^^^^^^
+ERROR: A label can only be used as the target of a jump at line 32:21 P.bf
+  asm { x: mov rax, x }
+                    ^
+ERROR: The address of a label is not supported yet at line 33:22 P.bf
+  asm { x: mov rax, [x] }
+                     ^
+ERROR: A label can only be used as the target of a jump at line 34:30 P.bf
+  asm (clobbers()) { x: call x }
+                             ^
+ERROR: Stack pointer is not restored by the end of the asm block, it is off by -8 bytes at line 37:18 P.bf
+  asm { push rax }
+                 ^
+ERROR: Stack pointer is not restored by the end of the asm block, it is off by -6 bytes at line 38:26 P.bf
+  asm { push rax; pop cx }
+                         ^
+ERROR: Stack pointer is not restored by the end of the asm block, it is off by -8 bytes at line 39:20 P.bf
+  asm { sub rsp, 8 }
+                   ^
+ERROR: The stack pointer can only be modified by 'push', 'pop', 'add rsp, constant', and 'sub rsp, constant' at line 40:9 P.bf
+  asm { mov rsp, rax }
+        ^^^^^^^^^^^^
+ERROR: The frame pointer 'rbp' cannot be modified at line 41:9 P.bf
+  asm { mov rbp, rax }
+        ^^^^^^^^^^^^
+ERROR: The frame pointer 'ebp' cannot be modified at line 42:9 P.bf
+  asm { mov ebp, eax }
+        ^^^^^^^^^^^^
+ERROR: The stack pointer can only be modified by 'push', 'pop', 'add rsp, constant', and 'sub rsp, constant' at line 43:9 P.bf
+  asm { add esp, 8 }
+        ^^^^^^^^^^
+ERROR: The stack pointer can only be modified by 'push', 'pop', 'add rsp, constant', and 'sub rsp, constant' at line 44:9 P.bf
+  asm { pop rsp }
+        ^^^^^^^
+ERROR: 'leave' cannot be used because it modifies the frame pointer at line 45:9 P.bf
+  asm { leave }
+        ^^^^^
+ERROR: 'enter' cannot be used because it modifies the frame pointer at line 46:9 P.bf
+  asm { enter 8, 0 }
+        ^^^^^
+ERROR: The stack pointer can only be modified by 'push', 'pop', 'add rsp, constant', and 'sub rsp, constant' at line 47:9 P.bf
+  asm { add rsp, rax }
+        ^^^^^^^^^^^^
+ERROR: Type 'int32' (4 bytes) cannot be bound to 'rax' (8 bytes), bind it to 'eax' or cast the value at line 52:17 P.bf
+  asm (in rax = a) { nop }
+                ^
+ERROR: Type 'int32' cannot be bound to 'xmm0', it needs a general-purpose register at line 53:18 P.bf
+  asm (in xmm0 = a) { nop }
+                 ^
+ERROR: Type 'float' cannot be bound to 'eax', it needs an xmm register at line 54:17 P.bf
+  asm (in eax = f) { nop }
+                ^
+ERROR: Type 'bad.Big' cannot be bound to a register at line 55:11 P.bf
+  asm (in big) { nop }
+          ^^^
+ERROR: 'a' is already bound at line 57:17 P.bf
+  asm (in a, in a) { nop }
+                ^
+ERROR: Register 'eax' is already bound as an input at line 58:23 P.bf
+  asm (in eax = a, in eax = a) { nop }
+                      ^^^
+ERROR: Register 'ax' is already bound as an input through 'eax' at line 59:23 P.bf
+  asm (in eax = a, in ax = (int16)a) { nop }
+                      ^^
+ERROR: Register 'eax' is already bound as an output at line 60:25 P.bf
+  asm (out eax = o, out eax = o) { nop }
+                        ^^^
+ERROR: Binding a register needs a value, such as 'in eax = value' at line 61:11 P.bf
+  asm (in eax) { nop }
+          ^^^
+ERROR: Register 'rsp' cannot be bound at line 62:11 P.bf
+  asm (in rsp = o64) { nop }
+          ^^^
+ERROR: Register 'rbp' cannot be bound at line 63:11 P.bf
+  asm (in rbp = o64) { nop }
+          ^^^
+ERROR: Register 'ah' cannot be bound, bind 'al' and move the value at line 64:11 P.bf
+  asm (in ah = (uint8)1) { nop }
+          ^^
+ERROR: Register 'ymm0' cannot be bound at line 65:11 P.bf
+  asm (in ymm0 = f) { nop }
+          ^^^^
+ERROR: An 'out' binding needs a value that can be assigned to at line 66:18 P.bf
+  asm (out eax = a + 1) { nop }
+                 ^^^^^
+ERROR: Cannot assign to read-only local variable 'ro'. Line 67:12 P.bf
+  asm (out ro) { nop }
+           ^^
+ERROR: Cannot assign to parameter 'a'. Consider adding 'ref' specifier to parameter or declaring 'var a;' to create a mutable copy. Line 68:12 P.bf
+  asm (out a) { nop }
+           ^
+ERROR: An 'out' binding needs a value that can be assigned to at line 69:16 P.bf
+  asm (out x = cVal) { nop }
+               ^^^^
+ERROR: An 'inout' binding needs a value that can be assigned to at line 70:18 P.bf
+  asm (inout x = F(1)) { nop }
+                 ^^^^
+ERROR: An 'out' binding needs a value that can be assigned to at line 71:16 P.bf
+  asm (out x = Prop) { nop }
+               ^^^^
+WARNING(51): 'o' is never written in this asm block at line 72:12 P.bf
+  asm (out o) { nop }
+           ^
+WARNING(52): 'eax' is never written in this asm block at line 73:12 P.bf
+  asm (out eax = o) { nop }
+           ^
+ERROR: Identifier not found at line 74:11 P.bf
+  asm (in unknownName) { nop }
+          ^^^^^^^^^^^
+ERROR: 'foo' is not a register at line 75:17 P.bf
+  asm (clobbers(foo, memory, rsp, rax)) { nop }
+                ^^^
+ERROR: 'memory' is not a register. Changes to memory and flags are always expected. Line 75:22 P.bf
+  asm (clobbers(foo, memory, rsp, rax)) { nop }
+                     ^^^^^^
+ERROR: 'rsp' cannot be clobbered at line 75:30 P.bf
+  asm (clobbers(foo, memory, rsp, rax)) { nop }
+                             ^^^
+ERROR: Type 'int' (8 bytes) cannot be bound to 'al' (1 byte), bind it to 'rax' or cast the value at line 76:16 P.bf
+  asm (in al = 300) { nop }
+               ^^^
+ERROR: Identifier not found at line 77:15 P.bf
+  asm (in x = F) { nop }
+              ^
+ERROR: Identifier not found at line 78:15 P.bf
+  asm (in x = String) { nop }
+              ^^^^^^
+WARNING(60): BF4204: The address of 'a' may be temporary or immutable. Consider adding 'ref' specifier to parameter or declaring 'var a;' to create a mutable copy. Line 79:24 P.bf
+  asm (in str, in p = &a) { nop }
+                       ^
+ERROR: 'a + b' is neither a constant nor a variable, use an 'in' binding to put its value into a register at line 83:18 P.bf
+  asm { mov rax, a + b }
+                 ^^^^^
+ERROR: 'F(1)' is neither a constant nor a variable, use an 'in' binding to put its value into a register at line 84:18 P.bf
+  asm { mov rax, F(1) }
+                 ^^^^
+ERROR: Identifier not found at line 85:18 P.bf
+  asm { mov rax, F }
+                 ^
+ERROR: Identifier not found at line 86:18 P.bf
+  asm { mov rax, String }
+                 ^^^^^^
+ERROR: Identifier not found at line 87:18 P.bf
+  asm { mov rax, unknownName }
+                 ^^^^^^^^^^^
+ERROR: '1.5f' is neither a constant nor a variable, use an 'in' binding to put its value into a register at line 88:18 P.bf
+  asm { mov rax, 1.5f }
+                 ^^^^
+ERROR: 'Prop' is neither a constant nor a variable, use an 'in' binding to put its value into a register at line 89:18 P.bf
+  asm { mov rax, Prop }
+                 ^^^^
+ERROR: The variable 'a' cannot be part of an address, bind a pointer with 'in' and index from it at line 90:19 P.bf
+  asm { mov rax, [a + 8] }
+                  ^
+ERROR: The variable 'a' cannot be part of an address, bind a pointer with 'in' and index from it at line 91:19 P.bf
+  asm { mov rax, [a + rcx] }
+                  ^
+ERROR: A register cannot be subtracted in an address at line 92:23 P.bf
+  asm { mov rax, [rax - rcx] }
+                      ^^^^^
+ERROR: The scale in an address must be 1, 2, 4, or 8 at line 93:23 P.bf
+  asm { mov rax, [rax*3] }
+                      ^
+ERROR: Invalid instruction: BaseReg/IndexReg already set! Line 94:18 P.bf
+  asm { mov rax, [rax + rcx + rdx] }
+                 ^^^^^^^^^^^^^^^^^
+ERROR: 'b' cannot be used in an address, its type must have a size of 8 bytes at line 95:26 P.bf
+  asm (in b) { mov rax, [b] }
+                         ^
+ERROR: Invalid instruction: invalid operand for instruction at line 96:16 P.bf
+  asm (in b) { mov rax, b }
+               ^^^^^^^^^^
+ERROR: Invalid instruction: invalid operand for instruction at line 97:9 P.bf
+  asm { mov rax, b }
+        ^^^^^^^^^^
+ERROR: Invalid instruction: invalid operand for instruction at line 98:9 P.bf
+  asm { mov eax, b, 5 }
+        ^^^^^^^^^^^^^
+ERROR: Cannot assign to parameter 'a'. Consider adding 'ref' specifier to parameter or declaring 'var a;' to create a mutable copy. Line 100:13 P.bf
+  asm { mov a, rax }
+            ^
+ERROR: Cannot assign to read-only local variable 'ro'. Line 101:13 P.bf
+  asm { mov ro, rax }
+            ^^
+ERROR: Use of unassigned local variable 'un' at line 102:18 P.bf
+  asm { mov rax, un }
+                 ^^
+ERROR: A segment override with a Beef variable is not supported yet at line 103:13 P.bf
+  asm { mov gs:[c], rax }
+            ^^
+ERROR: Unknown instruction 'foo' at line 104:9 P.bf
+  asm { foo rax }
+        ^^^
+ERROR: Unknown instruction 'addd' at line 105:9 P.bf
+  asm { addd rax, 1 }
+        ^^^^
+ERROR: Label 'a' is already defined in this asm block at line 106:17 P.bf
+  asm { a: nop; a: nop }
+                ^
+ERROR: Label 'rax' has the name of a register at line 107:9 P.bf
+  asm { rax: nop }
+        ^^^
+ERROR: Label 'a' has the name of a binding at line 108:16 P.bf
+  asm (in a) { a: nop }
+               ^
+ERROR: AVX-512 decorations are not supported yet at line 109:16 P.bf
+  asm { vaddps zmm0{k1}, zmm1, zmm2 }
+               ^^^^^^^^
+ERROR: Not enough free registers for the bindings of this asm block at line 110:157 P.bf
+  asm (in a, in vb = a, in vc = a, in vd = a, in ve = a, in vf = a, in vg = a, in vh = a, in vi = a, in vj = a, in vk = a, in vl = a, in vm = a, in vn = a, in vo = a) { nop }
+                                                                                                                                                            ^^^^^^^^^
+ERROR: Not enough free registers for the bindings of this asm block at line 111:113 P.bf
+  asm (in a, in vb = a, in vc = a, in vd = a, in ve = a, in vf = a, in vg = a, in vh = a, in vi = a, in vj = a, in vk = a) { cpuid }
+                                                                                                                ^^^^^^^^^
+ERROR: Identifier not found at line 113:11 P.bf
+  asm (in callersaved) { nop }
+          ^^^^^^^^^^^
+ERROR: Identifier not found at line 114:18 P.bf
+  asm { mov rax, callersaved }
+                 ^^^^^^^^^^^
+ERROR: Identifier not found at line 115:19 P.bf
+  asm { mov rax, [callersaved] }
+                  ^^^^^^^^^^^
+ERROR: Not enough free registers for the bindings of this asm block at line 116:85 P.bf
+  asm (in v1 = a, in v2 = a, in v3 = a, in v4 = a, in v5 = a, in v6 = a, in v7 = a, in v8 = a, clobbers(callersaved)) { nop }
+                                                                                    ^^^^^^^^^
+Frontend time: 1.99s
+Comptime execution time: 0.12s
+Errors: 89. Warnings: 3.
+*******************
+Beef compilation time: 2.26s
+ERROR-SOFT: Compile failed. Total build time: 2.26s
+rc 1

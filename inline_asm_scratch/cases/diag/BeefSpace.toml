@@ -1,0 +1,13 @@
+FileVersion = 1
+Projects = {diag = {Path = "."}}
+
+[Workspace]
+StartupProject = "diag"
+
+[Configs.Debug.Win64]
+BfOptimizationLevel = "O0"
+
+[Configs.Release.Win64]
+BfOptimizationLevel = "O2"
+LTOType = "None"
+Toolset = "Microsoft"

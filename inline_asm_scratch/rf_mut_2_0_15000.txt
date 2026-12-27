@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\USERNAME\AppData\Local\Temp\claude\s\380795802415\scratchpad\resfuzz.py", line 96, in <module>
+    k=rnd.choice((3,3,3,1,2,5,6,7,8,9,10,11,14)); go(src.replace('\0','' if rnd.random()<.9 else '\1'),k,len(src[:cu].encode()))
+                                                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USERNAME\AppData\Local\Temp\claude\s\380795802415\scratchpad\resfuzz.py", line 67, in go
+    t=time.time(); r=classify(src,kind,min(max(cur_,0),len(src.encode()))); dt=time.time()-t
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USERNAME\AppData\Local\Temp\claude\s\380795802415\scratchpad\res.py", line 63, in classify
+    ok=Classify(comp,pi,rp)
+OSError: exception: access violation reading 0x0000000000000000

@@ -1,0 +1,13 @@
+(1, 11, 109)
+using System;
+namespace P;
+class Program
+{
+	public static int64 Run(int64 a, int64 b)
+	{
+		int64 res = a;
+		foo(default);
+		return res;
+	}
+	public static void Main() { }
+}

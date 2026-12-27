@@ -1,0 +1,29 @@
+settings set stop-line-count-before 0
+settings set stop-line-count-after 0
+breakpoint set -f P.bf -l 49
+run
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+frame variable a keep r res this func b
+thread step-over
+kill

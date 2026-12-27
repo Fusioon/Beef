@@ -1,0 +1,6 @@
+FileVersion = 1
+Dependencies = {corlib = "*"}
+
+[Project]
+Name = "ce"
+StartupObject = "ce.Program"

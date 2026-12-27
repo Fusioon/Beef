@@ -1,0 +1,47 @@
+FileVersion = 1
+Projects = {cs = {Path = "."}}
+
+[Workspace]
+StartupProject = "cs"
+
+[Configs.N.Win64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.N.Win32]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.N.Linux64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.A.Win64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX2"
+
+[Configs.A.Win32]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX2"
+
+[Configs.A.Linux64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX2"
+
+[Configs.Z.Win64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX512"
+
+[Configs.Z.Win32]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX512"
+
+[Configs.Z.Linux64]
+BfOptimizationLevel = "O2"
+IntermediateType = "ObjectAndIRCode"
+BfSIMDSetting = "AVX512"

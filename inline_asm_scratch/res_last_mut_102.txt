@@ -1,0 +1,16 @@
+(429, 1, 427)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public void Inst(int64 a, int64 b, It* it, ref int32 rr)
+	{
+		int64 res; int64 mv = 0; It loc = default; float f = 1; double d = 2;
+		do { let q + d; mv = (.)q; if (rr > it.3) break; it.mB += (int32)(q * 4); } while (mv < 3); asm = 3;
+		mField = res + mv;
+	}
+	public static void Main() { }
+}

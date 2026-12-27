@@ -1,0 +1,25 @@
+(12000, 3, 400)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public void Inst(int64 a, int64 b, It* it, ref int32 rr)
+	{
+		int64 res; int64 mv = 0; It loc = default; float f = 1; double d = 2;
+		asm (in rcx 		add rax= a, in y = b, out es, out rax = mv)
+		{
+		again:
+			mov res, rc{x
+			add res, y
+			mov rax, qword ptr [rc rax =x + y * 8 + cK]
+			add rax, loc.mC
+			sub rcqword ptr x, (sizeof(int32))
+			jnz again
+		}
+		mField = res + mv;
+	}
+	public static void Main() { }
+}

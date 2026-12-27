@@ -1,0 +1,34 @@
+(lldb) target create "C:/Users/USERNAME/AppData/Local/Python/pythoncore-3.14-64/python.exe"
+Current executable set to 'C:\Users\USERNAME\AppData\Local\Python\pythoncore-3.14-64\python.exe' (x86_64).
+(lldb) settings set -- target.run-args  "resfuzz.py" "mut" "1" "0" "15000"
+(lldb) run
+onecore\net\netprofiles\service\src\nsp\dll\namespaceserviceprovider.cpp(574)\nlansp_c.dll!00007FF8C027DB1D: (caller: 00007FF8FB0CACF6) LogHr(1) tid(45fc) 8007277C No such service is known. The service cannot be found in the speci
+SLOW 3 1.057497262954712
+Process 23864 launched: 'C:\Users\USERNAME\AppData\Local\Python\pythoncore-3.14-64\python.exe' (x86_64)
+Process 23864 stopped
+* thread #1, name = 'Main', stop reason = Exception 0x80000003 encountered at address 0x7ff8fa459982
+      frame #0: 0x00007ff8fa459983 KernelBase.dll`DebugBreak + 3
+KernelBase.dll`DebugBreak:
+->  0x7ff8fa459983 <+3>: retq   
+    0x7ff8fa459984 <+4>: int3   
+    0x7ff8fa459985 <+5>: int3   
+    0x7ff8fa459986 <+6>: int3
+(lldb) bt 45
+* thread #1, name = 'Main', stop reason = Exception 0x80000003 encountered at address 0x7ff8fa459982
+  * frame #0: 0x00007ff8fa459983 KernelBase.dll`DebugBreak + 3
+    frame #4: 0x00007ff8cb912fe2 _ctypes.pyd`
+    frame #5: 0x00007ff8cb912c34 _ctypes.pyd`
+    frame #6: 0x00007ff8cb91272c _ctypes.pyd`
+    frame #13: 0x00007ff8cb92075e _ctypes.pyd`DllGetClassObject + 858
+    frame #14: 0x00007ff8cb920c34 _ctypes.pyd`DllGetClassObject + 2096
+    frame #17: 0x00007ff8fcc0811a ntdll.dll`RtlGetLengthWithoutLastFullDosOrNtPathElement + 986
+    frame #18: 0x00007ff8fcbae682 ntdll.dll`RtlFindCharInUnicodeString + 2162
+    frame #19: 0x00007ff8fcc34e1e ntdll.dll`KiUserExceptionDispatcher + 46
+    frame #20: 0x000000018050fb20 IDEHelper64_d.dll`bool Beefy::BfContext::ProcessWorkList(this=0x000001f4fc1752d0, onlyReifiedTypes=false) at BfContext.cpp:653
+    frame #21: 0x00000001806bf80a IDEHelper64_d.dll`bool Beefy::BfCompiler::DoWorkLoop(this=0x000001f4fc1743c0, onlyReifiedTypes=false) at BfCompiler.cpp:5951
+    frame #22: 0x00000001806d384b IDEHelper64_d.dll`void Beefy::BfCompiler::ProcessAutocompleteTempType(void) at BfCompiler.cpp:4638
+    frame #23: 0x00000001806e3b98 IDEHelper64_d.dll`BfCompiler_ClassifySource(bfCompiler=0x000001f4fc1743c0, bfPassInstance=0x000001f4811ddcc0, resolvePassData=0x000001f480c90c10) at BfCompiler.cpp:10095
+    frame #27: 0x00007ff8cb912fe2 _ctypes.pyd`
+    frame #28: 0x00007ff8cb912c34 _ctypes.pyd`
+    frame #29: 0x00007ff8cb91272c _ctypes.pyd`
+(lldb) 

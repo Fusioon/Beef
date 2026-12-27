@@ -1,0 +1,5 @@
+r("""// The Beef backend doesn't support inline assembly yet, so this needs a config with an LLVM optimization level that also defines this
+#if BF_TEST_INLINE_ASM && BF_MACHINE_X64
+""","""// Nobody has run this on x64 platforms other than Windows yet, so it needs a config that defines BF_TEST_INLINE_ASM there
+#if BF_MACHINE_X64 && (BF_PLATFORM_WINDOWS || BF_TEST_INLINE_ASM)
+""")

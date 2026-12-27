@@ -1,0 +1,19 @@
+(12000, 3, 438)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public static mixin Mix(var a, var b)
+	{
+		int64 res; int64 mv = 0; It loc = default; It* it = &loc; float f = 1; double d = 2; int32 rr = 4;
+		asm (8in f, in xmm1 = d, out reg res) clers(rax) { cvttss2si res, f; cvttsd2si rax, xmm1; add res, rax }
+		res + mv
+	}
+	public static void UseMix() { int64 q = Mix!(3, 4); delegate int64(int64 a, int64 b) dlg = scope (a, b) => { int64 res; int64 mv = 0; It loc = default; It* it = &loc; float f = 1; double d = 2; int32 rr = 4;
+		asm (in f, in xmm1 = d, out reg res) clobbers(rax) { cvttss2si res, f; cvttsd2si rax, xmm1; add res, rax }
+		return res; }; }
+	public static void Main() { }
+}

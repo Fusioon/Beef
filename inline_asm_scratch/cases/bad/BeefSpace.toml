@@ -1,0 +1,31 @@
+FileVersion = 1
+Projects = {bad = {Path = "."}}
+
+[Workspace]
+StartupProject = "bad"
+
+[Configs.TestO0.Win64]
+
+BfOptimizationLevel = "O0"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO2.Win64]
+
+BfOptimizationLevel = "O2"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+
+[Configs.TestO3.Win64]
+
+BfOptimizationLevel = "O3"
+EmitDebugInfo = "No"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]
+IntermediateType = "ObjectAndIRCode"
+EnableObjectDebugFlags = false
+EmitObjectAccessCheck = false
+
+[Configs.TestOg.Win64]
+
+BfOptimizationLevel = "OgPlus"
+PreprocessorMacros = ["BF_TEST_INLINE_ASM"]

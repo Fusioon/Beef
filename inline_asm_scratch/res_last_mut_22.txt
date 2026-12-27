@@ -1,0 +1,17 @@
+(12000, 1, 568)
+using System;
+namespace P;
+[CRepr] struct It { public int32 mA; public int32 mB; public int64 mC; }
+class Program
+{
+	public int64 mField; public static int32 sStat = 3; const int cK = 40; public int64 Prop { get; set; }
+	[ThreadStatic] static int sTls;
+	public static T Gen<T>(T a, T b) where T : operator T + T, struct
+	{
+		T res = default; int64 mv = 0; It loc = default; It* it = &loc; float f = 1; double d = 2; int32 rr = 4;
+		asm (in rsiout  = loc.mCit, inout  rcx = 4, out rdi = mv, out res) { cld; rep movsb; mov res, fs:[0]; .byte 1, 2; lock cpuid; xor rcall es, res; mov [it.mA], eax; mov eax, rr; vmovups zmm0{k1}, zmm1 }
+		return res;
+	}
+	public static void UseGen() { Gen<int64>(1, 2); Gen<int32>(1, 2); Gen<float>(1, 2); }
+	public static void Main() { }
+}

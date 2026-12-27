@@ -1,0 +1,145 @@
+r("""			add rax, 1
+			xchg rcx, rdx
+			xchg rcx, rdx
+		}
+		int sum = 0;
+		for (int i < 14)
+			sum += output[i];
+		Test.Assert(output[0] == 1001);
+		Test.Assert(output[13] == 1001);
+		Test.Assert(output[5] == 1006);
+		Test.Assert(sum == 14 * 1000 + 13 * 14 / 2 + 1);
+""","""			add rax, 100
+			add rbx, 101
+			add rcx, 102
+			add rdx, 103
+			add rsi, 104
+			add rdi, 105
+			add r8, 106
+			add r9, 107
+			add r10, 108
+			add r11, 109
+			add r12, 110
+			add r13, 111
+			add r14, 112
+			add r15, 113
+		}
+		for (int i < 14)
+		{
+			Test.Assert(input[i] == 1000 + i);
+			Test.Assert(output[i] == 1100 + ((i + 1) % 14) * 2);
+		}
+""")
+r("""out rdx = a) { nop }
+		Test.Assert((a == 1002) && (b == 1001));""","""out rdx = a)
+		{
+			inc rcx
+			inc rdx
+		}
+		Test.Assert((a == 1003) && (b == 1002));""")
+r("""		int32[5] values = .(3, 1, 4, 1, 5);
+""","""		int32[4] values = .(3, 1, 4, 5);
+""")
+r("""			for (int32 value in ref values)
+			{
+				if (@value.Index == 3)
+					continue;
+""","""			for (int32 value in values)
+			{
+""")
+cut("		int order = 0;\n		{\n			defer","	static void AddAsm(ref int target","""		int order = 0;
+		{
+			defer
+			{
+				asm (in value, inout order)
+				{
+					imul order, order, 10
+					cmp value, 1002
+					jne end
+					add order, 2
+				end:
+				}
+			}
+			for (int i < 2)
+			{
+				defer { asm { inc value } }
+				asm (inout order) { add order, 1 }
+			}
+			Test.Assert((value == 1002) && (order == 2));
+		}
+		Test.Assert(order == 22);
+
+		int scopedVal = 5;
+		{
+			for (int i < 3)
+			{
+				defer AddAsm(ref scopedVal, 1);
+				AddAsm(ref scopedVal, 10);
+			}
+			defer AddAsm(ref scopedVal, 100);
+			Test.Assert(scopedVal == 38);
+		}
+		Test.Assert(scopedVal == 138);
+	}
+
+""")
+cut("	struct Bytes<TCount>","	// Nothing else in this method needs a stack frame","""	[CRepr]
+	struct Padded<T>
+	{
+		public uint8 mFirst;
+		public T mPadding;
+		public uint8 mLast;
+	}
+
+	[NoInline]
+	static T FillStruct<T>(int first)
+	{
+		T result = ?;
+		asm (in rdi = &result, in rcx = sizeof(T), in rax = first)
+		{
+			cld
+		next:
+			stosb
+			inc al
+			loop next
+		}
+		return result;
+	}
+
+	[NoInline]
+	static Padded<T> SetPadded<T>(uint8 value)
+	{
+		Padded<T> result = default;
+		asm (in value, clobbers(callersaved, rbx, rsi, rdi, r12, r13))
+		{
+			mov result.mFirst, value
+			add result.mLast, 9
+		}
+		return result;
+	}
+
+	static void CheckPadded<T>()
+	{
+		int before = GetValue(0);
+		var filled = FillStruct<Padded<T>>(3);
+		for (int i < sizeof(Padded<T>))
+			Test.Assert(((uint8*)&filled)[i] == (uint8)(i + 3));
+
+		let padded = SetPadded<T>(200);
+		Test.Assert((padded.mFirst == 200) && (padded.mLast == 9));
+		Test.Assert(before == 1000);
+	}
+
+	// The storage of a returned struct can be combined with that of the caller
+	[Test]
+	static void TestStructReturn()
+	{
+		CheckPadded<uint8>();
+		CheckPadded<uint8[2]>();
+		CheckPadded<uint8[6]>();
+		CheckPadded<uint8[10]>();
+		CheckPadded<uint8[14]>();
+		CheckPadded<uint8[98]>();
+	}
+
+""")

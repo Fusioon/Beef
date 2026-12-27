@@ -1,0 +1,235 @@
+
+Dump of file C:\Users\USERNAME\AppData\Local\Temp\claude\s\380795802415\scratchpad\cases\rt\build\TestO3_Win64\rt\Extra_E2.obj
+
+File Type: COFF OBJECT
+
+?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z (private: static union int __cdecl bf::Extra::E2::Dyn(union int)):
+  0000000000000000: push        rbp
+  0000000000000001: push        rbx
+  0000000000000002: sub         rsp,0A8h
+  0000000000000009: lea         rbp,[rsp+80h]
+  0000000000000011: and         rsp,0FFFFFFFFFFFFFFC0h
+  0000000000000015: mov         rbx,rsp
+  0000000000000018: lea         rdx,[rbx+48h]
+  000000000000001C: lea         r8,[rbx+50h]
+  0000000000000020: xorps       xmm0,xmm0
+  0000000000000023: movaps      xmmword ptr [rbx+40h],xmm0
+  0000000000000027: movaps      xmmword ptr [rbx+70h],xmm0
+  000000000000002B: movaps      xmmword ptr [rbx+60h],xmm0
+  000000000000002F: movaps      xmmword ptr [rbx+50h],xmm0
+  0000000000000033: mov         qword ptr [rbx+48h],rcx
+  0000000000000037: mov         qword ptr [rbx+38h],rcx
+  000000000000003B: lea         rcx,[rbx+38h]
+  000000000000003F: push        rbx
+  0000000000000040: push        rax
+  0000000000000041: push        qword ptr [rcx]
+  0000000000000043: mov         rbx,5
+  000000000000004A: mov         rax,qword ptr [rdx]
+  000000000000004D: add         qword ptr [rcx],rax
+  0000000000000050: pop         qword ptr [r8]
+  0000000000000053: add         rsp,8
+  0000000000000057: pop         rbx
+  0000000000000058: mov         rax,qword ptr [rbx+38h]
+  000000000000005C: mov         rcx,qword ptr [rbx+50h]
+  0000000000000060: add         rax,rcx
+  0000000000000063: add         rax,7
+  0000000000000067: lea         rsp,[rbp+28h]
+  000000000000006B: pop         rbx
+  000000000000006C: pop         rbp
+  000000000000006D: ret
+  000000000000006E: nop
+?TDyn@E2@Extra@bf@@CAXXZ (private: static void __cdecl bf::Extra::E2::TDyn(void)):
+  0000000000000070: sub         rsp,28h
+  0000000000000074: mov         rcx,qword ptr [?sN@E2@Extra@bf@@2Tint@@A]
+  000000000000007B: call        ?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z
+  0000000000000080: cmp         rax,16h
+  0000000000000084: sete        cl
+  0000000000000087: lea         rdx,[__bfStrObj1474883748]
+  000000000000008E: lea         r8,[__bfStrObj460081603]
+  0000000000000095: mov         r9d,15h
+  000000000000009B: add         rsp,28h
+  000000000000009F: jmp         ?Assert@Test@System@bf@@SAX_NPEAVString@23@1Tint@@@Z
+  00000000000000A4: nop         word ptr cs:[rax+rax]
+?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z (private: static union int __cdecl bf::Extra::E2::DynOut(union int)):
+  00000000000000B0: push        rbp
+  00000000000000B1: push        rbx
+  00000000000000B2: sub         rsp,0A8h
+  00000000000000B9: lea         rbp,[rsp+80h]
+  00000000000000C1: and         rsp,0FFFFFFFFFFFFFFC0h
+  00000000000000C5: mov         rbx,rsp
+  00000000000000C8: lea         rdx,[rbx+48h]
+  00000000000000CC: lea         r8,[rbx+50h]
+  00000000000000D0: xorps       xmm0,xmm0
+  00000000000000D3: movaps      xmmword ptr [rbx+40h],xmm0
+  00000000000000D7: movaps      xmmword ptr [rbx+70h],xmm0
+  00000000000000DB: movaps      xmmword ptr [rbx+60h],xmm0
+  00000000000000DF: movaps      xmmword ptr [rbx+50h],xmm0
+  00000000000000E3: mov         qword ptr [rbx+48h],rcx
+  00000000000000E7: mov         qword ptr [rbx+38h],rcx
+  00000000000000EB: lea         r9,[rbx+38h]
+  00000000000000EF: push        rbx
+  00000000000000F0: push        rax
+  00000000000000F1: mov         rbx,rcx
+  00000000000000F4: push        qword ptr [r9]
+  00000000000000F7: add         rbx,5
+  00000000000000FB: mov         rax,qword ptr [rdx]
+  00000000000000FE: add         qword ptr [r9],rax
+  0000000000000101: mov         r10,rbx
+  0000000000000104: pop         qword ptr [r8]
+  0000000000000107: add         rsp,8
+  000000000000010B: pop         rbx
+  000000000000010C: mov         eax,7
+  0000000000000111: push        rbx
+  0000000000000112: push        rax
+  0000000000000113: mov         rbx,rax
+  0000000000000116: shl         rbx,1
+  0000000000000119: mov         rcx,rbx
+  000000000000011C: add         rsp,8
+  0000000000000120: pop         rbx
+  0000000000000121: mov         rax,qword ptr [rbx+50h]
+  0000000000000125: imul        rdx,r10,989680h
+  000000000000012C: add         rdx,qword ptr [rbx+38h]
+  0000000000000130: imul        rcx,rcx,3E8h
+  0000000000000137: add         rdx,rcx
+  000000000000013A: add         rax,rdx
+  000000000000013D: add         rax,7
+  0000000000000141: lea         rsp,[rbp+28h]
+  0000000000000145: pop         rbx
+  0000000000000146: pop         rbp
+  0000000000000147: ret
+  0000000000000148: nop         dword ptr [rax+rax]
+?TDynOut@E2@Extra@bf@@CAXXZ (private: static void __cdecl bf::Extra::E2::TDynOut(void)):
+  0000000000000150: push        r14
+  0000000000000152: push        rsi
+  0000000000000153: push        rdi
+  0000000000000154: push        rbx
+  0000000000000155: sub         rsp,88h
+  000000000000015C: mov         rcx,qword ptr [?sN@E2@Extra@bf@@2Tint@@A]
+  0000000000000163: call        ?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z
+  0000000000000168: mov         rdi,rax
+  000000000000016B: cmp         rax,5F617C6h
+  0000000000000171: sete        bl
+  0000000000000174: lea         rax,[?sBfClassVData@String@System@bf@@2UClassVData@23@A]
+  000000000000017B: mov         qword ptr [rsp+68h],rax
+  0000000000000180: lea         rsi,[rsp+68h]
+  0000000000000185: mov         rcx,rsi
+  0000000000000188: call        ?__BfCtorClear@String@System@bf@@AEAAXXZ
+  000000000000018D: lea         rax,[rsp+80h]
+  0000000000000195: mov         qword ptr [rsp+40h],rax
+  000000000000019A: lea         rdx,[rsp+40h]
+  000000000000019F: mov         rcx,rsi
+  00000000000001A2: call        ?__BfCtor@i4$String@System@bf@@QEAAXAEATint@@@Z
+  00000000000001A7: lea         rax,[rsp+38h]
+  00000000000001AC: mov         qword ptr [rsp+58h],rax
+  00000000000001B1: mov         qword ptr [rsp+60h],1
+  00000000000001BA: lea         rax,[?sBfClassVData@?$Box@VInt@System@bf@@@@2UClassVData@System@bf@@A]
+  00000000000001C1: mov         qword ptr [rsp+48h],rax
+  00000000000001C6: mov         qword ptr [rsp+50h],rdi
+  00000000000001CB: lea         rdi,[rsp+48h]
+  00000000000001D0: mov         qword ptr [rsp+38h],rdi
+  00000000000001D5: lea         rax,[rsp+58h]
+  00000000000001DA: mov         qword ptr [rsp+20h],rax
+  00000000000001DF: lea         r8,[__bfStrData925238378]
+  00000000000001E6: lea         r14,[rsp+37h]
+  00000000000001EB: mov         r9d,6
+  00000000000001F1: mov         rcx,rsi
+  00000000000001F4: mov         rdx,r14
+  00000000000001F7: call        ?AppendF@String@System@bf@@QEAA?AU?$Result@X@23@UStringView@23@Tparams@@U?$Span@PEAVObject@System@bf@@@23@@Z
+  00000000000001FC: mov         rcx,r14
+  00000000000001FF: call        ?ReturnValueDiscarded__im@?$Result@X@System@bf@@QEAAXXZ
+  0000000000000204: lea         r8,[__bfStrObj460081603]
+  000000000000020B: mov         r9d,29h
+  0000000000000211: mov         ecx,ebx
+  0000000000000213: mov         rdx,rsi
+  0000000000000216: call        ?Assert@Test@System@bf@@SAX_NPEAVString@23@1Tint@@@Z
+  000000000000021B: mov         rcx,rdi
+  000000000000021E: call        ?~this@Object@System@bf@@UEAAXXZ
+  0000000000000223: mov         rcx,rsi
+  0000000000000226: call        ?~this@String@System@bf@@QEAAXXZ
+  000000000000022B: nop
+  000000000000022C: add         rsp,88h
+  0000000000000233: pop         rbx
+  0000000000000234: pop         rdi
+  0000000000000235: pop         rsi
+  0000000000000236: pop         r14
+  0000000000000238: ret
+  0000000000000239: nop         dword ptr [rax]
+?Cpu@E2@Extra@bf@@CAHTint@@@Z (private: static int __cdecl bf::Extra::E2::Cpu(union int)):
+  0000000000000240: push        rsi
+  0000000000000241: push        rdi
+  0000000000000242: push        rbx
+  0000000000000243: sub         rsp,30h
+  0000000000000247: mov         rsi,rcx
+  000000000000024A: mov         dword ptr [rsp+24h],0
+  0000000000000252: mov         dword ptr [rsp+20h],0
+  000000000000025A: mov         dword ptr [rsp+2Ch],0
+  0000000000000262: mov         dword ptr [rsp+28h],0
+  000000000000026A: lea         r8,[rsp+24h]
+  000000000000026F: lea         r9,[rsp+20h]
+  0000000000000274: lea         r10,[rsp+2Ch]
+  0000000000000279: lea         r11,[rsp+28h]
+  000000000000027E: xor         eax,eax
+  0000000000000280: cpuid
+  0000000000000282: mov         dword ptr [r8],eax
+  0000000000000285: mov         dword ptr [r9],ebx
+  0000000000000288: mov         dword ptr [r10],ecx
+  000000000000028B: mov         dword ptr [r11],edx
+  000000000000028E: cmp         dword ptr [rsp+24h],0
+  0000000000000293: setg        cl
+  0000000000000296: lea         rdx,[__bfStrObj376380966]
+  000000000000029D: lea         rdi,[__bfStrObj460081603]
+  00000000000002A4: mov         r9d,37h
+  00000000000002AA: mov         r8,rdi
+  00000000000002AD: call        ?Assert@Test@System@bf@@SAX_NPEAVString@23@1Tint@@@Z
+  00000000000002B2: xor         eax,eax
+  00000000000002B4: cpuid
+  00000000000002B6: mov         r8d,ebx
+  00000000000002B9: cmp         dword ptr [rsp+20h],r8d
+  00000000000002BE: sete        cl
+  00000000000002C1: lea         rdx,[__bfStrObj1663975215]
+  00000000000002C8: mov         r9d,3Ah
+  00000000000002CE: mov         r8,rdi
+  00000000000002D1: call        ?Assert@Test@System@bf@@SAX_NPEAVString@23@1Tint@@@Z
+  00000000000002D6: add         esi,7
+  00000000000002D9: mov         eax,esi
+  00000000000002DB: add         rsp,30h
+  00000000000002DF: pop         rbx
+  00000000000002E0: pop         rdi
+  00000000000002E1: pop         rsi
+  00000000000002E2: ret
+  00000000000002E3: nop         word ptr cs:[rax+rax]
+?TCpu@E2@Extra@bf@@CAXXZ (private: static void __cdecl bf::Extra::E2::TCpu(void)):
+  00000000000002F0: sub         rsp,28h
+  00000000000002F4: mov         rcx,qword ptr [?sN@E2@Extra@bf@@2Tint@@A]
+  00000000000002FB: call        ?Cpu@E2@Extra@bf@@CAHTint@@@Z
+  0000000000000300: cmp         eax,0Ch
+  0000000000000303: sete        cl
+  0000000000000306: lea         rdx,[__bfStrObj118897479]
+  000000000000030D: lea         r8,[__bfStrObj460081603]
+  0000000000000314: mov         r9d,3Dh
+  000000000000031A: add         rsp,28h
+  000000000000031E: jmp         ?Assert@Test@System@bf@@SAX_NPEAVString@23@1Tint@@@Z
+  0000000000000323: nop         word ptr cs:[rax+rax]
+?__BfStaticCtor@E2@Extra@bf@@SAXXZ (public: static void __cdecl bf::Extra::E2::__BfStaticCtor(void)):
+  0000000000000330: cmp         byte ptr [didStaticInit+0FFFFFFFFh],0
+  0000000000000337: jne         000000000000034B
+  0000000000000339: mov         byte ptr [didStaticInit+0FFFFFFFFh],1
+  0000000000000340: mov         qword ptr [?sN@E2@Extra@bf@@2Tint@@A+0FFFFFFFCh],5
+  000000000000034B: ret
+  000000000000034C: nop         dword ptr [rax]
+?DynamicCastToTypeId@E2@Extra@bf@@IEAAPEAVObject@System@3@H@Z (protected: class bf::System::Object * __cdecl bf::Extra::E2::DynamicCastToTypeId(int)):
+  0000000000000350: mov         rax,rcx
+  0000000000000353: cmp         edx,101h
+  0000000000000359: je          0000000000000362
+  000000000000035B: cmp         edx,3
+  000000000000035E: je          0000000000000362
+  0000000000000360: xor         eax,eax
+  0000000000000362: ret
+
+  Summary
+
+           9 .bss
+           0 .data
+          48 .pdata
+         363 .text
+          4C .xdata

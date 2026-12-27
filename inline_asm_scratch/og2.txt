@@ -1,0 +1,3386 @@
+
+rt__.lib(Extra_Aligned.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <FORCELINKMOD_Extra_Aligned>:
+       0: 	sub	rsp, 0x8
+       4: 	add	rsp, 0x8
+       8: 	ret
+
+rt__.lib(Extra_E.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z>:
+       0: 	push	rbp
+       2: 	push	rbx
+       4: 	sub	rsp, 0x48
+       8: 	mov	rbp, rsp
+       b: 	mov	rbx, rcx
+       e: 	sub	rsp, 0x40
+      12: 	cmp	rsp, qword ptr [rsp]
+      16: 	lea	rax, [rsp + 0x20]
+      1b: 	mov	qword ptr [rbp + 0x40], rax
+      1f: 	and	qword ptr [rbp + 0x40], -0x40
+      24: 	sub	rsp, 0x30
+      28: 	mov	rax, qword ptr [rbp + 0x40]
+      2c: 	xor	r11, r11
+      2f: 	mov	qword ptr [rax], r11
+      32: 	mov	qword ptr [rax + 0x8], r11
+      36: 	mov	qword ptr [rax + 0x10], r11
+      3a: 	mov	qword ptr [rax + 0x18], r11
+      3e: 	mov	qword ptr [rax + 0x20], r11
+      42: 	mov	qword ptr [rax + 0x28], r11
+      46: 	mov	qword ptr [rax + 0x30], r11
+      4a: 	mov	qword ptr [rax + 0x38], r11
+      4e: 	mov	rax, qword ptr [rbp + 0x40]
+      52: 	lea	rdx, [rax + 0x8]
+      56: 	mov	rax, rdx
+      59: 	mov	qword ptr [rax], rbx
+      5c: 	mov	qword ptr [rbp + 0x38], rbx
+      60: 	mov	rax, qword ptr [rbp + 0x40]
+      64: 	lea	r9, [rax + 0x8]
+      68: 	mov	rax, qword ptr [rbp + 0x40]
+      6c: 	lea	r8, [rax + 0x10]
+      70: 	mov	rdx, r9
+      73: 	mov	rax, rdx
+      76: 	mov	qword ptr [rbp + 0x30], rax
+      7a: 	mov	rdx, r8
+      7d: 	mov	rax, rdx
+      80: 	mov	qword ptr [rbp + 0x28], rax
+      84: 	mov	rcx, qword ptr [rbp + 0x30]
+      88: 	mov	rdx, qword ptr [rbp + 0x28]
+      8c: 	push	qword ptr [rbp + 0x38]
+      8f: 	inc	qword ptr [rbp + 0x38]
+      93: 	mov	rax, qword ptr [rcx]
+      96: 	add	qword ptr [rbp + 0x38], rax
+      9a: 	pop	qword ptr [rdx]
+      9c: 	mov	rax, qword ptr [rbp + 0x40]
+      a0: 	and	rax, 0x3f
+      a4: 	test	rax, rax
+      a7: 	je	0xad <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z+0xad>
+      a9: 	xor	cl, cl
+      ab: 	jmp	0xb0 <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z+0xb0>
+      ad: 	mov	cl, 0x1
+      b0: 	mov	r9d, 0x20
+      b6: 	lea	r8, [rip]               # 0xbd <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z+0xbd>
+      bd: 	lea	rdx, [rip]              # 0xc4 <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z+0xc4>
+      c4: 	call	0xc9 <?AlignedFn@E@Extra@bf@@CATint@@Tint@@@Z+0xc9>
+      c9: 	mov	rax, qword ptr [rbp + 0x40]
+      cd: 	lea	r8, [rax + 0x10]
+      d1: 	mov	rax, r8
+      d4: 	mov	rdx, qword ptr [rax]
+      d7: 	mov	rax, qword ptr [rbp + 0x38]
+      db: 	add	rax, rdx
+      de: 	lea	rsp, [rbp + 0x48]
+      e2: 	pop	rbx
+      e4: 	pop	rbp
+      e6: 	ret
+
+00000000000000e7 <?Dyn@E@Extra@bf@@CATint@@Tint@@@Z>:
+      e7: 	push	rbp
+      e9: 	push	rsi
+      eb: 	push	rdi
+      ed: 	push	rbx
+      ef: 	sub	rsp, 0x48
+      f3: 	mov	rbp, rsp
+      f6: 	mov	rbx, rcx
+      f9: 	sub	rsp, 0x40
+      fd: 	cmp	rsp, qword ptr [rsp]
+     101: 	lea	rax, [rsp + 0x20]
+     106: 	mov	qword ptr [rbp + 0x40], rax
+     10a: 	and	qword ptr [rbp + 0x40], -0x40
+     10f: 	sub	rsp, 0x30
+     113: 	mov	rax, qword ptr [rbp + 0x40]
+     117: 	xor	r11, r11
+     11a: 	mov	qword ptr [rax], r11
+     11d: 	mov	qword ptr [rax + 0x8], r11
+     121: 	mov	qword ptr [rax + 0x10], r11
+     125: 	mov	qword ptr [rax + 0x18], r11
+     129: 	mov	qword ptr [rax + 0x20], r11
+     12d: 	mov	qword ptr [rax + 0x28], r11
+     131: 	mov	qword ptr [rax + 0x30], r11
+     135: 	mov	qword ptr [rax + 0x38], r11
+     139: 	mov	rax, qword ptr [rbp + 0x40]
+     13d: 	lea	rdx, [rax + 0x8]
+     141: 	mov	rax, rdx
+     144: 	mov	qword ptr [rax], rbx
+     147: 	mov	qword ptr [rbp + 0x38], rbx
+     14b: 	mov	rdx, rbx
+     14e: 	lea	rax, [8*rbx]
+     156: 	add	rax, 0xf
+     15a: 	and	rax, -0x10
+     15e: 	call	0x163 <?Dyn@E@Extra@bf@@CATint@@Tint@@@Z+0x7c>
+     163: 	sub	rsp, rax
+     166: 	lea	rcx, [rsp + 0x20]
+     16b: 	xor	rdi, rdi
+     16e: 	test	rdx, rdx
+     171: 	je	0x179 <?Dyn@E@Extra@bf@@CATint@@Tint@@@Z+0x92>
+     173: 	mov	rsi, rcx
+     176: 	mov	rdi, rdx
+     179: 	lea	r8, [8*rdx]
+     181: 	mov	qword ptr [rbp + 0x20], rcx
+     185: 	xor	dl, dl
+     187: 	call	0x18c <?Dyn@E@Extra@bf@@CATint@@Tint@@@Z+0xa5>
+     18c: 	mov	rcx, qword ptr [rbp + 0x20]
+     190: 	mov	r9, rcx
+     193: 	lea	rax, [rbx - 0x1]
+     197: 	mov	qword ptr [r9 + 8*rax], 0x7
+     19f: 	mov	rax, qword ptr [rbp + 0x40]
+     1a3: 	lea	r10, [rax + 0x8]
+     1a7: 	mov	rax, qword ptr [rbp + 0x40]
+     1ab: 	lea	r8, [rax + 0x10]
+     1af: 	mov	rdx, r10
+     1b2: 	mov	rax, rdx
+     1b5: 	mov	qword ptr [rbp + 0x30], rax
+     1b9: 	mov	rdx, r8
+     1bc: 	mov	rax, rdx
+     1bf: 	mov	qword ptr [rbp + 0x28], rax
+     1c3: 	mov	rdx, qword ptr [rbp + 0x30]
+     1c7: 	mov	r8, qword ptr [rbp + 0x28]
+     1cb: 	push	qword ptr [rbp + 0x38]
+     1ce: 	inc	qword ptr [rbp + 0x38]
+     1d2: 	push	qword ptr [rbp + 0x38]
+     1d5: 	mov	rax, qword ptr [rdx]
+     1d8: 	add	qword ptr [rbp + 0x38], rax
+     1dc: 	pop	rcx
+     1dd: 	pop	qword ptr [r8]
+     1e0: 	mov	rax, qword ptr [rbp + 0x40]
+     1e4: 	lea	r10, [rax + 0x10]
+     1e8: 	mov	r8, r10
+     1eb: 	mov	rax, qword ptr [r8]
+     1ee: 	mov	rdx, qword ptr [rbp + 0x38]
+     1f2: 	add	rdx, rax
+     1f5: 	lea	r8, [rbx - 0x1]
+     1f9: 	mov	rax, rdx
+     1fc: 	add	rax, qword ptr [r9 + 8*r8]
+     200: 	mov	rdx, rsi
+     203: 	test	rdi, rdi
+     206: 	jle	0x215 <?Dyn@E@Extra@bf@@CATint@@Tint@@@Z+0x12e>
+     208: 	movabs	rsi, -0x2222222222222223
+     212: 	mov	qword ptr [rdx], rsi
+     215: 	lea	rsp, [rbp + 0x48]
+     219: 	pop	rbx
+     21b: 	pop	rdi
+     21d: 	pop	rsi
+     21f: 	pop	rbp
+     221: 	ret
+
+0000000000000222 <?DynamicCastToTypeId@E@Extra@bf@@IEAAPEAVObject@System@3@H@Z>:
+     222: 	cmp	edx, 0x3
+     225: 	je	0x234 <?DynamicCastToTypeId@E@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     227: 	cmp	edx, 0xff
+     22d: 	je	0x234 <?DynamicCastToTypeId@E@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     22f: 	xor	rax, rax
+     232: 	jmp	0x237 <?DynamicCastToTypeId@E@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x15>
+     234: 	mov	rax, rcx
+     237: 	ret
+
+0000000000000238 <?GCMarkStaticMembers@E@Extra@bf@@KAXXZ>:
+     238: 	ret
+     239: 	nop
+     23a: 	nop
+     23b: 	nop
+     23c: 	nop
+
+000000000000023d <?Leaf@E@Extra@bf@@CATint@@Tint@@0@Z>:
+     23d: 	push	rbp
+     23f: 	sub	rsp, 0x20
+     243: 	mov	rbp, rsp
+     246: 	mov	r8, rcx
+     249: 	mov	qword ptr [rbp + 0x18], r8
+     24d: 	mov	qword ptr [rbp + 0x10], rdx
+     251: 	mov	qword ptr [rbp + 0x8], 0x0
+     259: 	push	qword ptr [rbp + 0x18]
+     25c: 	push	qword ptr [rbp + 0x10]
+     25f: 	inc	qword ptr [rbp + 0x18]
+     263: 	pop	rcx
+     264: 	pop	rax
+     265: 	add	rax, qword ptr [rbp + 0x18]
+     269: 	sub	rax, rcx
+     26c: 	mov	qword ptr [rbp + 0x8], rax
+     270: 	mov	r9, qword ptr [rbp + 0x18]
+     274: 	mov	rax, qword ptr [rbp + 0x8]
+     278: 	add	rax, r9
+     27b: 	lea	rsp, [rbp + 0x20]
+     27f: 	pop	rbp
+     281: 	ret
+
+0000000000000282 <?TAligned@E@Extra@bf@@CAXXZ>:
+     282: 	sub	rsp, 0x28
+     286: 	mov	rcx, qword ptr [rip]    # 0x28d <?TAligned@E@Extra@bf@@CAXXZ+0xb>
+     28d: 	call	0x292 <?TAligned@E@Extra@bf@@CAXXZ+0x10>
+     292: 	cmp	rax, 0x10
+     296: 	je	0x29c <?TAligned@E@Extra@bf@@CAXXZ+0x1a>
+     298: 	xor	cl, cl
+     29a: 	jmp	0x29f <?TAligned@E@Extra@bf@@CAXXZ+0x1d>
+     29c: 	mov	cl, 0x1
+     29f: 	mov	r9d, 0x23
+     2a5: 	lea	r8, [rip]               # 0x2ac <?TAligned@E@Extra@bf@@CAXXZ+0x2a>
+     2ac: 	lea	rdx, [rip]              # 0x2b3 <?TAligned@E@Extra@bf@@CAXXZ+0x31>
+     2b3: 	call	0x2b8 <?TAligned@E@Extra@bf@@CAXXZ+0x36>
+     2b8: 	add	rsp, 0x28
+     2bc: 	ret
+
+00000000000002bd <?TDyn@E@Extra@bf@@CAXXZ>:
+     2bd: 	sub	rsp, 0x28
+     2c1: 	mov	rcx, qword ptr [rip]    # 0x2c8 <?TDyn@E@Extra@bf@@CAXXZ+0xb>
+     2c8: 	call	0x2cd <?TDyn@E@Extra@bf@@CAXXZ+0x10>
+     2cd: 	cmp	rax, 0x17
+     2d1: 	je	0x2d7 <?TDyn@E@Extra@bf@@CAXXZ+0x1a>
+     2d3: 	xor	cl, cl
+     2d5: 	jmp	0x2da <?TDyn@E@Extra@bf@@CAXXZ+0x1d>
+     2d7: 	mov	cl, 0x1
+     2da: 	mov	r9d, 0x34
+     2e0: 	lea	r8, [rip]               # 0x2e7 <?TDyn@E@Extra@bf@@CAXXZ+0x2a>
+     2e7: 	lea	rdx, [rip]              # 0x2ee <?TDyn@E@Extra@bf@@CAXXZ+0x31>
+     2ee: 	call	0x2f3 <?TDyn@E@Extra@bf@@CAXXZ+0x36>
+     2f3: 	add	rsp, 0x28
+     2f7: 	ret
+
+00000000000002f8 <?TLeaf@E@Extra@bf@@CAXXZ>:
+     2f8: 	sub	rsp, 0x28
+     2fc: 	mov	rcx, qword ptr [rip]    # 0x303 <?TLeaf@E@Extra@bf@@CAXXZ+0xb>
+     303: 	mov	edx, 0x3
+     308: 	call	0x30d <?TLeaf@E@Extra@bf@@CAXXZ+0x15>
+     30d: 	cmp	rax, 0xe
+     311: 	je	0x317 <?TLeaf@E@Extra@bf@@CAXXZ+0x1f>
+     313: 	xor	cl, cl
+     315: 	jmp	0x31a <?TLeaf@E@Extra@bf@@CAXXZ+0x22>
+     317: 	mov	cl, 0x1
+     31a: 	mov	r9d, 0x15
+     320: 	lea	r8, [rip]               # 0x327 <?TLeaf@E@Extra@bf@@CAXXZ+0x2f>
+     327: 	lea	rdx, [rip]              # 0x32e <?TLeaf@E@Extra@bf@@CAXXZ+0x36>
+     32e: 	call	0x333 <?TLeaf@E@Extra@bf@@CAXXZ+0x3b>
+     333: 	add	rsp, 0x28
+     337: 	ret
+
+0000000000000338 <?__BfStaticCtor@E@Extra@bf@@SAXXZ>:
+     338: 	mov	al, byte ptr [rip]      # 0x33e <?__BfStaticCtor@E@Extra@bf@@SAXXZ+0x6>
+     33e: 	test	al, 0x1
+     341: 	jne	0x355 <?__BfStaticCtor@E@Extra@bf@@SAXXZ+0x1d>
+     343: 	mov	byte ptr [rip - 0x1], 0x1 # 0x349 <?__BfStaticCtor@E@Extra@bf@@SAXXZ+0x11>
+     34a: 	mov	qword ptr [rip - 0x4], 0x5 # 0x351 <?__BfStaticCtor@E@Extra@bf@@SAXXZ+0x19>
+     355: 	ret
+
+0000000000000356 <FORCELINKMOD_Extra_E>:
+     356: 	sub	rsp, 0x8
+     35a: 	add	rsp, 0x8
+     35e: 	ret
+
+rt__.lib(Extra_E2.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?Cpu@E2@Extra@bf@@CAHTint@@@Z>:
+       0: 	push	rbp
+       2: 	push	rbx
+       4: 	push	r12
+       6: 	push	r14
+       8: 	push	rdi
+       a: 	push	r13
+       c: 	push	rsi
+       e: 	sub	rsp, 0x40
+      12: 	mov	rbp, rsp
+      15: 	mov	rsi, rcx
+      18: 	sub	rsp, 0x40
+      1c: 	cmp	rsp, qword ptr [rsp]
+      20: 	lea	rax, [rsp + 0x20]
+      25: 	mov	qword ptr [rbp + 0x38], rax
+      29: 	and	qword ptr [rbp + 0x38], -0x40
+      2e: 	sub	rsp, 0x30
+      32: 	mov	rax, qword ptr [rbp + 0x38]
+      36: 	xor	r11, r11
+      39: 	mov	qword ptr [rax], r11
+      3c: 	mov	qword ptr [rax + 0x8], r11
+      40: 	mov	qword ptr [rax + 0x10], r11
+      44: 	mov	qword ptr [rax + 0x18], r11
+      48: 	mov	qword ptr [rax + 0x20], r11
+      4c: 	mov	qword ptr [rax + 0x28], r11
+      50: 	mov	qword ptr [rax + 0x30], r11
+      54: 	mov	qword ptr [rax + 0x38], r11
+      58: 	mov	rax, qword ptr [rbp + 0x38]
+      5c: 	lea	rdx, [rax + 0x8]
+      60: 	mov	rax, rdx
+      63: 	mov	qword ptr [rax], rsi
+      66: 	mov	rdx, rsi
+      69: 	lea	rax, [8*rsi]
+      71: 	add	rax, 0xf
+      75: 	and	rax, -0x10
+      79: 	call	0x7e <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x7e>
+      7e: 	sub	rsp, rax
+      81: 	lea	r13, [rsp + 0x20]
+      86: 	xor	rdi, rdi
+      89: 	test	rdx, rdx
+      8c: 	je	0x94 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x94>
+      8e: 	mov	r14, r13
+      91: 	mov	rdi, rdx
+      94: 	lea	r8, [8*rdx]
+      9c: 	xor	dl, dl
+      9e: 	mov	rcx, r13
+      a1: 	call	0xa6 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0xa6>
+      a6: 	mov	r12, r13
+      a9: 	lea	rax, [rsi - 0x1]
+      ad: 	mov	qword ptr [r12 + 8*rax], 0x7
+      b5: 	mov	dword ptr [rbp + 0x34], 0x0
+      bc: 	mov	dword ptr [rbp + 0x30], 0x0
+      c3: 	mov	dword ptr [rbp + 0x2c], 0x0
+      ca: 	mov	dword ptr [rbp + 0x28], 0x0
+      d1: 	xor	eax, eax
+      d3: 	cpuid
+      d5: 	mov	dword ptr [rbp + 0x34], eax
+      d8: 	mov	dword ptr [rbp + 0x30], ebx
+      db: 	mov	dword ptr [rbp + 0x2c], ecx
+      de: 	mov	dword ptr [rbp + 0x28], edx
+      e1: 	cmp	dword ptr [rbp + 0x34], 0x0
+      e5: 	jg	0xeb <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0xeb>
+      e7: 	xor	cl, cl
+      e9: 	jmp	0xee <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0xee>
+      eb: 	mov	cl, 0x1
+      ee: 	mov	r9d, 0x37
+      f4: 	lea	r8, [rip]               # 0xfb <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0xfb>
+      fb: 	lea	rdx, [rip]              # 0x102 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x102>
+     102: 	call	0x107 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x107>
+     107: 	xor	r13d, r13d
+     10a: 	xor	eax, eax
+     10c: 	cpuid
+     10e: 	mov	dword ptr [rbp + 0x24], ebx
+     111: 	mov	r13d, dword ptr [rbp + 0x24]
+     115: 	cmp	dword ptr [rbp + 0x30], r13d
+     119: 	je	0x11f <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x11f>
+     11b: 	xor	cl, cl
+     11d: 	jmp	0x122 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x122>
+     11f: 	mov	cl, 0x1
+     122: 	mov	r9d, 0x3a
+     128: 	lea	r8, [rip]               # 0x12f <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x12f>
+     12f: 	lea	rdx, [rip]              # 0x136 <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x136>
+     136: 	call	0x13b <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x13b>
+     13b: 	mov	rax, qword ptr [rbp + 0x38]
+     13f: 	lea	rdx, [rax + 0x8]
+     143: 	lea	rax, [rsi - 0x1]
+     147: 	mov	r9, qword ptr [r12 + 8*rax]
+     14b: 	mov	rax, rdx
+     14e: 	mov	r8, qword ptr [rax]
+     151: 	add	r8, r9
+     154: 	mov	eax, r8d
+     157: 	mov	rdx, r14
+     15a: 	test	rdi, rdi
+     15d: 	jle	0x16c <?Cpu@E2@Extra@bf@@CAHTint@@@Z+0x16c>
+     15f: 	movabs	rdi, -0x2222222222222223
+     169: 	mov	qword ptr [rdx], rdi
+     16c: 	lea	rsp, [rbp + 0x40]
+     170: 	pop	rsi
+     172: 	pop	r13
+     174: 	pop	rdi
+     176: 	pop	r14
+     178: 	pop	r12
+     17a: 	pop	rbx
+     17c: 	pop	rbp
+     17e: 	ret
+
+000000000000017f <?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z>:
+     17f: 	push	rbp
+     181: 	push	rdi
+     183: 	push	r12
+     185: 	push	rbx
+     187: 	push	rsi
+     189: 	sub	rsp, 0x40
+     18d: 	mov	rbp, rsp
+     190: 	mov	rsi, rcx
+     193: 	sub	rsp, 0x40
+     197: 	cmp	rsp, qword ptr [rsp]
+     19b: 	lea	rax, [rsp + 0x20]
+     1a0: 	mov	qword ptr [rbp + 0x38], rax
+     1a4: 	and	qword ptr [rbp + 0x38], -0x40
+     1a9: 	sub	rsp, 0x30
+     1ad: 	mov	rax, qword ptr [rbp + 0x38]
+     1b1: 	xor	r11, r11
+     1b4: 	mov	qword ptr [rax], r11
+     1b7: 	mov	qword ptr [rax + 0x8], r11
+     1bb: 	mov	qword ptr [rax + 0x10], r11
+     1bf: 	mov	qword ptr [rax + 0x18], r11
+     1c3: 	mov	qword ptr [rax + 0x20], r11
+     1c7: 	mov	qword ptr [rax + 0x28], r11
+     1cb: 	mov	qword ptr [rax + 0x30], r11
+     1cf: 	mov	qword ptr [rax + 0x38], r11
+     1d3: 	mov	rbx, qword ptr [rbp + 0x38]
+     1d7: 	lea	rax, [rbx + 0x8]
+     1db: 	mov	rbx, rax
+     1de: 	mov	qword ptr [rbx], rsi
+     1e1: 	mov	qword ptr [rbp + 0x30], rsi
+     1e5: 	mov	rdx, rsi
+     1e8: 	lea	rax, [8*rsi]
+     1f0: 	add	rax, 0xf
+     1f4: 	and	rax, -0x10
+     1f8: 	call	0x1fd <?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z+0x7e>
+     1fd: 	sub	rsp, rax
+     200: 	lea	rbx, [rsp + 0x20]
+     205: 	xor	r12, r12
+     208: 	test	rdx, rdx
+     20b: 	je	0x213 <?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z+0x94>
+     20d: 	mov	rdi, rbx
+     210: 	mov	r12, rdx
+     213: 	lea	r8, [8*rdx]
+     21b: 	xor	dl, dl
+     21d: 	mov	rcx, rbx
+     220: 	call	0x225 <?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z+0xa6>
+     225: 	mov	r8, rbx
+     228: 	lea	rax, [rsi - 0x1]
+     22c: 	mov	qword ptr [r8 + 8*rax], 0x7
+     234: 	mov	rax, qword ptr [rbp + 0x38]
+     238: 	lea	r9, [rax + 0x8]
+     23c: 	mov	rax, qword ptr [rbp + 0x38]
+     240: 	lea	rdx, [rax + 0x10]
+     244: 	mov	rbx, r9
+     247: 	mov	rax, rbx
+     24a: 	mov	qword ptr [rbp + 0x28], rax
+     24e: 	mov	rbx, rdx
+     251: 	mov	rax, rbx
+     254: 	mov	qword ptr [rbp + 0x20], rax
+     258: 	mov	rcx, qword ptr [rbp + 0x28]
+     25c: 	mov	rdx, qword ptr [rbp + 0x20]
+     260: 	push	qword ptr [rbp + 0x30]
+     263: 	mov	rbx, 0x5
+     26a: 	mov	rax, qword ptr [rcx]
+     26d: 	add	qword ptr [rbp + 0x30], rax
+     271: 	pop	qword ptr [rdx]
+     273: 	mov	rax, qword ptr [rbp + 0x38]
+     277: 	lea	r9, [rax + 0x10]
+     27b: 	mov	rdx, r9
+     27e: 	mov	rax, qword ptr [rdx]
+     281: 	mov	rbx, qword ptr [rbp + 0x30]
+     285: 	add	rbx, rax
+     288: 	lea	rdx, [rsi - 0x1]
+     28c: 	mov	rax, rbx
+     28f: 	add	rax, qword ptr [r8 + 8*rdx]
+     293: 	mov	rbx, rdi
+     296: 	test	r12, r12
+     299: 	jle	0x2a8 <?Dyn@E2@Extra@bf@@CATint@@Tint@@@Z+0x129>
+     29b: 	movabs	rdx, -0x2222222222222223
+     2a5: 	mov	qword ptr [rbx], rdx
+     2a8: 	lea	rsp, [rbp + 0x40]
+     2ac: 	pop	rsi
+     2ae: 	pop	rbx
+     2b0: 	pop	r12
+     2b2: 	pop	rdi
+     2b4: 	pop	rbp
+     2b6: 	ret
+
+00000000000002b7 <?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z>:
+     2b7: 	push	rbp
+     2b9: 	push	rdi
+     2bb: 	push	r12
+     2bd: 	push	rbx
+     2bf: 	push	rsi
+     2c1: 	sub	rsp, 0x60
+     2c5: 	mov	rbp, rsp
+     2c8: 	mov	rsi, rcx
+     2cb: 	sub	rsp, 0x40
+     2cf: 	cmp	rsp, qword ptr [rsp]
+     2d3: 	lea	rax, [rsp + 0x20]
+     2d8: 	mov	qword ptr [rbp + 0x58], rax
+     2dc: 	and	qword ptr [rbp + 0x58], -0x40
+     2e1: 	sub	rsp, 0x30
+     2e5: 	mov	rax, qword ptr [rbp + 0x58]
+     2e9: 	xor	r11, r11
+     2ec: 	mov	qword ptr [rax], r11
+     2ef: 	mov	qword ptr [rax + 0x8], r11
+     2f3: 	mov	qword ptr [rax + 0x10], r11
+     2f7: 	mov	qword ptr [rax + 0x18], r11
+     2fb: 	mov	qword ptr [rax + 0x20], r11
+     2ff: 	mov	qword ptr [rax + 0x28], r11
+     303: 	mov	qword ptr [rax + 0x30], r11
+     307: 	mov	qword ptr [rax + 0x38], r11
+     30b: 	mov	rbx, qword ptr [rbp + 0x58]
+     30f: 	lea	rax, [rbx + 0x8]
+     313: 	mov	rbx, rax
+     316: 	mov	qword ptr [rbx], rsi
+     319: 	mov	qword ptr [rbp + 0x50], rsi
+     31d: 	mov	rdx, rsi
+     320: 	lea	rax, [8*rsi]
+     328: 	add	rax, 0xf
+     32c: 	and	rax, -0x10
+     330: 	call	0x335 <?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z+0x7e>
+     335: 	sub	rsp, rax
+     338: 	lea	rbx, [rsp + 0x20]
+     33d: 	xor	r12, r12
+     340: 	test	rdx, rdx
+     343: 	je	0x34b <?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z+0x94>
+     345: 	mov	rdi, rbx
+     348: 	mov	r12, rdx
+     34b: 	lea	r8, [8*rdx]
+     353: 	xor	dl, dl
+     355: 	mov	rcx, rbx
+     358: 	call	0x35d <?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z+0xa6>
+     35d: 	mov	r8, rbx
+     360: 	lea	rax, [rsi - 0x1]
+     364: 	mov	qword ptr [r8 + 8*rax], 0x7
+     36c: 	xor	r9, r9
+     36f: 	xor	r11, r11
+     372: 	mov	rax, qword ptr [rbp + 0x58]
+     376: 	lea	r10, [rax + 0x8]
+     37a: 	mov	rax, qword ptr [rbp + 0x58]
+     37e: 	lea	rdx, [rax + 0x10]
+     382: 	mov	rbx, r10
+     385: 	mov	rax, rbx
+     388: 	mov	qword ptr [rbp + 0x48], rax
+     38c: 	mov	rbx, rdx
+     38f: 	mov	rax, rbx
+     392: 	mov	qword ptr [rbp + 0x40], rax
+     396: 	mov	qword ptr [rbp + 0x38], rsi
+     39a: 	mov	rcx, qword ptr [rbp + 0x48]
+     39e: 	mov	rdx, qword ptr [rbp + 0x40]
+     3a2: 	mov	rbx, qword ptr [rbp + 0x38]
+     3a6: 	push	qword ptr [rbp + 0x50]
+     3a9: 	add	rbx, 0x5
+     3ad: 	mov	rax, qword ptr [rcx]
+     3b0: 	add	qword ptr [rbp + 0x50], rax
+     3b4: 	mov	r10, rbx
+     3b7: 	pop	qword ptr [rdx]
+     3b9: 	mov	qword ptr [rbp + 0x30], r10
+     3bd: 	mov	r11, qword ptr [rbp + 0x30]
+     3c1: 	lea	rax, [rsi - 0x1]
+     3c5: 	mov	rbx, qword ptr [r8 + 8*rax]
+     3c9: 	mov	qword ptr [rbp + 0x20], rbx
+     3cd: 	mov	r10, qword ptr [rbp + 0x20]
+     3d1: 	mov	rbx, r10
+     3d4: 	shl	rbx
+     3d7: 	mov	qword ptr [rbp + 0x28], rbx
+     3db: 	mov	r9, qword ptr [rbp + 0x28]
+     3df: 	mov	rax, qword ptr [rbp + 0x58]
+     3e3: 	lea	r10, [rax + 0x10]
+     3e7: 	mov	rdx, r10
+     3ea: 	mov	rax, qword ptr [rdx]
+     3ed: 	mov	rbx, qword ptr [rbp + 0x50]
+     3f1: 	add	rbx, rax
+     3f4: 	lea	rax, [rsi - 0x1]
+     3f8: 	add	rbx, qword ptr [r8 + 8*rax]
+     3fc: 	imul	rax, r9, 0x3e8
+     403: 	add	rbx, rax
+     406: 	imul	rdx, r11, 0x989680
+     40d: 	mov	rax, rbx
+     410: 	add	rax, rdx
+     413: 	mov	rbx, rdi
+     416: 	test	r12, r12
+     419: 	jle	0x428 <?DynOut@E2@Extra@bf@@CATint@@Tint@@@Z+0x171>
+     41b: 	movabs	rdx, -0x2222222222222223
+     425: 	mov	qword ptr [rbx], rdx
+     428: 	lea	rsp, [rbp + 0x60]
+     42c: 	pop	rsi
+     42e: 	pop	rbx
+     430: 	pop	r12
+     432: 	pop	rdi
+     434: 	pop	rbp
+     436: 	ret
+
+0000000000000437 <?DynamicCastToTypeId@E2@Extra@bf@@IEAAPEAVObject@System@3@H@Z>:
+     437: 	cmp	edx, 0x3
+     43a: 	je	0x449 <?DynamicCastToTypeId@E2@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     43c: 	cmp	edx, 0x10c
+     442: 	je	0x449 <?DynamicCastToTypeId@E2@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     444: 	xor	rax, rax
+     447: 	jmp	0x44c <?DynamicCastToTypeId@E2@Extra@bf@@IEAAPEAVObject@System@3@H@Z+0x15>
+     449: 	mov	rax, rcx
+     44c: 	ret
+
+000000000000044d <?GCMarkStaticMembers@E2@Extra@bf@@KAXXZ>:
+     44d: 	ret
+     44e: 	nop
+     44f: 	nop
+     450: 	nop
+     451: 	nop
+
+0000000000000452 <?TCpu@E2@Extra@bf@@CAXXZ>:
+     452: 	sub	rsp, 0x28
+     456: 	mov	rcx, qword ptr [rip]    # 0x45d <?TCpu@E2@Extra@bf@@CAXXZ+0xb>
+     45d: 	call	0x462 <?TCpu@E2@Extra@bf@@CAXXZ+0x10>
+     462: 	cmp	eax, 0xc
+     465: 	je	0x46b <?TCpu@E2@Extra@bf@@CAXXZ+0x19>
+     467: 	xor	cl, cl
+     469: 	jmp	0x46e <?TCpu@E2@Extra@bf@@CAXXZ+0x1c>
+     46b: 	mov	cl, 0x1
+     46e: 	mov	r9d, 0x3d
+     474: 	lea	r8, [rip]               # 0x47b <?TCpu@E2@Extra@bf@@CAXXZ+0x29>
+     47b: 	lea	rdx, [rip]              # 0x482 <?TCpu@E2@Extra@bf@@CAXXZ+0x30>
+     482: 	call	0x487 <?TCpu@E2@Extra@bf@@CAXXZ+0x35>
+     487: 	add	rsp, 0x28
+     48b: 	ret
+
+000000000000048c <?TDyn@E2@Extra@bf@@CAXXZ>:
+     48c: 	sub	rsp, 0x28
+     490: 	mov	rcx, qword ptr [rip]    # 0x497 <?TDyn@E2@Extra@bf@@CAXXZ+0xb>
+     497: 	call	0x49c <?TDyn@E2@Extra@bf@@CAXXZ+0x10>
+     49c: 	cmp	rax, 0x16
+     4a0: 	je	0x4a6 <?TDyn@E2@Extra@bf@@CAXXZ+0x1a>
+     4a2: 	xor	cl, cl
+     4a4: 	jmp	0x4a9 <?TDyn@E2@Extra@bf@@CAXXZ+0x1d>
+     4a6: 	mov	cl, 0x1
+     4a9: 	mov	r9d, 0x15
+     4af: 	lea	r8, [rip]               # 0x4b6 <?TDyn@E2@Extra@bf@@CAXXZ+0x2a>
+     4b6: 	lea	rdx, [rip]              # 0x4bd <?TDyn@E2@Extra@bf@@CAXXZ+0x31>
+     4bd: 	call	0x4c2 <?TDyn@E2@Extra@bf@@CAXXZ+0x36>
+     4c2: 	add	rsp, 0x28
+     4c6: 	ret
+
+00000000000004c7 <?TDynOut@E2@Extra@bf@@CAXXZ>:
+     4c7: 	push	rdi
+     4c9: 	push	rsi
+     4cb: 	push	r12
+     4cd: 	push	rbx
+     4cf: 	sub	rsp, 0x98
+     4d6: 	mov	rcx, qword ptr [rip]    # 0x4dd <?TDynOut@E2@Extra@bf@@CAXXZ+0x16>
+     4dd: 	call	0x4e2 <?TDynOut@E2@Extra@bf@@CAXXZ+0x1b>
+     4e2: 	mov	rbx, rax
+     4e5: 	cmp	rbx, 0x5f617c6
+     4ec: 	je	0x4f5 <?TDynOut@E2@Extra@bf@@CAXXZ+0x2e>
+     4ee: 	xor	al, al
+     4f0: 	mov	r12b, al
+     4f3: 	jmp	0x4fb <?TDynOut@E2@Extra@bf@@CAXXZ+0x34>
+     4f5: 	mov	al, 0x1
+     4f8: 	mov	r12b, al
+     4fb: 	lea	rsi, [rsp + 0x70]
+     500: 	xor	r9b, r9b
+     503: 	mov	r8d, 0x28
+     509: 	lea	rdx, [rip]              # 0x510 <?TDynOut@E2@Extra@bf@@CAXXZ+0x49>
+     510: 	lea	rcx, [rsp + 0x70]
+     515: 	call	0x51a <?TDynOut@E2@Extra@bf@@CAXXZ+0x53>
+     51a: 	lea	rcx, [rsp + 0x70]
+     51f: 	call	0x524 <?TDynOut@E2@Extra@bf@@CAXXZ+0x5d>
+     524: 	lea	rax, [rsp + 0x70]
+     529: 	mov	qword ptr [rsp + 0x68], rax
+     52e: 	add	qword ptr [rsp + 0x68], 0x20
+     534: 	lea	rdx, [rsp + 0x68]
+     539: 	lea	rcx, [rsp + 0x70]
+     53e: 	call	0x543 <?TDynOut@E2@Extra@bf@@CAXXZ+0x7c>
+     543: 	lea	rax, [rsp + 0x50]
+     548: 	mov	qword ptr [rsp + 0x58], rax
+     54d: 	mov	qword ptr [rsp + 0x60], 0x1
+     556: 	lea	rdi, [rsp + 0x38]
+     55b: 	xor	r9b, r9b
+     55e: 	mov	r8d, 0x18
+     564: 	lea	rdx, [rip]              # 0x56b <?TDynOut@E2@Extra@bf@@CAXXZ+0xa4>
+     56b: 	lea	rcx, [rsp + 0x38]
+     570: 	call	0x575 <?TDynOut@E2@Extra@bf@@CAXXZ+0xae>
+     575: 	mov	qword ptr [rsp + 0x48], rbx
+     57a: 	lea	rax, [rsp + 0x38]
+     57f: 	mov	qword ptr [rsp + 0x50], rax
+     584: 	lea	r8, [rip]               # 0x58b <?TDynOut@E2@Extra@bf@@CAXXZ+0xc4>
+     58b: 	lea	rax, [rsp + 0x58]
+     590: 	mov	qword ptr [rsp + 0x20], rax
+     595: 	mov	r9d, 0x6
+     59b: 	lea	rdx, [rsp + 0x37]
+     5a0: 	lea	rcx, [rsp + 0x70]
+     5a5: 	call	0x5aa <?TDynOut@E2@Extra@bf@@CAXXZ+0xe3>
+     5aa: 	lea	rcx, [rsp + 0x37]
+     5af: 	call	0x5b4 <?TDynOut@E2@Extra@bf@@CAXXZ+0xed>
+     5b4: 	mov	r9d, 0x29
+     5ba: 	lea	r8, [rip]               # 0x5c1 <?TDynOut@E2@Extra@bf@@CAXXZ+0xfa>
+     5c1: 	lea	rdx, [rsp + 0x70]
+     5c6: 	mov	cl, r12b
+     5c9: 	call	0x5ce <?TDynOut@E2@Extra@bf@@CAXXZ+0x107>
+     5ce: 	mov	rcx, rdi
+     5d1: 	call	0x5d6 <?TDynOut@E2@Extra@bf@@CAXXZ+0x10f>
+     5d6: 	mov	rcx, rsi
+     5d9: 	call	0x5de <?TDynOut@E2@Extra@bf@@CAXXZ+0x117>
+     5de: 	add	rsp, 0x98
+     5e5: 	pop	rbx
+     5e7: 	pop	r12
+     5e9: 	pop	rsi
+     5eb: 	pop	rdi
+     5ed: 	ret
+
+00000000000005ee <?__BfStaticCtor@E2@Extra@bf@@SAXXZ>:
+     5ee: 	mov	al, byte ptr [rip]      # 0x5f4 <?__BfStaticCtor@E2@Extra@bf@@SAXXZ+0x6>
+     5f4: 	test	al, 0x1
+     5f7: 	jne	0x60b <?__BfStaticCtor@E2@Extra@bf@@SAXXZ+0x1d>
+     5f9: 	mov	byte ptr [rip - 0x1], 0x1 # 0x5ff <?__BfStaticCtor@E2@Extra@bf@@SAXXZ+0x11>
+     600: 	mov	qword ptr [rip - 0x4], 0x5 # 0x607 <?__BfStaticCtor@E2@Extra@bf@@SAXXZ+0x19>
+     60b: 	ret
+
+000000000000060c <FORCELINKMOD_Extra_E2>:
+     60c: 	sub	rsp, 0x8
+     610: 	add	rsp, 0x8
+     614: 	ret
+
+rt__.lib(Extra_E3.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?GCFindTLSMembers@E3@Extra@bf@@KAXXZ>:
+       0: 	ret
+       1: 	nop
+       2: 	nop
+       3: 	nop
+       4: 	nop
+
+0000000000000005 <?GCMarkStaticMembers@E3@Extra@bf@@KAXXZ>:
+       5: 	ret
+       6: 	nop
+       7: 	nop
+       8: 	nop
+       9: 	nop
+
+000000000000000a <?TTls@E3@Extra@bf@@CAXXZ>:
+       a: 	push	rbx
+       c: 	sub	rsp, 0x30
+      10: 	mov	eax, dword ptr [rip]    # 0x16 <?TTls@E3@Extra@bf@@CAXXZ+0xc>
+      16: 	mov	rbx, qword ptr gs:[0x58]
+      1f: 	mov	rbx, qword ptr [rbx + 8*rax]
+      23: 	mov	qword ptr [rbx], 0x5
+      2e: 	mov	qword ptr [rsp + 0x28], 0x0
+      37: 	lea	rax, [rbx]
+      3e: 	mov	qword ptr [rsp + 0x20], rax
+      43: 	mov	rcx, qword ptr [rsp + 0x20]
+      48: 	add	qword ptr [rcx], 0x2
+      4c: 	mov	rax, qword ptr [rcx]
+      4f: 	mov	qword ptr [rsp + 0x28], rax
+      54: 	mov	rax, qword ptr [rbx]
+      5b: 	cmp	rax, 0x7
+      5f: 	jne	0x69 <?TTls@E3@Extra@bf@@CAXXZ+0x5f>
+      61: 	cmp	qword ptr [rsp + 0x28], 0x7
+      67: 	je	0x6d <?TTls@E3@Extra@bf@@CAXXZ+0x63>
+      69: 	xor	cl, cl
+      6b: 	jmp	0x70 <?TTls@E3@Extra@bf@@CAXXZ+0x66>
+      6d: 	mov	cl, 0x1
+      70: 	mov	r9d, 0xa
+      76: 	lea	r8, [rip]               # 0x7d <?TTls@E3@Extra@bf@@CAXXZ+0x73>
+      7d: 	lea	rdx, [rip]              # 0x84 <?TTls@E3@Extra@bf@@CAXXZ+0x7a>
+      84: 	call	0x89 <?TTls@E3@Extra@bf@@CAXXZ+0x7f>
+      89: 	add	rsp, 0x30
+      8d: 	pop	rbx
+      8f: 	ret
+
+0000000000000090 <FORCELINKMOD_Extra_E3>:
+      90: 	sub	rsp, 0x8
+      94: 	add	rsp, 0x8
+      98: 	ret
+
+rt__.lib(Tests_InlineAsm.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <??$Double@E@InlineAsm@Tests@bf@@CAEE@Z>:
+       0: 	sub	rsp, 0x8
+       4: 	mov	dl, cl
+       6: 	mov	byte ptr [rsp + 0x7], dl
+       a: 	mov	byte ptr [rsp + 0x6], cl
+       e: 	xor	r10d, r10d
+      11: 	mov	r10b, byte ptr [rsp + 0x7]
+      16: 	xor	r9d, r9d
+      19: 	mov	r9b, byte ptr [rsp + 0x6]
+      1e: 	test	r9b, r9b
+      21: 	je	0x26 <??$Double@E@InlineAsm@Tests@bf@@CAEE@Z+0x26>
+      23: 	add	r10b, r9b
+      26: 	mov	byte ptr [rsp + 0x7], r10b
+      2b: 	mov	dl, byte ptr [rsp + 0x7]
+      2f: 	mov	al, dl
+      31: 	add	rsp, 0x8
+      35: 	ret
+
+0000000000000036 <??$Double@H@InlineAsm@Tests@bf@@CAHH@Z>:
+      36: 	sub	rsp, 0x8
+      3a: 	mov	edx, ecx
+      3c: 	mov	dword ptr [rsp + 0x4], edx
+      40: 	mov	dword ptr [rsp], ecx
+      43: 	mov	r10d, dword ptr [rsp + 0x4]
+      48: 	mov	r9d, dword ptr [rsp]
+      4c: 	test	r9d, r9d
+      4f: 	je	0x54 <??$Double@H@InlineAsm@Tests@bf@@CAHH@Z+0x1e>
+      51: 	add	r10d, r9d
+      54: 	mov	dword ptr [rsp + 0x4], r10d
+      59: 	mov	edx, dword ptr [rsp + 0x4]
+      5d: 	mov	eax, edx
+      5f: 	add	rsp, 0x8
+      63: 	ret
+
+0000000000000064 <??$Double@_J@InlineAsm@Tests@bf@@CA_J_J@Z>:
+      64: 	sub	rsp, 0x18
+      68: 	mov	rdx, rcx
+      6b: 	mov	qword ptr [rsp + 0x10], rdx
+      70: 	mov	qword ptr [rsp + 0x8], rcx
+      75: 	mov	r10, qword ptr [rsp + 0x10]
+      7a: 	mov	r9, qword ptr [rsp + 0x8]
+      7f: 	test	r9, r9
+      82: 	je	0x87 <??$Double@_J@InlineAsm@Tests@bf@@CA_J_J@Z+0x23>
+      84: 	add	r10, r9
+      87: 	mov	qword ptr [rsp + 0x10], r10
+      8c: 	mov	rdx, qword ptr [rsp + 0x10]
+      91: 	mov	rax, rdx
+      94: 	add	rsp, 0x18
+      98: 	ret
+
+0000000000000099 <??$SizeOf@H@InlineAsm@Tests@bf@@CATint@@XZ>:
+      99: 	sub	rsp, 0x8
+      9d: 	xor	rcx, rcx
+      a0: 	mov	r10, 0x4
+      a7: 	mov	qword ptr [rsp], r10
+      ab: 	mov	rcx, qword ptr [rsp]
+      af: 	mov	rax, rcx
+      b2: 	add	rsp, 0x8
+      b6: 	ret
+
+00000000000000b7 <??$SizeOf@UItem@InlineAsm@Tests@bf@@@InlineAsm@Tests@bf@@CATint@@XZ>:
+      b7: 	sub	rsp, 0x8
+      bb: 	xor	rcx, rcx
+      be: 	mov	r10, 0x10
+      c5: 	mov	qword ptr [rsp], r10
+      c9: 	mov	rcx, qword ptr [rsp]
+      cd: 	mov	rax, rcx
+      d0: 	add	rsp, 0x8
+      d4: 	ret
+
+00000000000000d5 <?AddArgs@InlineAsm@Tests@bf@@CA_J_JUItem@123@@Z>:
+      d5: 	sub	rsp, 0x18
+      d9: 	mov	qword ptr [rsp + 0x10], rcx
+      de: 	mov	qword ptr [rsp + 0x8], 0x0
+      e7: 	lea	rax, [rdx + 0x8]
+      eb: 	mov	qword ptr [rsp], rax
+      ef: 	mov	rcx, qword ptr [rsp]
+      f3: 	mov	rax, qword ptr [rsp + 0x10]
+      f8: 	add	rax, qword ptr [rcx]
+      fb: 	mov	qword ptr [rsp + 0x8], rax
+     100: 	mov	rax, qword ptr [rsp + 0x8]
+     105: 	add	rsp, 0x18
+     109: 	ret
+
+000000000000010a <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z>:
+     10a: 	push	rdi
+     10c: 	push	r15
+     10e: 	push	r14
+     110: 	push	r13
+     112: 	push	r12
+     114: 	push	rsi
+     116: 	push	rbx
+     118: 	sub	rsp, 0xd0
+     11f: 	movaps	xmmword ptr [rsp + 0xc0], xmm6
+     127: 	mov	rbx, rcx
+     12a: 	mov	rsi, rdx
+     12d: 	lea	r12, [rsp + 0x98]
+     135: 	xor	r9b, r9b
+     138: 	mov	r8d, 0x28
+     13e: 	lea	rdx, [rip]              # 0x145 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x3b>
+     145: 	lea	rcx, [rsp + 0x98]
+     14d: 	call	0x152 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x48>
+     152: 	lea	rcx, [rsp + 0x98]
+     15a: 	call	0x15f <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x55>
+     15f: 	lea	rax, [rsp + 0x98]
+     167: 	mov	qword ptr [rsp + 0x90], rax
+     16f: 	add	qword ptr [rsp + 0x90], 0x20
+     178: 	lea	rdx, [rsp + 0x90]
+     180: 	lea	rcx, [rsp + 0x98]
+     188: 	call	0x18d <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x83>
+     18d: 	lea	r13, [rsp + 0x98]
+     195: 	movsd	xmm0, xmm6              # xmm0 = xmm6[0],xmm0[1]
+     199: 	cvtsi2sd	xmm0, rsi
+     19e: 	movsd	xmm6, xmm0              # xmm6 = xmm0[0],xmm6[1]
+     1a2: 	cmp	byte ptr [r13], -0x80
+     1a7: 	jb	0x1aa <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0xa0>
+     1a9: 	int3
+     1aa: 	lea	rax, [rsp + 0x70]
+     1af: 	mov	qword ptr [rsp + 0x80], rax
+     1b7: 	mov	qword ptr [rsp + 0x88], 0x2
+     1c3: 	lea	r14, [rsp + 0x58]
+     1c8: 	xor	r9b, r9b
+     1cb: 	mov	r8d, 0x18
+     1d1: 	lea	rdx, [rip]              # 0x1d8 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0xce>
+     1d8: 	lea	rcx, [rsp + 0x58]
+     1dd: 	call	0x1e2 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0xd8>
+     1e2: 	mov	qword ptr [rsp + 0x68], rbx
+     1e7: 	lea	rax, [rsp + 0x58]
+     1ec: 	mov	qword ptr [rsp + 0x70], rax
+     1f1: 	lea	r15, [rsp + 0x40]
+     1f6: 	xor	r9b, r9b
+     1f9: 	mov	r8d, 0x18
+     1ff: 	lea	rdx, [rip]              # 0x206 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0xfc>
+     206: 	lea	rcx, [rsp + 0x40]
+     20b: 	call	0x210 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x106>
+     210: 	movsd	xmm0, xmm6              # xmm0 = xmm6[0],xmm0[1]
+     214: 	movsd	qword ptr [rsp + 0x50], xmm0
+     21a: 	lea	rax, [rsp + 0x40]
+     21f: 	mov	qword ptr [rsp + 0x78], rax
+     224: 	lea	r8, [rip]               # 0x22b <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x121>
+     22b: 	lea	rax, [rsp + 0x80]
+     233: 	mov	qword ptr [rsp + 0x20], rax
+     238: 	mov	r9d, 0x5
+     23e: 	lea	rdx, [rsp + 0x3f]
+     243: 	mov	rcx, r13
+     246: 	call	0x24b <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x141>
+     24b: 	lea	rcx, [rsp + 0x3f]
+     250: 	call	0x255 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x14b>
+     255: 	lea	rdx, [rip]              # 0x25c <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x152>
+     25c: 	mov	rcx, r13
+     25f: 	call	0x264 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x15a>
+     264: 	mov	r9d, 0x2ca
+     26a: 	lea	r8, [rip]               # 0x271 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x167>
+     271: 	lea	rdx, [rip]              # 0x278 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x16e>
+     278: 	mov	cl, al
+     27a: 	call	0x27f <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x175>
+     27f: 	imul	rax, rbx, 0xa
+     283: 	mov	rdi, rax
+     286: 	add	rdi, rsi
+     289: 	mov	rcx, r15
+     28c: 	call	0x291 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x187>
+     291: 	mov	rcx, r14
+     294: 	call	0x299 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x18f>
+     299: 	mov	rcx, r12
+     29c: 	call	0x2a1 <?CallTarget@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z+0x197>
+     2a1: 	mov	rax, rdi
+     2a4: 	movaps	xmm6, xmmword ptr [rsp + 0xc0]
+     2ac: 	add	rsp, 0xd0
+     2b3: 	pop	rbx
+     2b5: 	pop	rsi
+     2b7: 	pop	r12
+     2b9: 	pop	r13
+     2bb: 	pop	r14
+     2bd: 	pop	r15
+     2bf: 	pop	rdi
+     2c1: 	ret
+
+00000000000002c2 <?CountBits@InlineAsm@Tests@bf@@CATint@@Tint@@@Z>:
+     2c2: 	sub	rsp, 0x18
+     2c6: 	xor	rdx, rdx
+     2c9: 	mov	qword ptr [rsp + 0x10], rcx
+     2ce: 	mov	r10, qword ptr [rsp + 0x10]
+     2d3: 	xor	r9, r9
+     2d6: 	test	r10, r10
+     2d9: 	je	0x2e7 <?CountBits@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x25>
+     2db: 	lea	rax, [r10 - 0x1]
+     2df: 	and	r10, rax
+     2e2: 	inc	r9
+     2e5: 	jmp	0x2d6 <?CountBits@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x14>
+     2e7: 	mov	qword ptr [rsp + 0x8], r9
+     2ec: 	mov	rdx, qword ptr [rsp + 0x8]
+     2f1: 	mov	rax, rdx
+     2f4: 	add	rsp, 0x18
+     2f8: 	ret
+
+00000000000002f9 <?DynamicCastToTypeId@InlineAsm@Tests@bf@@IEAAPEAVObject@System@3@H@Z>:
+     2f9: 	cmp	edx, 0x3
+     2fc: 	je	0x30b <?DynamicCastToTypeId@InlineAsm@Tests@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     2fe: 	cmp	edx, 0x109
+     304: 	je	0x30b <?DynamicCastToTypeId@InlineAsm@Tests@bf@@IEAAPEAVObject@System@3@H@Z+0x12>
+     306: 	xor	rax, rax
+     309: 	jmp	0x30e <?DynamicCastToTypeId@InlineAsm@Tests@bf@@IEAAPEAVObject@System@3@H@Z+0x15>
+     30b: 	mov	rax, rcx
+     30e: 	ret
+
+000000000000030f <?GCMarkStaticMembers@InlineAsm@Tests@bf@@KAXXZ>:
+     30f: 	ret
+     310: 	nop
+     311: 	nop
+     312: 	nop
+     313: 	nop
+
+0000000000000314 <?GetValue@InlineAsm@Tests@bf@@CATint@@Tint@@@Z>:
+     314: 	mov	rdx, qword ptr [rip]    # 0x31b <?GetValue@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x7>
+     31b: 	mov	rax, rdx
+     31e: 	add	rax, rcx
+     321: 	ret
+
+0000000000000322 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ>:
+     322: 	push	r15
+     324: 	push	r14
+     326: 	push	r13
+     328: 	push	r12
+     32a: 	push	rdi
+     32c: 	push	rsi
+     32e: 	push	rbx
+     330: 	sub	rsp, 0xb0
+     337: 	lea	rbx, [rip]              # 0x33e <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1c>
+     33e: 	mov	rcx, -0x3e7
+     345: 	call	0x34a <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x28>
+     34a: 	mov	rsi, rax
+     34d: 	xor	rdi, rdi
+     350: 	xor	r12, r12
+     353: 	mov	dword ptr [rsp + 0xac], 0x0
+     35e: 	mov	qword ptr [rsp + 0x58], rbx
+     363: 	mov	qword ptr [rsp + 0x50], rsi
+     368: 	mov	r10, qword ptr [rsp + 0x58]
+     36d: 	mov	r9, qword ptr [rsp + 0x50]
+     372: 	mov	r8, qword ptr [r10 + 8*r9 + 0x10]
+     377: 	mov	r11, qword ptr [r10 + 8*r9 - 0x8]
+     37c: 	add	qword ptr [r10 + 0x18], 0x2
+     381: 	mov	qword ptr [rsp + 0x48], r8
+     386: 	mov	qword ptr [rsp + 0x40], r11
+     38b: 	mov	rdi, qword ptr [rsp + 0x48]
+     390: 	mov	r12, qword ptr [rsp + 0x40]
+     395: 	cmp	rdi, 0x28
+     399: 	je	0x39f <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x7d>
+     39b: 	xor	cl, cl
+     39d: 	jmp	0x3a2 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x80>
+     39f: 	mov	cl, 0x1
+     3a2: 	mov	r9d, 0x146
+     3a8: 	lea	r8, [rip]               # 0x3af <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x8d>
+     3af: 	lea	rdx, [rip]              # 0x3b6 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x94>
+     3b6: 	call	0x3bb <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x99>
+     3bb: 	cmp	r12, 0xa
+     3bf: 	je	0x3c5 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xa3>
+     3c1: 	xor	cl, cl
+     3c3: 	jmp	0x3c8 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xa6>
+     3c5: 	mov	cl, 0x1
+     3c8: 	mov	r9d, 0x147
+     3ce: 	lea	r8, [rip]               # 0x3d5 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xb3>
+     3d5: 	lea	rdx, [rip]              # 0x3dc <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xba>
+     3dc: 	call	0x3e1 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xbf>
+     3e1: 	lea	rax, [rip]              # 0x3e8 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xc6>
+     3e8: 	cmp	qword ptr [rax + 0x18], 0x2a
+     3ed: 	je	0x3f3 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xd1>
+     3ef: 	xor	cl, cl
+     3f1: 	jmp	0x3f6 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xd4>
+     3f3: 	mov	cl, 0x1
+     3f6: 	mov	r9d, 0x148
+     3fc: 	lea	r8, [rip]               # 0x403 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xe1>
+     403: 	lea	rdx, [rip]              # 0x40a <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xe8>
+     40a: 	call	0x40f <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xed>
+     40f: 	lea	rax, [rip]              # 0x416 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0xf4>
+     416: 	mov	qword ptr [rax + 0x18], 0x28
+     41e: 	lea	rcx, [rsp + 0x98]
+     426: 	call	0x42b <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x109>
+     42b: 	lea	rax, [rsp + 0x98]
+     433: 	mov	dword ptr [rsp + 0x98], 0x1
+     43e: 	mov	dword ptr [rsp + 0x9c], 0x2
+     449: 	mov	qword ptr [rsp + 0xa0], 0x3
+     455: 	lea	rcx, [rsp + 0x88]
+     45d: 	call	0x462 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x140>
+     462: 	lea	rax, [rsp + 0x88]
+     46a: 	mov	dword ptr [rsp + 0x88], 0x4
+     475: 	mov	dword ptr [rsp + 0x8c], 0x5
+     480: 	mov	qword ptr [rsp + 0x90], 0x6
+     48c: 	mov	r11, qword ptr [rsp + 0x98]
+     494: 	mov	qword ptr [rsp + 0x68], r11
+     499: 	mov	r11, qword ptr [rsp + 0xa0]
+     4a1: 	mov	qword ptr [rsp + 0x70], r11
+     4a6: 	mov	r11, qword ptr [rsp + 0x88]
+     4ae: 	mov	qword ptr [rsp + 0x78], r11
+     4b3: 	mov	r11, qword ptr [rsp + 0x90]
+     4bb: 	mov	qword ptr [rsp + 0x80], r11
+     4c3: 	lea	r13, [rsp + 0x68]
+     4c8: 	xor	r14d, r14d
+     4cb: 	xor	r15, r15
+     4ce: 	mov	qword ptr [rsp + 0x38], r13
+     4d3: 	mov	r10, qword ptr [rsp + 0x38]
+     4d8: 	mov	r9d, dword ptr [r10 + 0x14]
+     4dc: 	mov	r8, qword ptr [r10 + 0x8]
+     4e0: 	mov	dword ptr [rsp + 0x34], r9d
+     4e5: 	mov	qword ptr [rsp + 0x28], r8
+     4ea: 	mov	r14d, dword ptr [rsp + 0x34]
+     4ef: 	mov	r15, qword ptr [rsp + 0x28]
+     4f4: 	cmp	r14d, 0x5
+     4f8: 	je	0x4fe <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1dc>
+     4fa: 	xor	cl, cl
+     4fc: 	jmp	0x501 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1df>
+     4fe: 	mov	cl, 0x1
+     501: 	mov	r9d, 0x154
+     507: 	lea	r8, [rip]               # 0x50e <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1ec>
+     50e: 	lea	rdx, [rip]              # 0x515 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1f3>
+     515: 	call	0x51a <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x1f8>
+     51a: 	cmp	r15, 0x3
+     51e: 	je	0x524 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x202>
+     520: 	xor	cl, cl
+     522: 	jmp	0x527 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x205>
+     524: 	mov	cl, 0x1
+     527: 	mov	r9d, 0x155
+     52d: 	lea	r8, [rip]               # 0x534 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x212>
+     534: 	lea	rdx, [rip]              # 0x53b <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x219>
+     53b: 	call	0x540 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x21e>
+     540: 	mov	qword ptr [rsp + 0x60], 0x1
+     549: 	nop
+     54a: 	lea	rax, [rsp + 0x60]
+     54f: 	mov	qword ptr [rax], 0x63
+     556: 	cmp	qword ptr [rsp + 0x60], 0x63
+     55c: 	je	0x562 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x240>
+     55e: 	xor	cl, cl
+     560: 	jmp	0x565 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x243>
+     562: 	mov	cl, 0x1
+     565: 	mov	r9d, 0x15e
+     56b: 	lea	r8, [rip]               # 0x572 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x250>
+     572: 	lea	rdx, [rip]              # 0x579 <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x257>
+     579: 	call	0x57e <?TestAddress@InlineAsm@Tests@bf@@CAXXZ+0x25c>
+     57e: 	add	rsp, 0xb0
+     585: 	pop	rbx
+     587: 	pop	rsi
+     589: 	pop	rdi
+     58b: 	pop	r12
+     58d: 	pop	r13
+     58f: 	pop	r14
+     591: 	pop	r15
+     593: 	ret
+
+0000000000000594 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ>:
+     594: 	sub	rsp, 0x28
+     598: 	mov	rcx, -0x3e3
+     59f: 	call	0x5a4 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x10>
+     5a4: 	mov	rcx, rax
+     5a7: 	call	0x5ac <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x18>
+     5ac: 	cmp	rax, 0xc
+     5b0: 	je	0x5b6 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x22>
+     5b2: 	xor	cl, cl
+     5b4: 	jmp	0x5b9 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x25>
+     5b6: 	mov	cl, 0x1
+     5b9: 	mov	r9d, 0x2a3
+     5bf: 	lea	r8, [rip]               # 0x5c6 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x32>
+     5c6: 	lea	rdx, [rip]              # 0x5cd <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x39>
+     5cd: 	call	0x5d2 <?TestBasePointer@InlineAsm@Tests@bf@@CAXXZ+0x3e>
+     5d2: 	add	rsp, 0x28
+     5d6: 	ret
+
+00000000000005d7 <?TestCall@InlineAsm@Tests@bf@@CAXXZ>:
+     5d7: 	push	rbp
+     5d9: 	push	r15
+     5db: 	push	rsi
+     5dd: 	push	rbx
+     5df: 	sub	rsp, 0x68
+     5e3: 	mov	rbp, rsp
+     5e6: 	mov	ecx, 0x1
+     5eb: 	call	0x5f0 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x19>
+     5f0: 	mov	rbx, rax
+     5f3: 	mov	ecx, 0x2
+     5f8: 	call	0x5fd <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x26>
+     5fd: 	mov	rsi, rax
+     600: 	mov	ecx, 0x3
+     605: 	call	0x60a <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x33>
+     60a: 	mov	qword ptr [rbp + 0x60], rax
+     60e: 	mov	qword ptr [rbp + 0x58], 0x0
+     616: 	lea	rax, [rip]              # 0x61d <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x46>
+     61d: 	mov	qword ptr [rbp + 0x50], rax
+     621: 	mov	qword ptr [rbp + 0x48], rbx
+     625: 	mov	qword ptr [rbp + 0x40], rsi
+     629: 	mov	rax, qword ptr [rbp + 0x50]
+     62d: 	mov	qword ptr [rbp + 0x38], rax
+     631: 	mov	rcx, qword ptr [rbp + 0x48]
+     635: 	mov	rdx, qword ptr [rbp + 0x40]
+     639: 	mov	r15, qword ptr [rbp + 0x38]
+     63d: 	sub	rsp, 0x20
+     641: 	call	r15
+     644: 	add	rsp, 0x20
+     648: 	mov	qword ptr [rbp + 0x30], rax
+     64c: 	mov	rax, qword ptr [rbp + 0x30]
+     650: 	mov	qword ptr [rbp + 0x58], rax
+     654: 	cmp	qword ptr [rbp + 0x58], 0x2b04
+     65c: 	je	0x662 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x8b>
+     65e: 	xor	cl, cl
+     660: 	jmp	0x665 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x8e>
+     662: 	mov	cl, 0x1
+     665: 	mov	r9d, 0x2dc
+     66b: 	lea	r8, [rip]               # 0x672 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x9b>
+     672: 	lea	rdx, [rip]              # 0x679 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xa2>
+     679: 	call	0x67e <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xa7>
+     67e: 	mov	qword ptr [rbp + 0x28], rbx
+     682: 	mov	qword ptr [rbp + 0x20], rsi
+     686: 	mov	rcx, qword ptr [rbp + 0x28]
+     68a: 	mov	rdx, qword ptr [rbp + 0x20]
+     68e: 	sub	rsp, 0x20
+     692: 	call	qword ptr [rbp + 0x50]
+     695: 	add	rsp, 0x20
+     699: 	mov	qword ptr [rbp + 0x58], rax
+     69d: 	inc	qword ptr [rbp + 0x60]
+     6a1: 	cmp	qword ptr [rbp + 0x58], 0x2b04
+     6a9: 	je	0x6af <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xd8>
+     6ab: 	xor	cl, cl
+     6ad: 	jmp	0x6b2 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xdb>
+     6af: 	mov	cl, 0x1
+     6b2: 	mov	r9d, 0x2e7
+     6b8: 	lea	r8, [rip]               # 0x6bf <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xe8>
+     6bf: 	lea	rdx, [rip]              # 0x6c6 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xef>
+     6c6: 	call	0x6cb <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0xf4>
+     6cb: 	cmp	rbx, 0x3e9
+     6d2: 	jne	0x6e7 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x110>
+     6d4: 	cmp	rsi, 0x3ea
+     6db: 	jne	0x6e7 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x110>
+     6dd: 	cmp	qword ptr [rbp + 0x60], 0x3ec
+     6e5: 	je	0x6eb <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x114>
+     6e7: 	xor	cl, cl
+     6e9: 	jmp	0x6ee <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x117>
+     6eb: 	mov	cl, 0x1
+     6ee: 	mov	r9d, 0x2e8
+     6f4: 	lea	r8, [rip]               # 0x6fb <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x124>
+     6fb: 	lea	rdx, [rip]              # 0x702 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x12b>
+     702: 	call	0x707 <?TestCall@InlineAsm@Tests@bf@@CAXXZ+0x130>
+     707: 	lea	rsp, [rbp + 0x68]
+     70b: 	pop	rbx
+     70d: 	pop	rsi
+     70f: 	pop	r15
+     711: 	pop	rbp
+     713: 	ret
+
+0000000000000714 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ>:
+     714: 	push	rbp
+     716: 	push	r15
+     718: 	push	r14
+     71a: 	push	r13
+     71c: 	push	rbx
+     71e: 	push	r12
+     720: 	push	rdi
+     722: 	push	rsi
+     724: 	sub	rsp, 0x118
+     72b: 	movaps	xmmword ptr [rsp + 0x100], xmm8
+     734: 	movaps	xmmword ptr [rsp + 0xf0], xmm7
+     73c: 	movaps	xmmword ptr [rsp + 0xe0], xmm6
+     744: 	mov	rbp, rsp
+     747: 	mov	ecx, 0x1
+     74c: 	call	0x751 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3d>
+     751: 	mov	rsi, rax
+     754: 	mov	ecx, 0x2
+     759: 	call	0x75e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4a>
+     75e: 	mov	rdi, rax
+     761: 	mov	ecx, 0x3
+     766: 	call	0x76b <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x57>
+     76b: 	mov	r12, rax
+     76e: 	mov	ecx, 0x4
+     773: 	call	0x778 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x64>
+     778: 	mov	rbx, rax
+     77b: 	mov	ecx, 0x5
+     780: 	call	0x785 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x71>
+     785: 	mov	qword ptr [rbp + 0xd8], rax
+     78c: 	mov	ecx, 0x6
+     791: 	call	0x796 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x82>
+     796: 	cvtsi2sd	xmm0, rax
+     79b: 	movsd	xmm6, xmm0              # xmm6 = xmm0[0],xmm6[1]
+     79f: 	mov	ecx, 0x7
+     7a4: 	call	0x7a9 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x95>
+     7a9: 	cvtsi2ss	xmm0, rax
+     7ae: 	movss	xmm7, xmm0              # xmm7 = xmm0[0],xmm7[1,2,3]
+     7b2: 	movsd	xmm0, xmm6              # xmm0 = xmm6[0],xmm0[1]
+     7b6: 	mulsd	xmm0, qword ptr [rip]   # 0x7be <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xaa>
+     7be: 	movsd	xmm8, xmm0              # xmm8 = xmm0[0],xmm8[1]
+     7c3: 	xor	r13, r13
+     7c6: 	lea	rax, [rip]              # 0x7cd <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xb9>
+     7cd: 	mov	r14, rax
+     7d0: 	mov	qword ptr [rbp + 0xc8], rsi
+     7d7: 	mov	qword ptr [rbp + 0xc0], rdi
+     7de: 	mov	qword ptr [rbp + 0xb8], r14
+     7e5: 	mov	rcx, qword ptr [rbp + 0xc8]
+     7ec: 	mov	rdx, qword ptr [rbp + 0xc0]
+     7f3: 	mov	r10, qword ptr [rbp + 0xb8]
+     7fa: 	sub	rsp, 0x20
+     7fe: 	call	r10
+     801: 	add	rsp, 0x20
+     805: 	mov	qword ptr [rbp + 0xb0], rax
+     80c: 	mov	r13, qword ptr [rbp + 0xb0]
+     813: 	cmp	r13, 0x2b04
+     81a: 	je	0x820 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x10c>
+     81c: 	xor	cl, cl
+     81e: 	jmp	0x823 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x10f>
+     820: 	mov	cl, 0x1
+     823: 	mov	r9d, 0x31f
+     829: 	lea	r8, [rip]               # 0x830 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x11c>
+     830: 	lea	rdx, [rip]              # 0x837 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x123>
+     837: 	call	0x83c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x128>
+     83c: 	nop
+     83d: 	cmp	rsi, 0x3e9
+     844: 	jne	0x86e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15a>
+     846: 	cmp	rdi, 0x3ea
+     84d: 	jne	0x86e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15a>
+     84f: 	cmp	r12, 0x3eb
+     856: 	jne	0x86e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15a>
+     858: 	cmp	rbx, 0x3ec
+     85f: 	jne	0x86e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15a>
+     861: 	cmp	qword ptr [rbp + 0xd8], 0x3ed
+     86c: 	je	0x872 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15e>
+     86e: 	xor	cl, cl
+     870: 	jmp	0x875 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x161>
+     872: 	mov	cl, 0x1
+     875: 	mov	r9d, 0x314
+     87b: 	lea	r8, [rip]               # 0x882 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x16e>
+     882: 	lea	rdx, [rip]              # 0x889 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x175>
+     889: 	call	0x88e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x17a>
+     88e: 	ucomisd	xmm6, qword ptr [rip]   # 0x896 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x182>
+     896: 	jp	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     898: 	jne	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     89a: 	ucomiss	xmm7, dword ptr [rip]   # 0x8a1 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x18d>
+     8a1: 	jp	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     8a3: 	jne	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     8a5: 	ucomisd	xmm8, qword ptr [rip]   # 0x8ae <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x19a>
+     8ae: 	jp	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     8b0: 	jne	0x8b4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+     8b2: 	jmp	0x8b8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a4>
+     8b4: 	xor	cl, cl
+     8b6: 	jmp	0x8bb <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1a7>
+     8b8: 	mov	cl, 0x1
+     8bb: 	mov	r9d, 0x315
+     8c1: 	lea	r8, [rip]               # 0x8c8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1b4>
+     8c8: 	lea	rdx, [rip]              # 0x8cf <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1bb>
+     8cf: 	call	0x8d4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x1c0>
+     8d4: 	mov	qword ptr [rbp + 0xd0], 0x0
+     8df: 	mov	qword ptr [rbp + 0xa8], rsi
+     8e6: 	mov	qword ptr [rbp + 0xa0], rdi
+     8ed: 	mov	qword ptr [rbp + 0x98], r14
+     8f4: 	mov	qword ptr [rbp + 0x90], r12
+     8fb: 	mov	rax, qword ptr [rbp + 0xd0]
+     902: 	mov	qword ptr [rbp + 0x88], rax
+     909: 	mov	qword ptr [rbp + 0x40], r13
+     90d: 	mov	qword ptr [rbp + 0x38], r14
+     911: 	mov	rcx, qword ptr [rbp + 0xa8]
+     918: 	mov	rdx, qword ptr [rbp + 0xa0]
+     91f: 	mov	r15, qword ptr [rbp + 0x98]
+     926: 	mov	r14, qword ptr [rbp + 0x90]
+     92d: 	mov	r13, qword ptr [rbp + 0x88]
+     934: 	sub	rsp, 0x20
+     938: 	call	r15
+     93b: 	add	rsp, 0x20
+     93f: 	mov	r13, r14
+     942: 	add	r13, rax
+     945: 	mov	qword ptr [rbp + 0x88], r13
+     94c: 	mov	qword ptr [rbp + 0x80], rax
+     953: 	mov	r13, qword ptr [rbp + 0x40]
+     957: 	mov	r14, qword ptr [rbp + 0x38]
+     95b: 	mov	rax, qword ptr [rbp + 0x88]
+     962: 	mov	qword ptr [rbp + 0xd0], rax
+     969: 	mov	r13, qword ptr [rbp + 0x80]
+     970: 	cmp	r13, 0x2b04
+     977: 	je	0x97d <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x269>
+     979: 	xor	cl, cl
+     97b: 	jmp	0x980 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x26c>
+     97d: 	mov	cl, 0x1
+     980: 	mov	r9d, 0x32c
+     986: 	lea	r8, [rip]               # 0x98d <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x279>
+     98d: 	lea	rdx, [rip]              # 0x994 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x280>
+     994: 	call	0x999 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x285>
+     999: 	cmp	qword ptr [rbp + 0xd0], 0x2eef
+     9a4: 	je	0x9aa <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x296>
+     9a6: 	xor	cl, cl
+     9a8: 	jmp	0x9ad <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x299>
+     9aa: 	mov	cl, 0x1
+     9ad: 	mov	r9d, 0x32d
+     9b3: 	lea	r8, [rip]               # 0x9ba <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2a6>
+     9ba: 	lea	rdx, [rip]              # 0x9c1 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2ad>
+     9c1: 	call	0x9c6 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2b2>
+     9c6: 	nop
+     9c7: 	cmp	rsi, 0x3e9
+     9ce: 	jne	0x9f8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2e4>
+     9d0: 	cmp	rdi, 0x3ea
+     9d7: 	jne	0x9f8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2e4>
+     9d9: 	cmp	r12, 0x3eb
+     9e0: 	jne	0x9f8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2e4>
+     9e2: 	cmp	rbx, 0x3ec
+     9e9: 	jne	0x9f8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2e4>
+     9eb: 	cmp	qword ptr [rbp + 0xd8], 0x3ed
+     9f6: 	je	0x9fc <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2e8>
+     9f8: 	xor	cl, cl
+     9fa: 	jmp	0x9ff <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2eb>
+     9fc: 	mov	cl, 0x1
+     9ff: 	mov	r9d, 0x314
+     a05: 	lea	r8, [rip]               # 0xa0c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2f8>
+     a0c: 	lea	rdx, [rip]              # 0xa13 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x2ff>
+     a13: 	call	0xa18 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x304>
+     a18: 	ucomisd	xmm6, qword ptr [rip]   # 0xa20 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x30c>
+     a20: 	jp	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a22: 	jne	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a24: 	ucomiss	xmm7, dword ptr [rip]   # 0xa2b <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x317>
+     a2b: 	jp	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a2d: 	jne	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a2f: 	ucomisd	xmm8, qword ptr [rip]   # 0xa38 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x324>
+     a38: 	jp	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a3a: 	jne	0xa3e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32a>
+     a3c: 	jmp	0xa42 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x32e>
+     a3e: 	xor	cl, cl
+     a40: 	jmp	0xa45 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x331>
+     a42: 	mov	cl, 0x1
+     a45: 	mov	r9d, 0x315
+     a4b: 	lea	r8, [rip]               # 0xa52 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x33e>
+     a52: 	lea	rdx, [rip]              # 0xa59 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x345>
+     a59: 	call	0xa5e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x34a>
+     a5e: 	mov	qword ptr [rbp + 0x78], r14
+     a62: 	mov	qword ptr [rbp + 0x70], rbx
+     a66: 	mov	qword ptr [rbp + 0x30], rbx
+     a6a: 	mov	qword ptr [rbp + 0x40], r13
+     a6e: 	mov	qword ptr [rbp + 0x38], r14
+     a72: 	mov	r15, qword ptr [rbp + 0x78]
+     a76: 	mov	r14, qword ptr [rbp + 0x70]
+     a7a: 	mov	rcx, r14
+     a7d: 	mov	edx, 0x5
+     a82: 	mov	rbx, rsp
+     a85: 	sub	rsp, 0x20
+     a89: 	call	r15
+     a8c: 	add	rsp, 0x20
+     a90: 	sub	rbx, rsp
+     a93: 	lea	r13, [rax + rbx]
+     a97: 	mov	qword ptr [rbp + 0x68], r13
+     a9b: 	mov	rbx, qword ptr [rbp + 0x30]
+     a9f: 	mov	r13, qword ptr [rbp + 0x40]
+     aa3: 	mov	r14, qword ptr [rbp + 0x38]
+     aa7: 	mov	r13, qword ptr [rbp + 0x68]
+     aab: 	cmp	r13, 0x273d
+     ab2: 	je	0xab8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3a4>
+     ab4: 	xor	cl, cl
+     ab6: 	jmp	0xabb <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3a7>
+     ab8: 	mov	cl, 0x1
+     abb: 	mov	r9d, 0x33b
+     ac1: 	lea	r8, [rip]               # 0xac8 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3b4>
+     ac8: 	lea	rdx, [rip]              # 0xacf <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3bb>
+     acf: 	call	0xad4 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3c0>
+     ad4: 	nop
+     ad5: 	cmp	rsi, 0x3e9
+     adc: 	jne	0xb06 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f2>
+     ade: 	cmp	rdi, 0x3ea
+     ae5: 	jne	0xb06 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f2>
+     ae7: 	cmp	r12, 0x3eb
+     aee: 	jne	0xb06 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f2>
+     af0: 	cmp	rbx, 0x3ec
+     af7: 	jne	0xb06 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f2>
+     af9: 	cmp	qword ptr [rbp + 0xd8], 0x3ed
+     b04: 	je	0xb0a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f6>
+     b06: 	xor	cl, cl
+     b08: 	jmp	0xb0d <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x3f9>
+     b0a: 	mov	cl, 0x1
+     b0d: 	mov	r9d, 0x314
+     b13: 	lea	r8, [rip]               # 0xb1a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x406>
+     b1a: 	lea	rdx, [rip]              # 0xb21 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x40d>
+     b21: 	call	0xb26 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x412>
+     b26: 	ucomisd	xmm6, qword ptr [rip]   # 0xb2e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x41a>
+     b2e: 	jp	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b30: 	jne	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b32: 	ucomiss	xmm7, dword ptr [rip]   # 0xb39 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x425>
+     b39: 	jp	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b3b: 	jne	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b3d: 	ucomisd	xmm8, qword ptr [rip]   # 0xb46 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x432>
+     b46: 	jp	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b48: 	jne	0xb4c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x438>
+     b4a: 	jmp	0xb50 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x43c>
+     b4c: 	xor	cl, cl
+     b4e: 	jmp	0xb53 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x43f>
+     b50: 	mov	cl, 0x1
+     b53: 	mov	r9d, 0x315
+     b59: 	lea	r8, [rip]               # 0xb60 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x44c>
+     b60: 	lea	rdx, [rip]              # 0xb67 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x453>
+     b67: 	call	0xb6c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x458>
+     b6c: 	lea	rax, [rip]              # 0xb73 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x45f>
+     b73: 	mov	r15, rax
+     b76: 	mov	qword ptr [rbp + 0x60], rsi
+     b7a: 	mov	qword ptr [rbp + 0x58], rdi
+     b7e: 	mov	qword ptr [rbp + 0x50], r15
+     b82: 	mov	qword ptr [rbp + 0x28], r15
+     b86: 	mov	rcx, qword ptr [rbp + 0x60]
+     b8a: 	mov	rdx, qword ptr [rbp + 0x58]
+     b8e: 	mov	r15, qword ptr [rbp + 0x50]
+     b92: 	sub	rsp, 0x20
+     b96: 	call	r15
+     b99: 	add	rsp, 0x20
+     b9d: 	mov	qword ptr [rbp + 0x48], rax
+     ba1: 	mov	r15, qword ptr [rbp + 0x28]
+     ba5: 	mov	r13, qword ptr [rbp + 0x48]
+     ba9: 	cmp	r13, 0x2b04
+     bb0: 	je	0xbb6 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4a2>
+     bb2: 	xor	cl, cl
+     bb4: 	jmp	0xbb9 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4a5>
+     bb6: 	mov	cl, 0x1
+     bb9: 	mov	r9d, 0x346
+     bbf: 	lea	r8, [rip]               # 0xbc6 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4b2>
+     bc6: 	lea	rdx, [rip]              # 0xbcd <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4b9>
+     bcd: 	call	0xbd2 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4be>
+     bd2: 	nop
+     bd3: 	cmp	rsi, 0x3e9
+     bda: 	jne	0xc04 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f0>
+     bdc: 	cmp	rdi, 0x3ea
+     be3: 	jne	0xc04 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f0>
+     be5: 	cmp	r12, 0x3eb
+     bec: 	jne	0xc04 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f0>
+     bee: 	cmp	rbx, 0x3ec
+     bf5: 	jne	0xc04 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f0>
+     bf7: 	cmp	qword ptr [rbp + 0xd8], 0x3ed
+     c02: 	je	0xc08 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f4>
+     c04: 	xor	cl, cl
+     c06: 	jmp	0xc0b <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4f7>
+     c08: 	mov	cl, 0x1
+     c0b: 	mov	r9d, 0x314
+     c11: 	lea	r8, [rip]               # 0xc18 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x504>
+     c18: 	lea	rdx, [rip]              # 0xc1f <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x50b>
+     c1f: 	call	0xc24 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x510>
+     c24: 	ucomisd	xmm6, qword ptr [rip]   # 0xc2c <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x518>
+     c2c: 	jp	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c2e: 	jne	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c30: 	ucomiss	xmm7, dword ptr [rip]   # 0xc37 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x523>
+     c37: 	jp	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c39: 	jne	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c3b: 	ucomisd	xmm8, qword ptr [rip]   # 0xc44 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x530>
+     c44: 	jp	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c46: 	jne	0xc4a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x536>
+     c48: 	jmp	0xc4e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x53a>
+     c4a: 	xor	cl, cl
+     c4c: 	jmp	0xc51 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x53d>
+     c4e: 	mov	cl, 0x1
+     c51: 	mov	r9d, 0x315
+     c57: 	lea	r8, [rip]               # 0xc5e <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x54a>
+     c5e: 	lea	rdx, [rip]              # 0xc65 <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x551>
+     c65: 	call	0xc6a <?TestCallCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x556>
+     c6a: 	movaps	xmm6, xmmword ptr [rbp + 0xe0]
+     c71: 	movaps	xmm7, xmmword ptr [rbp + 0xf0]
+     c78: 	movaps	xmm8, xmmword ptr [rbp + 0x100]
+     c80: 	lea	rsp, [rbp + 0x118]
+     c87: 	pop	rsi
+     c89: 	pop	rdi
+     c8b: 	pop	r12
+     c8d: 	pop	rbx
+     c8f: 	pop	r13
+     c91: 	pop	r14
+     c93: 	pop	r15
+     c95: 	pop	rbp
+     c97: 	ret
+
+0000000000000c98 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ>:
+     c98: 	push	r13
+     c9a: 	push	r14
+     c9c: 	push	r15
+     c9e: 	push	r12
+     ca0: 	push	rdi
+     ca2: 	push	rsi
+     ca4: 	push	rbx
+     ca6: 	sub	rsp, 0x70
+     caa: 	movaps	xmmword ptr [rsp + 0x60], xmm7
+     caf: 	movaps	xmmword ptr [rsp + 0x50], xmm6
+     cb4: 	mov	ecx, 0x1
+     cb9: 	call	0xcbe <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x26>
+     cbe: 	mov	rbx, rax
+     cc1: 	mov	ecx, 0x2
+     cc6: 	call	0xccb <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x33>
+     ccb: 	mov	rsi, rax
+     cce: 	mov	ecx, 0x3
+     cd3: 	call	0xcd8 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x40>
+     cd8: 	mov	rdi, rax
+     cdb: 	mov	ecx, 0x4
+     ce0: 	call	0xce5 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x4d>
+     ce5: 	cvtsi2sd	xmm0, rax
+     cea: 	movsd	xmm6, xmm0              # xmm6 = xmm0[0],xmm6[1]
+     cee: 	mov	ecx, 0x5
+     cf3: 	call	0xcf8 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x60>
+     cf8: 	cvtsi2ss	xmm0, rax
+     cfd: 	movss	xmm7, xmm0              # xmm7 = xmm0[0],xmm7[1,2,3]
+     d01: 	xor	r12, r12
+     d04: 	mov	qword ptr [rsp + 0x48], rbx
+     d09: 	mov	qword ptr [rsp + 0x40], rsi
+     d0e: 	mov	r15, qword ptr [rsp + 0x48]
+     d13: 	mov	r14, qword ptr [rsp + 0x40]
+     d18: 	xor	eax, eax
+     d1a: 	xor	ecx, ecx
+     d1c: 	xor	edx, edx
+     d1e: 	xor	r8d, r8d
+     d21: 	xor	r11d, r11d
+     d24: 	xorps	xmm0, xmm0
+     d27: 	lea	r13, [r15 + r14]
+     d2b: 	mov	qword ptr [rsp + 0x38], r13
+     d30: 	mov	r12, qword ptr [rsp + 0x38]
+     d35: 	cmp	r12, 0x7d3
+     d3c: 	je	0xd42 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xaa>
+     d3e: 	xor	cl, cl
+     d40: 	jmp	0xd45 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xad>
+     d42: 	mov	cl, 0x1
+     d45: 	mov	r9d, 0x2ba
+     d4b: 	lea	r8, [rip]               # 0xd52 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xba>
+     d52: 	lea	rdx, [rip]              # 0xd59 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xc1>
+     d59: 	call	0xd5e <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xc6>
+     d5e: 	cmp	rbx, 0x3e9
+     d65: 	jne	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     d67: 	cmp	rsi, 0x3ea
+     d6e: 	jne	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     d70: 	cmp	rdi, 0x3eb
+     d77: 	jne	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     d79: 	movsd	xmm0, qword ptr [rip]   # 0xd81 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0xe9>
+     d81: 	movsd	xmm1, xmm6              # xmm1 = xmm6[0],xmm1[1]
+     d85: 	ucomisd	xmm1, xmm0
+     d89: 	movsd	xmm6, xmm1              # xmm6 = xmm1[0],xmm6[1]
+     d8d: 	jp	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     d8f: 	jne	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     d91: 	movss	xmm0, dword ptr [rip]   # 0xd99 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x101>
+     d99: 	movss	xmm1, xmm7              # xmm1 = xmm7[0],xmm1[1,2,3]
+     d9d: 	ucomiss	xmm1, xmm0
+     da0: 	movss	xmm7, xmm1              # xmm7 = xmm1[0],xmm7[1,2,3]
+     da4: 	jp	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     da6: 	jne	0xdaa <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x112>
+     da8: 	jmp	0xdae <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x116>
+     daa: 	xor	cl, cl
+     dac: 	jmp	0xdb1 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x119>
+     dae: 	mov	cl, 0x1
+     db1: 	mov	r9d, 0x2bb
+     db7: 	lea	r8, [rip]               # 0xdbe <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x126>
+     dbe: 	lea	rdx, [rip]              # 0xdc5 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x12d>
+     dc5: 	call	0xdca <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x132>
+     dca: 	mov	r13, rbx
+     dcd: 	mov	qword ptr [rsp + 0x30], r13
+     dd2: 	mov	r10, qword ptr [rsp + 0x30]
+     dd7: 	mov	r9, r10
+     dda: 	mov	qword ptr [rsp + 0x28], r9
+     ddf: 	mov	r12, qword ptr [rsp + 0x28]
+     de4: 	cmp	r12, 0x3e9
+     deb: 	je	0xdf1 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x159>
+     ded: 	xor	cl, cl
+     def: 	jmp	0xdf4 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x15c>
+     df1: 	mov	cl, 0x1
+     df4: 	mov	r9d, 0x2c0
+     dfa: 	lea	r8, [rip]               # 0xe01 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x169>
+     e01: 	lea	rdx, [rip]              # 0xe08 <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x170>
+     e08: 	call	0xe0d <?TestCallerSaved@InlineAsm@Tests@bf@@CAXXZ+0x175>
+     e0d: 	movaps	xmm6, xmmword ptr [rsp + 0x50]
+     e12: 	movaps	xmm7, xmmword ptr [rsp + 0x60]
+     e17: 	add	rsp, 0x70
+     e1b: 	pop	rbx
+     e1d: 	pop	rsi
+     e1f: 	pop	rdi
+     e21: 	pop	r12
+     e23: 	pop	r15
+     e25: 	pop	r14
+     e27: 	pop	r13
+     e29: 	ret
+
+0000000000000e2a <?TestClass@InlineAsm@Tests@bf@@CAXXZ>:
+     e2a: 	push	r15
+     e2c: 	push	r14
+     e2e: 	push	r13
+     e30: 	push	r12
+     e32: 	push	rdi
+     e34: 	push	rsi
+     e36: 	push	rbx
+     e38: 	sub	rsp, 0xb0
+     e3f: 	mov	ecx, 0x1
+     e44: 	call	0xe49 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x1f>
+     e49: 	mov	rbx, rax
+     e4c: 	mov	ecx, 0x2
+     e51: 	call	0xe56 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x2c>
+     e56: 	mov	rsi, rax
+     e59: 	xor	rdi, rdi
+     e5c: 	mov	r12d, 0x5
+     e62: 	mov	qword ptr [rsp + 0x68], rbx
+     e67: 	mov	qword ptr [rsp + 0x60], rsi
+     e6c: 	mov	qword ptr [rsp + 0x50], r12
+     e71: 	mov	r10, qword ptr [rsp + 0x68]
+     e76: 	mov	r9, qword ptr [rsp + 0x60]
+     e7b: 	mov	r11, qword ptr [rsp + 0x50]
+     e80: 	mov	r8, 0x64
+     e87: 	add	r8, r10
+     e8a: 	add	r8, r9
+     e8d: 	add	r11, r10
+     e90: 	mov	qword ptr [rsp + 0x58], r8
+     e95: 	mov	qword ptr [rsp + 0x50], r11
+     e9a: 	mov	rdi, qword ptr [rsp + 0x58]
+     e9f: 	mov	r12, qword ptr [rsp + 0x50]
+     ea4: 	cmp	rdi, 0x837
+     eab: 	je	0xeb1 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x87>
+     ead: 	xor	cl, cl
+     eaf: 	jmp	0xeb4 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x8a>
+     eb1: 	mov	cl, 0x1
+     eb4: 	mov	r9d, 0x6e
+     eba: 	lea	r8, [rip]               # 0xec1 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x97>
+     ec1: 	lea	rdx, [rip]              # 0xec8 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x9e>
+     ec8: 	call	0xecd <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xa3>
+     ecd: 	cmp	r12, 0x3ee
+     ed4: 	je	0xeda <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xb0>
+     ed6: 	xor	cl, cl
+     ed8: 	jmp	0xedd <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xb3>
+     eda: 	mov	cl, 0x1
+     edd: 	mov	r9d, 0x6f
+     ee3: 	lea	r8, [rip]               # 0xeea <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xc0>
+     eea: 	lea	rdx, [rip]              # 0xef1 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xc7>
+     ef1: 	call	0xef6 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xcc>
+     ef6: 	cmp	rbx, 0x3e9
+     efd: 	je	0xf03 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xd9>
+     eff: 	xor	cl, cl
+     f01: 	jmp	0xf06 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xdc>
+     f03: 	mov	cl, 0x1
+     f06: 	mov	r9d, 0x70
+     f0c: 	lea	r8, [rip]               # 0xf13 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xe9>
+     f13: 	lea	rdx, [rip]              # 0xf1a <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xf0>
+     f1a: 	call	0xf1f <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0xf5>
+     f1f: 	mov	r13, rbx
+     f22: 	mov	qword ptr [rsp + 0x48], rbx
+     f27: 	mov	qword ptr [rsp + 0x40], rbx
+     f2c: 	mov	qword ptr [rsp + 0x38], r13
+     f31: 	mov	r10, qword ptr [rsp + 0x48]
+     f36: 	mov	r9, qword ptr [rsp + 0x40]
+     f3b: 	mov	r8, qword ptr [rsp + 0x38]
+     f40: 	shl	r8
+     f43: 	add	r8, r10
+     f46: 	sub	r8, r9
+     f49: 	mov	qword ptr [rsp + 0x38], r8
+     f4e: 	mov	r13, qword ptr [rsp + 0x38]
+     f53: 	cmp	r13, 0x7d2
+     f5a: 	je	0xf60 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x136>
+     f5c: 	xor	cl, cl
+     f5e: 	jmp	0xf63 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x139>
+     f60: 	mov	cl, 0x1
+     f63: 	mov	r9d, 0x7a
+     f69: 	lea	r8, [rip]               # 0xf70 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x146>
+     f70: 	lea	rdx, [rip]              # 0xf77 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x14d>
+     f77: 	call	0xf7c <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x152>
+     f7c: 	lea	r14, [rsp + 0x90]
+     f84: 	xor	r9b, r9b
+     f87: 	mov	r8d, 0x20
+     f8d: 	lea	rdx, [rip]              # 0xf94 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x16a>
+     f94: 	lea	rcx, [rsp + 0x90]
+     f9c: 	call	0xfa1 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x177>
+     fa1: 	lea	rcx, [rsp + 0x90]
+     fa9: 	call	0xfae <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x184>
+     fae: 	lea	rcx, [rsp + 0x90]
+     fb6: 	call	0xfbb <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x191>
+     fbb: 	lea	r15, [rsp + 0x90]
+     fc3: 	mov	r11d, 0x1
+     fc9: 	mov	qword ptr [rsp + 0x78], r11
+     fce: 	mov	r11b, 0x2
+     fd1: 	mov	qword ptr [rsp + 0x80], r11
+     fd9: 	mov	r11b, 0x3
+     fdc: 	mov	qword ptr [rsp + 0x88], r11
+     fe4: 	mov	rcx, -0x3e6
+     feb: 	call	0xff0 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x1c6>
+     ff0: 	mov	qword ptr [rsp + 0x70], rax
+     ff5: 	mov	rax, r15
+     ff8: 	cmp	byte ptr [rax], -0x80
+     ffb: 	jb	0xffe <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x1d4>
+     ffd: 	int3
+     ffe: 	mov	rcx, qword ptr [rsp + 0x70]
+    1003: 	cmp	qword ptr [rsp + 0x70], 0x3
+    1009: 	jb	0x1015 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x1eb>
+    100b: 	xor	rcx, rcx
+    100e: 	call	0x1013 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x1e9>
+    1013: 	ud2
+    1015: 	mov	rdx, qword ptr [rsp + 8*rcx + 0x78]
+    101a: 	mov	qword ptr [rsp + 0x28], rdx
+    101f: 	mov	r9, qword ptr [rsp + 0x28]
+    1024: 	mov	r10, 0x4d
+    102b: 	neg	r9
+    102e: 	mov	qword ptr [rsp + 0x30], r10
+    1033: 	mov	qword ptr [rsp + 0x28], r9
+    1038: 	mov	rdx, qword ptr [rsp + 0x30]
+    103d: 	mov	qword ptr [rax + 0x18], rdx
+    1041: 	mov	rax, qword ptr [rsp + 0x28]
+    1046: 	mov	qword ptr [rsp + 8*rcx + 0x78], rax
+    104b: 	cmp	byte ptr [r15], -0x80
+    104f: 	jb	0x1052 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x228>
+    1051: 	int3
+    1052: 	cmp	qword ptr [r15 + 0x18], 0x4d
+    1057: 	je	0x105d <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x233>
+    1059: 	xor	cl, cl
+    105b: 	jmp	0x1060 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x236>
+    105d: 	mov	cl, 0x1
+    1060: 	mov	r9d, 0x85
+    1066: 	lea	r8, [rip]               # 0x106d <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x243>
+    106d: 	lea	rdx, [rip]              # 0x1074 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x24a>
+    1074: 	call	0x1079 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x24f>
+    1079: 	cmp	qword ptr [rsp + 0x78], 0x1
+    107f: 	jne	0x1097 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x26d>
+    1081: 	cmp	qword ptr [rsp + 0x80], 0x2
+    108a: 	jne	0x1097 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x26d>
+    108c: 	cmp	qword ptr [rsp + 0x88], -0x3
+    1095: 	je	0x109b <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x271>
+    1097: 	xor	cl, cl
+    1099: 	jmp	0x109e <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x274>
+    109b: 	mov	cl, 0x1
+    109e: 	mov	r9d, 0x86
+    10a4: 	lea	r8, [rip]               # 0x10ab <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x281>
+    10ab: 	lea	rdx, [rip]              # 0x10b2 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x288>
+    10b2: 	call	0x10b7 <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x28d>
+    10b7: 	mov	rcx, r14
+    10ba: 	call	0x10bf <?TestClass@InlineAsm@Tests@bf@@CAXXZ+0x295>
+    10bf: 	add	rsp, 0xb0
+    10c6: 	pop	rbx
+    10c8: 	pop	rsi
+    10ca: 	pop	rdi
+    10cc: 	pop	r12
+    10ce: 	pop	r13
+    10d0: 	pop	r14
+    10d2: 	pop	r15
+    10d4: 	ret
+
+00000000000010d5 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ>:
+    10d5: 	push	rdi
+    10d7: 	push	rsi
+    10d9: 	push	rbx
+    10db: 	sub	rsp, 0x40
+    10df: 	xor	rbx, rbx
+    10e2: 	xor	rsi, rsi
+    10e5: 	xor	rdi, rdi
+    10e8: 	mov	r10, 0x2a
+    10ef: 	mov	r9, 0x10
+    10f6: 	imul	r9, r9, 0x3
+    10fa: 	mov	r8, 0x20
+    1101: 	add	r8, 0x8
+    1105: 	sub	r8, -0x1
+    1109: 	add	r8, 0x1
+    110d: 	mov	qword ptr [rsp + 0x38], r10
+    1112: 	mov	qword ptr [rsp + 0x30], r9
+    1117: 	mov	qword ptr [rsp + 0x28], r8
+    111c: 	mov	rbx, qword ptr [rsp + 0x38]
+    1121: 	mov	rsi, qword ptr [rsp + 0x30]
+    1126: 	mov	rdi, qword ptr [rsp + 0x28]
+    112b: 	cmp	rbx, 0x2a
+    112f: 	je	0x1135 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x60>
+    1131: 	xor	cl, cl
+    1133: 	jmp	0x1138 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x63>
+    1135: 	mov	cl, 0x1
+    1138: 	mov	r9d, 0x172
+    113e: 	lea	r8, [rip]               # 0x1145 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x70>
+    1145: 	lea	rdx, [rip]              # 0x114c <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x77>
+    114c: 	call	0x1151 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x7c>
+    1151: 	cmp	rsi, 0x30
+    1155: 	je	0x115b <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x86>
+    1157: 	xor	cl, cl
+    1159: 	jmp	0x115e <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x89>
+    115b: 	mov	cl, 0x1
+    115e: 	mov	r9d, 0x173
+    1164: 	lea	r8, [rip]               # 0x116b <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x96>
+    116b: 	lea	rdx, [rip]              # 0x1172 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0x9d>
+    1172: 	call	0x1177 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xa2>
+    1177: 	cmp	rdi, 0x2a
+    117b: 	je	0x1181 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xac>
+    117d: 	xor	cl, cl
+    117f: 	jmp	0x1184 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xaf>
+    1181: 	mov	cl, 0x1
+    1184: 	mov	r9d, 0x174
+    118a: 	lea	r8, [rip]               # 0x1191 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xbc>
+    1191: 	lea	rdx, [rip]              # 0x1198 <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xc3>
+    1198: 	call	0x119d <?TestConstants@InlineAsm@Tests@bf@@CAXXZ+0xc8>
+    119d: 	add	rsp, 0x40
+    11a1: 	pop	rbx
+    11a3: 	pop	rsi
+    11a5: 	pop	rdi
+    11a7: 	ret
+
+00000000000011a8 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ>:
+    11a8: 	push	rsi
+    11aa: 	push	rbx
+    11ac: 	push	r15
+    11ae: 	push	r14
+    11b0: 	push	r13
+    11b2: 	push	r12
+    11b4: 	push	rdi
+    11b6: 	sub	rsp, 0x80
+    11bd: 	mov	ecx, 0x1
+    11c2: 	call	0x11c7 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1f>
+    11c7: 	mov	rdi, rax
+    11ca: 	mov	ecx, 0x2
+    11cf: 	call	0x11d4 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x2c>
+    11d4: 	mov	r12, rax
+    11d7: 	xor	r13, r13
+    11da: 	mov	qword ptr [rsp + 0x70], rdi
+    11df: 	mov	qword ptr [rsp + 0x68], r12
+    11e4: 	mov	rcx, qword ptr [rsp + 0x70]
+    11e9: 	mov	rdx, qword ptr [rsp + 0x68]
+    11ee: 	mov	rax, rcx
+    11f1: 	sub	rax, rdx
+    11f4: 	mov	qword ptr [rsp + 0x60], rax
+    11f9: 	mov	r13, qword ptr [rsp + 0x60]
+    11fe: 	cmp	r13, -0x1
+    1202: 	je	0x1208 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x60>
+    1204: 	xor	cl, cl
+    1206: 	jmp	0x120b <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x63>
+    1208: 	mov	cl, 0x1
+    120b: 	mov	r9d, 0x3e
+    1211: 	lea	r8, [rip]               # 0x1218 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x70>
+    1218: 	lea	rdx, [rip]              # 0x121f <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x77>
+    121f: 	call	0x1224 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x7c>
+    1224: 	mov	r14d, edi
+    1227: 	xor	r15b, r15b
+    122a: 	mov	word ptr [rsp + 0x7e], 0x0
+    1231: 	mov	dword ptr [rsp + 0x5c], r14d
+    1236: 	mov	eax, dword ptr [rsp + 0x5c]
+    123a: 	mov	cx, ax
+    123d: 	add	al, 0x3
+    123f: 	mov	byte ptr [rsp + 0x5b], al
+    1243: 	mov	word ptr [rsp + 0x58], cx
+    1248: 	mov	r15b, byte ptr [rsp + 0x5b]
+    124d: 	mov	ax, word ptr [rsp + 0x58]
+    1252: 	mov	word ptr [rsp + 0x7e], ax
+    1257: 	cmp	r15b, -0x14
+    125b: 	je	0x1261 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xb9>
+    125d: 	xor	cl, cl
+    125f: 	jmp	0x1264 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xbc>
+    1261: 	mov	cl, 0x1
+    1264: 	mov	r9d, 0x48
+    126a: 	lea	r8, [rip]               # 0x1271 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xc9>
+    1271: 	lea	rdx, [rip]              # 0x1278 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xd0>
+    1278: 	call	0x127d <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xd5>
+    127d: 	cmp	word ptr [rsp + 0x7e], 0x3e9
+    1284: 	je	0x128a <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xe2>
+    1286: 	xor	cl, cl
+    1288: 	jmp	0x128d <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xe5>
+    128a: 	mov	cl, 0x1
+    128d: 	mov	r9d, 0x49
+    1293: 	lea	r8, [rip]               # 0x129a <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xf2>
+    129a: 	lea	rdx, [rip]              # 0x12a1 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xf9>
+    12a1: 	call	0x12a6 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0xfe>
+    12a6: 	mov	dword ptr [rsp + 0x78], 0x0
+    12ae: 	mov	ecx, 0x5
+    12b3: 	mov	edx, 0xfffffff9
+    12b8: 	lea	eax, [ecx + edx]
+    12bc: 	mov	dword ptr [rsp + 0x54], eax
+    12c0: 	mov	eax, dword ptr [rsp + 0x54]
+    12c4: 	mov	dword ptr [rsp + 0x78], eax
+    12c8: 	cmp	dword ptr [rsp + 0x78], -0x2
+    12cd: 	je	0x12d3 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x12b>
+    12cf: 	xor	cl, cl
+    12d1: 	jmp	0x12d6 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x12e>
+    12d3: 	mov	cl, 0x1
+    12d6: 	mov	r9d, 0x51
+    12dc: 	lea	r8, [rip]               # 0x12e3 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x13b>
+    12e3: 	lea	rdx, [rip]              # 0x12ea <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x142>
+    12ea: 	call	0x12ef <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x147>
+    12ef: 	mov	rbx, rdi
+    12f2: 	mov	qword ptr [rsp + 0x48], rbx
+    12f7: 	mov	qword ptr [rsp + 0x30], rbx
+    12fc: 	mov	rbx, qword ptr [rsp + 0x48]
+    1301: 	inc	rbx
+    1304: 	mov	qword ptr [rsp + 0x48], rbx
+    1309: 	mov	rbx, qword ptr [rsp + 0x30]
+    130e: 	mov	rbx, qword ptr [rsp + 0x48]
+    1313: 	lea	rax, [rdi + 0x1]
+    1317: 	cmp	rbx, rax
+    131a: 	je	0x1320 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x178>
+    131c: 	xor	cl, cl
+    131e: 	jmp	0x1323 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x17b>
+    1320: 	mov	cl, 0x1
+    1323: 	mov	r9d, 0x58
+    1329: 	lea	r8, [rip]               # 0x1330 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x188>
+    1330: 	lea	rdx, [rip]              # 0x1337 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x18f>
+    1337: 	call	0x133c <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x194>
+    133c: 	xor	rax, rax
+    133f: 	mov	qword ptr [rsp + 0x40], rdi
+    1344: 	mov	rsi, qword ptr [rsp + 0x40]
+    1349: 	add	rsi, 0x5
+    134d: 	mov	qword ptr [rsp + 0x38], rsi
+    1352: 	mov	rax, qword ptr [rsp + 0x38]
+    1357: 	cmp	rdi, 0x3e9
+    135e: 	jne	0x1369 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1c1>
+    1360: 	cmp	rax, 0x3ee
+    1367: 	je	0x136d <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1c5>
+    1369: 	xor	cl, cl
+    136b: 	jmp	0x1370 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1c8>
+    136d: 	mov	cl, 0x1
+    1370: 	mov	qword ptr [rsp + 0x28], rax
+    1375: 	mov	r9d, 0x5d
+    137b: 	lea	r8, [rip]               # 0x1382 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1da>
+    1382: 	lea	rdx, [rip]              # 0x1389 <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1e1>
+    1389: 	call	0x138e <?TestFixed@InlineAsm@Tests@bf@@CAXXZ+0x1e6>
+    138e: 	mov	rax, qword ptr [rsp + 0x28]
+    1393: 	add	rsp, 0x80
+    139a: 	pop	rdi
+    139c: 	pop	r12
+    139e: 	pop	r13
+    13a0: 	pop	r14
+    13a2: 	pop	r15
+    13a4: 	pop	rbx
+    13a6: 	pop	rsi
+    13a8: 	ret
+
+00000000000013a9 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ>:
+    13a9: 	push	rbx
+    13ab: 	sub	rsp, 0xb0
+    13b2: 	movaps	xmmword ptr [rsp + 0xa0], xmm6
+    13ba: 	movaps	xmmword ptr [rsp + 0x90], xmm8
+    13c3: 	movaps	xmmword ptr [rsp + 0x80], xmm7
+    13cb: 	movss	xmm0, dword ptr [rip]   # 0x13d3 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x2a>
+    13d3: 	movss	dword ptr [rsp + 0x7c], xmm0
+    13d9: 	movss	xmm0, dword ptr [rip]   # 0x13e1 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x38>
+    13e1: 	cvtss2sd	xmm1, xmm0
+    13e5: 	movsd	qword ptr [rsp + 0x70], xmm1
+    13eb: 	movss	xmm7, dword ptr [rip]   # 0x13f3 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x4a>
+    13f3: 	movsd	xmm8, qword ptr [rip]   # 0x13fc <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x53>
+    13fc: 	movss	xmm0, dword ptr [rsp + 0x7c]
+    1402: 	movss	dword ptr [rsp + 0x64], xmm0
+    1408: 	movsd	xmm0, qword ptr [rsp + 0x70]
+    140e: 	movsd	qword ptr [rsp + 0x58], xmm0
+    1414: 	movss	xmm5, dword ptr [rsp + 0x64]
+    141a: 	movsd	xmm4, qword ptr [rsp + 0x58]
+    1420: 	movaps	xmm3, xmm5
+    1423: 	addss	xmm3, xmm5
+    1427: 	movapd	xmm2, xmm4
+    142b: 	mulsd	xmm2, xmm4
+    142f: 	movss	dword ptr [rsp + 0x54], xmm3
+    1435: 	movsd	qword ptr [rsp + 0x48], xmm2
+    143b: 	movss	xmm7, dword ptr [rsp + 0x54]
+    1441: 	movsd	xmm8, qword ptr [rsp + 0x48]
+    1448: 	ucomiss	xmm7, dword ptr [rip]   # 0x144f <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xa6>
+    144f: 	jp	0x1457 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xae>
+    1451: 	jne	0x1457 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xae>
+    1453: 	xor	cl, cl
+    1455: 	jmp	0x145a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xb1>
+    1457: 	mov	cl, 0x1
+    145a: 	xor	cl, 0x1
+    145d: 	mov	r9d, 0xc9
+    1463: 	lea	r8, [rip]               # 0x146a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xc1>
+    146a: 	lea	rdx, [rip]              # 0x1471 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xc8>
+    1471: 	call	0x1476 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xcd>
+    1476: 	ucomisd	xmm8, qword ptr [rip]   # 0x147f <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xd6>
+    147f: 	jp	0x1487 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xde>
+    1481: 	jne	0x1487 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xde>
+    1483: 	xor	cl, cl
+    1485: 	jmp	0x148a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xe1>
+    1487: 	mov	cl, 0x1
+    148a: 	xor	cl, 0x1
+    148d: 	mov	r9d, 0xca
+    1493: 	lea	r8, [rip]               # 0x149a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xf1>
+    149a: 	lea	rdx, [rip]              # 0x14a1 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xf8>
+    14a1: 	call	0x14a6 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0xfd>
+    14a6: 	movss	xmm0, dword ptr [rsp + 0x7c]
+    14ac: 	movss	dword ptr [rsp + 0x44], xmm0
+    14b2: 	movsd	xmm0, qword ptr [rsp + 0x70]
+    14b8: 	movsd	qword ptr [rsp + 0x38], xmm0
+    14be: 	movsd	qword ptr [rsp + 0x28], xmm8
+    14c5: 	movss	xmm3, dword ptr [rsp + 0x44]
+    14cb: 	movsd	xmm4, qword ptr [rsp + 0x38]
+    14d1: 	movsd	xmm6, qword ptr [rsp + 0x28]
+    14d7: 	cvtsd2ss	xmm5, xmm4
+    14db: 	subss	xmm5, xmm3
+    14df: 	addsd	xmm6, xmm4
+    14e3: 	movss	dword ptr [rsp + 0x34], xmm5
+    14e9: 	movsd	qword ptr [rsp + 0x28], xmm6
+    14ef: 	movss	xmm7, dword ptr [rsp + 0x34]
+    14f5: 	movsd	xmm8, qword ptr [rsp + 0x28]
+    14fc: 	ucomiss	xmm7, dword ptr [rip]   # 0x1503 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x15a>
+    1503: 	jp	0x150b <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x162>
+    1505: 	jne	0x150b <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x162>
+    1507: 	xor	cl, cl
+    1509: 	jmp	0x150e <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x165>
+    150b: 	mov	cl, 0x1
+    150e: 	xor	cl, 0x1
+    1511: 	mov	r9d, 0xd2
+    1517: 	lea	r8, [rip]               # 0x151e <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x175>
+    151e: 	lea	rdx, [rip]              # 0x1525 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x17c>
+    1525: 	call	0x152a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x181>
+    152a: 	ucomisd	xmm8, qword ptr [rip]   # 0x1533 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x18a>
+    1533: 	jp	0x153b <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x192>
+    1535: 	jne	0x153b <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x192>
+    1537: 	xor	cl, cl
+    1539: 	jmp	0x153e <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x195>
+    153b: 	mov	cl, 0x1
+    153e: 	xor	cl, 0x1
+    1541: 	mov	r9d, 0xd3
+    1547: 	lea	r8, [rip]               # 0x154e <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1a5>
+    154e: 	lea	rdx, [rip]              # 0x1555 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1ac>
+    1555: 	call	0x155a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1b1>
+    155a: 	xor	ebx, ebx
+    155c: 	movss	xmm0, dword ptr [rsp + 0x7c]
+    1562: 	movss	dword ptr [rsp + 0x24], xmm0
+    1568: 	movss	xmm5, dword ptr [rsp + 0x24]
+    156e: 	movd	r10d, xmm5
+    1573: 	mov	dword ptr [rsp + 0x20], r10d
+    1578: 	mov	ebx, dword ptr [rsp + 0x20]
+    157c: 	cmp	ebx, 0x3fc00000
+    1582: 	je	0x1588 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1df>
+    1584: 	xor	cl, cl
+    1586: 	jmp	0x158b <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1e2>
+    1588: 	mov	cl, 0x1
+    158b: 	mov	r9d, 0xd7
+    1591: 	lea	r8, [rip]               # 0x1598 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1ef>
+    1598: 	lea	rdx, [rip]              # 0x159f <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1f6>
+    159f: 	call	0x15a4 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x1fb>
+    15a4: 	xor	rax, rax
+    15a7: 	mov	qword ptr [rsp + 0x68], rax
+    15ac: 	nop
+    15ad: 	fld	dword ptr [rsp + 0x7c]
+    15b1: 	fld	qword ptr [rsp + 0x70]
+    15b5: 	faddp	st(1), st
+    15b7: 	fstp	qword ptr [rsp + 0x68]
+    15bb: 	movsd	xmm0, qword ptr [rip]   # 0x15c3 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x21a>
+    15c3: 	movsd	xmm1, qword ptr [rsp + 0x68]
+    15c9: 	ucomisd	xmm1, xmm0
+    15cd: 	movsd	qword ptr [rsp + 0x68], xmm1
+    15d3: 	jp	0x15db <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x232>
+    15d5: 	jne	0x15db <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x232>
+    15d7: 	xor	cl, cl
+    15d9: 	jmp	0x15de <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x235>
+    15db: 	mov	cl, 0x1
+    15de: 	xor	cl, 0x1
+    15e1: 	mov	r9d, 0xe2
+    15e7: 	lea	r8, [rip]               # 0x15ee <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x245>
+    15ee: 	lea	rdx, [rip]              # 0x15f5 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x24c>
+    15f5: 	call	0x15fa <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x251>
+    15fa: 	movss	xmm0, dword ptr [rip]   # 0x1602 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x259>
+    1602: 	movss	xmm1, dword ptr [rsp + 0x7c]
+    1608: 	ucomiss	xmm1, xmm0
+    160b: 	movss	dword ptr [rsp + 0x7c], xmm1
+    1611: 	jp	0x1633 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x28a>
+    1613: 	jne	0x1633 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x28a>
+    1615: 	movsd	xmm0, qword ptr [rip]   # 0x161d <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x274>
+    161d: 	movsd	xmm1, qword ptr [rsp + 0x70]
+    1623: 	ucomisd	xmm1, xmm0
+    1627: 	movsd	qword ptr [rsp + 0x70], xmm1
+    162d: 	jp	0x1633 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x28a>
+    162f: 	jne	0x1633 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x28a>
+    1631: 	jmp	0x1637 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x28e>
+    1633: 	xor	cl, cl
+    1635: 	jmp	0x163a <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x291>
+    1637: 	mov	cl, 0x1
+    163a: 	mov	r9d, 0xe3
+    1640: 	lea	r8, [rip]               # 0x1647 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x29e>
+    1647: 	lea	rdx, [rip]              # 0x164e <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x2a5>
+    164e: 	call	0x1653 <?TestFloat@InlineAsm@Tests@bf@@CAXXZ+0x2aa>
+    1653: 	movaps	xmm7, xmmword ptr [rsp + 0x80]
+    165b: 	movaps	xmm8, xmmword ptr [rsp + 0x90]
+    1664: 	movaps	xmm6, xmmword ptr [rsp + 0xa0]
+    166c: 	add	rsp, 0xb0
+    1673: 	pop	rbx
+    1675: 	ret
+
+0000000000001676 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ>:
+    1676: 	push	rsi
+    1678: 	push	rdi
+    167a: 	push	rbx
+    167c: 	sub	rsp, 0x40
+    1680: 	mov	ecx, 0x15
+    1685: 	call	0x168a <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x14>
+    168a: 	cmp	eax, 0x2a
+    168d: 	je	0x1693 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1d>
+    168f: 	xor	cl, cl
+    1691: 	jmp	0x1696 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x20>
+    1693: 	mov	cl, 0x1
+    1696: 	mov	r9d, 0x1d1
+    169c: 	lea	r8, [rip]               # 0x16a3 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x2d>
+    16a3: 	lea	rdx, [rip]              # 0x16aa <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x34>
+    16aa: 	call	0x16af <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x39>
+    16af: 	movabs	rcx, 0x100000000
+    16b9: 	call	0x16be <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x48>
+    16be: 	movabs	rbx, 0x200000000
+    16c8: 	cmp	rax, rbx
+    16cb: 	je	0x16d1 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x5b>
+    16cd: 	xor	cl, cl
+    16cf: 	jmp	0x16d4 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x5e>
+    16d1: 	mov	cl, 0x1
+    16d4: 	mov	r9d, 0x1d2
+    16da: 	lea	r8, [rip]               # 0x16e1 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x6b>
+    16e1: 	lea	rdx, [rip]              # 0x16e8 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x72>
+    16e8: 	call	0x16ed <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x77>
+    16ed: 	mov	cl, -0x38
+    16f0: 	call	0x16f5 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x7f>
+    16f5: 	cmp	al, -0x70
+    16f8: 	je	0x16fe <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x88>
+    16fa: 	xor	cl, cl
+    16fc: 	jmp	0x1701 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x8b>
+    16fe: 	mov	cl, 0x1
+    1701: 	mov	r9d, 0x1d3
+    1707: 	lea	r8, [rip]               # 0x170e <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x98>
+    170e: 	lea	rdx, [rip]              # 0x1715 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x9f>
+    1715: 	call	0x171a <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xa4>
+    171a: 	call	0x171f <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xa9>
+    171f: 	cmp	rax, 0x4
+    1723: 	je	0x1729 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xb3>
+    1725: 	xor	cl, cl
+    1727: 	jmp	0x172c <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xb6>
+    1729: 	mov	cl, 0x1
+    172c: 	mov	r9d, 0x1d4
+    1732: 	lea	r8, [rip]               # 0x1739 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xc3>
+    1739: 	lea	rdx, [rip]              # 0x1740 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xca>
+    1740: 	call	0x1745 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xcf>
+    1745: 	call	0x174a <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xd4>
+    174a: 	cmp	rax, 0x10
+    174e: 	je	0x1754 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xde>
+    1750: 	xor	cl, cl
+    1752: 	jmp	0x1757 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xe1>
+    1754: 	mov	cl, 0x1
+    1757: 	mov	r9d, 0x1d5
+    175d: 	lea	r8, [rip]               # 0x1764 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xee>
+    1764: 	lea	rdx, [rip]              # 0x176b <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xf5>
+    176b: 	call	0x1770 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0xfa>
+    1770: 	xor	rcx, rcx
+    1773: 	call	0x1778 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x102>
+    1778: 	mov	qword ptr [rsp + 0x38], rax
+    177d: 	nop
+    177e: 	lea	rax, [rsp + 0x38]
+    1783: 	mov	rbx, qword ptr [rsp + 0x38]
+    1788: 	mov	qword ptr [rsp + 0x28], rbx
+    178d: 	mov	r10, qword ptr [rsp + 0x28]
+    1792: 	mov	r9d, 0x5
+    1798: 	cmp	r9, 0x0
+    179c: 	je	0x17a1 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x12b>
+    179e: 	add	r10, r9
+    17a1: 	mov	qword ptr [rsp + 0x28], r10
+    17a6: 	mov	rbx, qword ptr [rsp + 0x28]
+    17ab: 	mov	qword ptr [rsp + 0x30], rbx
+    17b0: 	nop
+    17b1: 	lea	rax, [rsp + 0x30]
+    17b6: 	mov	rdi, qword ptr [rsp + 0x30]
+    17bb: 	mov	qword ptr [rsp + 0x20], rdi
+    17c0: 	mov	r10, qword ptr [rsp + 0x20]
+    17c5: 	xor	r9, r9
+    17c8: 	cmp	r9, 0x0
+    17cc: 	je	0x17d1 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x15b>
+    17ce: 	add	r10, r9
+    17d1: 	mov	qword ptr [rsp + 0x20], r10
+    17d6: 	mov	rdi, qword ptr [rsp + 0x20]
+    17db: 	mov	rsi, rdi
+    17de: 	cmp	qword ptr [rsp + 0x30], 0x3ed
+    17e7: 	je	0x17ed <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x177>
+    17e9: 	xor	cl, cl
+    17eb: 	jmp	0x17f0 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x17a>
+    17ed: 	mov	cl, 0x1
+    17f0: 	mov	r9d, 0x1da
+    17f6: 	lea	r8, [rip]               # 0x17fd <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x187>
+    17fd: 	lea	rdx, [rip]              # 0x1804 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x18e>
+    1804: 	call	0x1809 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x193>
+    1809: 	cmp	rsi, 0x3ed
+    1810: 	je	0x1816 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1a0>
+    1812: 	xor	cl, cl
+    1814: 	jmp	0x1819 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1a3>
+    1816: 	mov	cl, 0x1
+    1819: 	mov	r9d, 0x1db
+    181f: 	lea	r8, [rip]               # 0x1826 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1b0>
+    1826: 	lea	rdx, [rip]              # 0x182d <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1b7>
+    182d: 	call	0x1832 <?TestGenericAndMixin@InlineAsm@Tests@bf@@CAXXZ+0x1bc>
+    1832: 	add	rsp, 0x40
+    1836: 	pop	rbx
+    1838: 	pop	rdi
+    183a: 	pop	rsi
+    183c: 	ret
+
+000000000000183d <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ>:
+    183d: 	push	r12
+    183f: 	push	rdi
+    1841: 	push	rbx
+    1843: 	push	rsi
+    1845: 	push	r15
+    1847: 	push	r14
+    1849: 	push	r13
+    184b: 	sub	rsp, 0xf0
+    1852: 	movaps	xmmword ptr [rsp + 0xe0], xmm7
+    185a: 	movaps	xmmword ptr [rsp + 0xd0], xmm6
+    1862: 	mov	ecx, 0x1
+    1867: 	call	0x186c <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2f>
+    186c: 	mov	r13, rax
+    186f: 	mov	ecx, 0x2
+    1874: 	call	0x1879 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x3c>
+    1879: 	mov	r14, rax
+    187c: 	mov	ecx, 0x3
+    1881: 	call	0x1886 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x49>
+    1886: 	mov	r15, rax
+    1889: 	mov	ecx, 0x4
+    188e: 	call	0x1893 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x56>
+    1893: 	mov	qword ptr [rsp + 0xc8], rax
+    189b: 	mov	ecx, 0x5
+    18a0: 	call	0x18a5 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x68>
+    18a5: 	mov	qword ptr [rsp + 0xc0], rax
+    18ad: 	mov	ecx, 0x6
+    18b2: 	call	0x18b7 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x7a>
+    18b7: 	mov	qword ptr [rsp + 0xb8], rax
+    18bf: 	xor	rsi, rsi
+    18c2: 	mov	qword ptr [rsp + 0xb0], 0x0
+    18ce: 	mov	qword ptr [rsp + 0x80], r13
+    18d6: 	mov	qword ptr [rsp + 0x78], r14
+    18db: 	mov	rax, qword ptr [rsp + 0x80]
+    18e3: 	mov	r10, qword ptr [rsp + 0x78]
+    18e8: 	mul	r10
+    18eb: 	mov	qword ptr [rsp + 0x70], rax
+    18f0: 	mov	qword ptr [rsp + 0x68], rdx
+    18f5: 	mov	rsi, qword ptr [rsp + 0x70]
+    18fa: 	mov	rax, qword ptr [rsp + 0x68]
+    18ff: 	mov	qword ptr [rsp + 0xb0], rax
+    1907: 	cmp	rsi, 0xf4dfa
+    190e: 	jne	0x191b <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xde>
+    1910: 	cmp	qword ptr [rsp + 0xb0], 0x0
+    1919: 	je	0x191f <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xe2>
+    191b: 	xor	cl, cl
+    191d: 	jmp	0x1922 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xe5>
+    191f: 	mov	cl, 0x1
+    1922: 	mov	r9d, 0x200
+    1928: 	lea	r8, [rip]               # 0x192f <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xf2>
+    192f: 	lea	rdx, [rip]              # 0x1936 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xf9>
+    1936: 	call	0x193b <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0xfe>
+    193b: 	mov	qword ptr [rsp + 0xa8], 0x0
+    1947: 	mov	qword ptr [rsp + 0xa0], 0x0
+    1953: 	mov	qword ptr [rsp + 0x60], rsi
+    1958: 	mov	qword ptr [rsp + 0x58], r15
+    195d: 	mov	r10, qword ptr [rsp + 0x60]
+    1962: 	mov	r9, qword ptr [rsp + 0x58]
+    1967: 	mov	rax, r10
+    196a: 	cqo
+    196c: 	idiv	r9
+    196f: 	mov	r8, rax
+    1972: 	mov	r11, rdx
+    1975: 	mov	qword ptr [rsp + 0x50], r8
+    197a: 	mov	qword ptr [rsp + 0x48], r11
+    197f: 	mov	rax, qword ptr [rsp + 0x50]
+    1984: 	mov	qword ptr [rsp + 0xa8], rax
+    198c: 	mov	rax, qword ptr [rsp + 0x48]
+    1991: 	mov	qword ptr [rsp + 0xa0], rax
+    1999: 	cmp	qword ptr [rsp + 0xa8], 0x3e8
+    19a5: 	je	0x19ab <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x16e>
+    19a7: 	xor	cl, cl
+    19a9: 	jmp	0x19ae <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x171>
+    19ab: 	mov	cl, 0x1
+    19ae: 	mov	r9d, 0x20c
+    19b4: 	lea	r8, [rip]               # 0x19bb <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x17e>
+    19bb: 	lea	rdx, [rip]              # 0x19c2 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x185>
+    19c2: 	call	0x19c7 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x18a>
+    19c7: 	cmp	qword ptr [rsp + 0xa0], 0x2
+    19d0: 	je	0x19d6 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x199>
+    19d2: 	xor	cl, cl
+    19d4: 	jmp	0x19d9 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x19c>
+    19d6: 	mov	cl, 0x1
+    19d9: 	mov	r9d, 0x20d
+    19df: 	lea	r8, [rip]               # 0x19e6 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1a9>
+    19e6: 	lea	rdx, [rip]              # 0x19ed <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1b0>
+    19ed: 	call	0x19f2 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1b5>
+    19f2: 	mov	dword ptr [rsp + 0x9c], 0x0
+    19fd: 	nop
+    19fe: 	xor	eax, eax
+    1a00: 	xor	ecx, ecx
+    1a02: 	cpuid
+    1a04: 	mov	r10d, eax
+    1a07: 	mov	dword ptr [rsp + 0x44], r10d
+    1a0c: 	mov	eax, dword ptr [rsp + 0x44]
+    1a10: 	mov	dword ptr [rsp + 0x9c], eax
+    1a17: 	cmp	dword ptr [rsp + 0x9c], 0x0
+    1a1f: 	jg	0x1a25 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1e8>
+    1a21: 	xor	cl, cl
+    1a23: 	jmp	0x1a28 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1eb>
+    1a25: 	mov	cl, 0x1
+    1a28: 	mov	r9d, 0x217
+    1a2e: 	lea	r8, [rip]               # 0x1a35 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1f8>
+    1a35: 	lea	rdx, [rip]              # 0x1a3c <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x1ff>
+    1a3c: 	call	0x1a41 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x204>
+    1a41: 	movabs	r11, 0x807060504030201
+    1a4b: 	mov	qword ptr [rsp + 0x94], r11
+    1a53: 	mov	qword ptr [rsp + 0x8c], 0x0
+    1a5f: 	lea	rax, [rsp + 0x94]
+    1a67: 	mov	qword ptr [rsp + 0x38], rax
+    1a6c: 	lea	rax, [rsp + 0x8c]
+    1a74: 	mov	qword ptr [rsp + 0x30], rax
+    1a79: 	mov	qword ptr [rsp + 0x28], rsi
+    1a7e: 	mov	rsi, qword ptr [rsp + 0x38]
+    1a83: 	mov	rdi, qword ptr [rsp + 0x30]
+    1a88: 	mov	ecx, 0x8
+    1a8d: 	cld
+    1a8e: 	rep		movsb	byte ptr es:[rdi], byte ptr [rsi]
+    1a90: 	mov	rsi, qword ptr [rsp + 0x28]
+    1a95: 	lea	rdx, [rsp + 0x94]
+    1a9d: 	lea	rcx, [rsp + 0x8c]
+    1aa5: 	call	0x1aaa <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x26d>
+    1aaa: 	mov	r9d, 0x220
+    1ab0: 	lea	r8, [rip]               # 0x1ab7 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x27a>
+    1ab7: 	lea	rdx, [rip]              # 0x1abe <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x281>
+    1abe: 	mov	cl, al
+    1ac0: 	call	0x1ac5 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x288>
+    1ac5: 	cmp	r13, 0x3e9
+    1acc: 	jne	0x1b0a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2cd>
+    1ace: 	cmp	r14, 0x3ea
+    1ad5: 	jne	0x1b0a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2cd>
+    1ad7: 	cmp	r15, 0x3eb
+    1ade: 	jne	0x1b0a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2cd>
+    1ae0: 	cmp	qword ptr [rsp + 0xc8], 0x3ec
+    1aec: 	jne	0x1b0a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2cd>
+    1aee: 	cmp	qword ptr [rsp + 0xc0], 0x3ed
+    1afa: 	jne	0x1b0a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2cd>
+    1afc: 	cmp	qword ptr [rsp + 0xb8], 0x3ee
+    1b08: 	je	0x1b0e <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2d1>
+    1b0a: 	xor	cl, cl
+    1b0c: 	jmp	0x1b11 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2d4>
+    1b0e: 	mov	cl, 0x1
+    1b11: 	mov	r9d, 0x222
+    1b17: 	lea	r8, [rip]               # 0x1b1e <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2e1>
+    1b1e: 	lea	rdx, [rip]              # 0x1b25 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2e8>
+    1b25: 	call	0x1b2a <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x2ed>
+    1b2a: 	cvtsi2sd	xmm0, r13
+    1b2f: 	movsd	xmm2, xmm0              # xmm2 = xmm0[0],xmm2[1]
+    1b33: 	nop
+    1b34: 	xorps	xmm0, xmm0
+    1b37: 	xorps	xmm1, xmm1
+    1b3a: 	xorps	xmm6, xmm6
+    1b3d: 	xorps	xmm7, xmm7
+    1b40: 	xor	ebx, ebx
+    1b42: 	xor	r12d, r12d
+    1b45: 	movsd	xmm0, qword ptr [rip]   # 0x1b4d <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x310>
+    1b4d: 	movsd	xmm1, xmm2              # xmm1 = xmm2[0],xmm1[1]
+    1b51: 	ucomisd	xmm1, xmm0
+    1b55: 	movsd	xmm2, xmm1              # xmm2 = xmm1[0],xmm2[1]
+    1b59: 	jp	0x1b87 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x34a>
+    1b5b: 	jne	0x1b87 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x34a>
+    1b5d: 	mov	rax, r13
+    1b60: 	add	rax, r14
+    1b63: 	add	rax, r15
+    1b66: 	add	rax, qword ptr [rsp + 0xc8]
+    1b6e: 	add	rax, qword ptr [rsp + 0xc0]
+    1b76: 	add	rax, qword ptr [rsp + 0xb8]
+    1b7e: 	cmp	rax, 0x1785
+    1b85: 	je	0x1b8b <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x34e>
+    1b87: 	xor	cl, cl
+    1b89: 	jmp	0x1b8e <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x351>
+    1b8b: 	mov	cl, 0x1
+    1b8e: 	movsd	qword ptr [rsp + 0x20], xmm2
+    1b94: 	mov	r9d, 0x22e
+    1b9a: 	lea	r8, [rip]               # 0x1ba1 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x364>
+    1ba1: 	lea	rdx, [rip]              # 0x1ba8 <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x36b>
+    1ba8: 	call	0x1bad <?TestImplicitClobbers@InlineAsm@Tests@bf@@CAXXZ+0x370>
+    1bad: 	movsd	xmm2, qword ptr [rsp + 0x20]
+    1bb3: 	movaps	xmm6, xmmword ptr [rsp + 0xd0]
+    1bbb: 	movaps	xmm7, xmmword ptr [rsp + 0xe0]
+    1bc3: 	add	rsp, 0xf0
+    1bca: 	pop	r13
+    1bcc: 	pop	r14
+    1bce: 	pop	r15
+    1bd0: 	pop	rsi
+    1bd2: 	pop	rbx
+    1bd4: 	pop	rdi
+    1bd6: 	pop	r12
+    1bd8: 	ret
+
+0000000000001bd9 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ>:
+    1bd9: 	push	rdi
+    1bdb: 	push	rsi
+    1bdd: 	push	rbx
+    1bdf: 	sub	rsp, 0x50
+    1be3: 	mov	rcx, -0x3de
+    1bea: 	call	0x1bef <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x16>
+    1bef: 	mov	rbx, rax
+    1bf2: 	xor	rsi, rsi
+    1bf5: 	mov	qword ptr [rsp + 0x48], rbx
+    1bfa: 	mov	qword ptr [rsp + 0x40], rsi
+    1bff: 	mov	r10, qword ptr [rsp + 0x48]
+    1c04: 	mov	r9, qword ptr [rsp + 0x40]
+    1c09: 	test	r10, r10
+    1c0c: 	je	0x1c16 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x3d>
+    1c0e: 	add	r9, r10
+    1c11: 	dec	r10
+    1c14: 	jne	0x1c0e <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x35>
+    1c16: 	mov	qword ptr [rsp + 0x40], r9
+    1c1b: 	mov	rsi, qword ptr [rsp + 0x40]
+    1c20: 	cmp	rsi, 0x37
+    1c24: 	je	0x1c2a <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x51>
+    1c26: 	xor	cl, cl
+    1c28: 	jmp	0x1c2d <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x54>
+    1c2a: 	mov	cl, 0x1
+    1c2d: 	mov	r9d, 0x186
+    1c33: 	lea	r8, [rip]               # 0x1c3a <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x61>
+    1c3a: 	lea	rdx, [rip]              # 0x1c41 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x68>
+    1c41: 	call	0x1c46 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x6d>
+    1c46: 	cmp	rbx, 0xa
+    1c4a: 	je	0x1c50 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x77>
+    1c4c: 	xor	cl, cl
+    1c4e: 	jmp	0x1c53 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x7a>
+    1c50: 	mov	cl, 0x1
+    1c53: 	mov	r9d, 0x187
+    1c59: 	lea	r8, [rip]               # 0x1c60 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x87>
+    1c60: 	lea	rdx, [rip]              # 0x1c67 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x8e>
+    1c67: 	call	0x1c6c <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x93>
+    1c6c: 	mov	qword ptr [rsp + 0x38], rsi
+    1c71: 	mov	ecx, 0x4
+    1c76: 	mov	r10, qword ptr [rsp + 0x38]
+    1c7b: 	jmp	0x1c84 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xab>
+    1c7d: 	add	r10, 0x3e8
+    1c84: 	add	r10, 0x1
+    1c88: 	loop	0x1c84 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xab>
+    1c8a: 	nop
+    1c8b: 	mov	qword ptr [rsp + 0x38], r10
+    1c90: 	mov	rsi, qword ptr [rsp + 0x38]
+    1c95: 	cmp	rsi, 0x3b
+    1c99: 	je	0x1c9f <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xc6>
+    1c9b: 	xor	cl, cl
+    1c9d: 	jmp	0x1ca2 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xc9>
+    1c9f: 	mov	cl, 0x1
+    1ca2: 	mov	r9d, 0x192
+    1ca8: 	lea	r8, [rip]               # 0x1caf <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xd6>
+    1caf: 	lea	rdx, [rip]              # 0x1cb6 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xdd>
+    1cb6: 	call	0x1cbb <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xe2>
+    1cbb: 	xor	rdi, rdi
+    1cbe: 	jmp	0x1cc8 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xef>
+    1cc0: 	cmp	r11, 0x4
+    1cc4: 	jl	0x1ccd <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xf4>
+    1cc6: 	jmp	0x1d0a <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x131>
+    1cc8: 	xor	r11, r11
+    1ccb: 	jmp	0x1cc0 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xe7>
+    1ccd: 	mov	rax, r11
+    1cd0: 	mov	rcx, rax
+    1cd3: 	xor	r8, r8
+    1cd6: 	mov	qword ptr [rsp + 0x30], rcx
+    1cdb: 	mov	r10, qword ptr [rsp + 0x30]
+    1ce0: 	xor	r9, r9
+    1ce3: 	test	r10, r10
+    1ce6: 	je	0x1cf4 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x11b>
+    1ce8: 	lea	rax, [r10 - 0x1]
+    1cec: 	and	r10, rax
+    1cef: 	inc	r9
+    1cf2: 	jmp	0x1ce3 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x10a>
+    1cf4: 	mov	qword ptr [rsp + 0x28], r9
+    1cf9: 	mov	r8, qword ptr [rsp + 0x28]
+    1cfe: 	mov	rdx, r8
+    1d01: 	nop
+    1d02: 	add	rdi, rdx
+    1d05: 	inc	r11
+    1d08: 	jmp	0x1cc0 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0xe7>
+    1d0a: 	cmp	rdi, 0x4
+    1d0e: 	je	0x1d14 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x13b>
+    1d10: 	xor	cl, cl
+    1d12: 	jmp	0x1d17 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x13e>
+    1d14: 	mov	cl, 0x1
+    1d17: 	mov	r9d, 0x197
+    1d1d: 	lea	r8, [rip]               # 0x1d24 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x14b>
+    1d24: 	lea	rdx, [rip]              # 0x1d2b <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x152>
+    1d2b: 	call	0x1d30 <?TestLabels@InlineAsm@Tests@bf@@CAXXZ+0x157>
+    1d30: 	add	rsp, 0x50
+    1d34: 	pop	rbx
+    1d36: 	pop	rsi
+    1d38: 	pop	rdi
+    1d3a: 	ret
+
+0000000000001d3b <?TestLambda$utc@InlineAsm@Tests@bf@@QEAATint@@Tint@@@Z>:
+    1d3b: 	sub	rsp, 0x18
+    1d3f: 	mov	r8, rcx
+    1d42: 	mov	r9, rdx
+    1d45: 	mov	qword ptr [rsp + 0x10], r9
+    1d4a: 	mov	rax, qword ptr [r8 + 0x20]
+    1d4e: 	mov	qword ptr [rsp + 0x8], rax
+    1d53: 	mov	rax, qword ptr [r8 + 0x28]
+    1d57: 	mov	qword ptr [rsp], rax
+    1d5b: 	mov	rcx, qword ptr [rsp + 0x8]
+    1d60: 	mov	rdx, qword ptr [rsp]
+    1d64: 	mov	rax, qword ptr [rcx]
+    1d67: 	mov	qword ptr [rdx], rax
+    1d6a: 	add	qword ptr [rsp + 0x10], rax
+    1d6f: 	mov	rax, qword ptr [rsp + 0x10]
+    1d74: 	add	rsp, 0x18
+    1d78: 	ret
+
+0000000000001d79 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ>:
+    1d79: 	push	rsi
+    1d7b: 	push	rbx
+    1d7d: 	sub	rsp, 0x68
+    1d81: 	xor	rcx, rcx
+    1d84: 	call	0x1d89 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x10>
+    1d89: 	mov	qword ptr [rsp + 0x60], rax
+    1d8e: 	mov	qword ptr [rsp + 0x58], 0x0
+    1d97: 	lea	rbx, [rsp + 0x28]
+    1d9c: 	xor	r9b, r9b
+    1d9f: 	mov	r8d, 0x30
+    1da5: 	lea	rdx, [rip]              # 0x1dac <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x33>
+    1dac: 	lea	rcx, [rsp + 0x28]
+    1db1: 	call	0x1db6 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x3d>
+    1db6: 	lea	rax, [rsp + 0x28]
+    1dbb: 	mov	qword ptr [rsp + 0x40], rax
+    1dc0: 	lea	rax, [rip]              # 0x1dc7 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x4e>
+    1dc7: 	mov	qword ptr [rsp + 0x38], rax
+    1dcc: 	lea	rax, [rsp + 0x60]
+    1dd1: 	mov	qword ptr [rsp + 0x48], rax
+    1dd6: 	lea	rax, [rsp + 0x58]
+    1ddb: 	mov	qword ptr [rsp + 0x50], rax
+    1de0: 	lea	rsi, [rsp + 0x28]
+    1de5: 	cmp	byte ptr [rsi], -0x80
+    1de8: 	jb	0x1deb <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x72>
+    1dea: 	int3
+    1deb: 	mov	edx, 0x1
+    1df0: 	mov	rcx, rsi
+    1df3: 	call	0x1df8 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x7f>
+    1df8: 	cmp	rax, 0x3e9
+    1dff: 	je	0x1e05 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x8c>
+    1e01: 	xor	cl, cl
+    1e03: 	jmp	0x1e08 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x8f>
+    1e05: 	mov	cl, 0x1
+    1e08: 	mov	r9d, 0x1ee
+    1e0e: 	lea	r8, [rip]               # 0x1e15 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0x9c>
+    1e15: 	lea	rdx, [rip]              # 0x1e1c <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xa3>
+    1e1c: 	call	0x1e21 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xa8>
+    1e21: 	cmp	qword ptr [rsp + 0x58], 0x3e8
+    1e2a: 	je	0x1e30 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xb7>
+    1e2c: 	xor	cl, cl
+    1e2e: 	jmp	0x1e33 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xba>
+    1e30: 	mov	cl, 0x1
+    1e33: 	mov	r9d, 0x1ef
+    1e39: 	lea	r8, [rip]               # 0x1e40 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xc7>
+    1e40: 	lea	rdx, [rip]              # 0x1e47 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xce>
+    1e47: 	call	0x1e4c <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xd3>
+    1e4c: 	mov	rcx, rbx
+    1e4f: 	call	0x1e54 <?TestLambda@InlineAsm@Tests@bf@@CAXXZ+0xdb>
+    1e54: 	add	rsp, 0x68
+    1e58: 	pop	rbx
+    1e5a: 	pop	rsi
+    1e5c: 	ret
+
+0000000000001e5d <?TestMemory@InlineAsm@Tests@bf@@CAXXZ>:
+    1e5d: 	sub	rsp, 0x78
+    1e61: 	xor	rcx, rcx
+    1e64: 	call	0x1e69 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xc>
+    1e69: 	mov	dword ptr [rsp + 0x74], eax
+    1e6d: 	xor	eax, eax
+    1e6f: 	mov	dword ptr [rsp + 0x70], eax
+    1e73: 	nop
+    1e74: 	mov	eax, dword ptr [rsp + 0x74]
+    1e78: 	mov	dword ptr [rsp + 0x70], eax
+    1e7c: 	add	dword ptr [rsp + 0x74], 0x5
+    1e81: 	inc	dword ptr [rsp + 0x74]
+    1e85: 	cmp	dword ptr [rsp + 0x70], 0x3e8
+    1e8d: 	je	0x1e93 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x36>
+    1e8f: 	xor	cl, cl
+    1e91: 	jmp	0x1e96 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x39>
+    1e93: 	mov	cl, 0x1
+    1e96: 	mov	r9d, 0xf2
+    1e9c: 	lea	r8, [rip]               # 0x1ea3 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x46>
+    1ea3: 	lea	rdx, [rip]              # 0x1eaa <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x4d>
+    1eaa: 	call	0x1eaf <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x52>
+    1eaf: 	cmp	dword ptr [rsp + 0x74], 0x3ee
+    1eb7: 	je	0x1ebd <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x60>
+    1eb9: 	xor	cl, cl
+    1ebb: 	jmp	0x1ec0 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x63>
+    1ebd: 	mov	cl, 0x1
+    1ec0: 	mov	r9d, 0xf3
+    1ec6: 	lea	r8, [rip]               # 0x1ecd <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x70>
+    1ecd: 	lea	rdx, [rip]              # 0x1ed4 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x77>
+    1ed4: 	call	0x1ed9 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x7c>
+    1ed9: 	mov	dword ptr [rsp + 0x6c], 0xaabbccdd
+    1ee1: 	mov	byte ptr [rsp + 0x6b], 0x0
+    1ee6: 	nop
+    1ee7: 	mov	al, byte ptr [rsp + 0x6c]
+    1eeb: 	mov	byte ptr [rsp + 0x6b], al
+    1eef: 	mov	word ptr [rsp + 0x6c], 0x1122
+    1ef6: 	cmp	byte ptr [rsp + 0x6b], -0x23
+    1efb: 	je	0x1f01 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xa4>
+    1efd: 	xor	cl, cl
+    1eff: 	jmp	0x1f04 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xa7>
+    1f01: 	mov	cl, 0x1
+    1f04: 	mov	r9d, 0xfe
+    1f0a: 	lea	r8, [rip]               # 0x1f11 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xb4>
+    1f11: 	lea	rdx, [rip]              # 0x1f18 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xbb>
+    1f18: 	call	0x1f1d <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xc0>
+    1f1d: 	cmp	dword ptr [rsp + 0x6c], 0xaabb1122
+    1f25: 	je	0x1f2b <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xce>
+    1f27: 	xor	cl, cl
+    1f29: 	jmp	0x1f2e <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xd1>
+    1f2b: 	mov	cl, 0x1
+    1f2e: 	mov	r9d, 0xff
+    1f34: 	lea	r8, [rip]               # 0x1f3b <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xde>
+    1f3b: 	lea	rdx, [rip]              # 0x1f42 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xe5>
+    1f42: 	call	0x1f47 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xea>
+    1f47: 	mov	dword ptr [rip - 0x4], 0x5 # 0x1f4d <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xf0>
+    1f51: 	lea	rax, [rip]              # 0x1f58 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0xfb>
+    1f58: 	mov	qword ptr [rsp + 0x28], rax
+    1f5d: 	mov	rcx, qword ptr [rsp + 0x28]
+    1f62: 	mov	eax, dword ptr [rcx]
+    1f64: 	imul	eax, eax, 0x3
+    1f67: 	mov	dword ptr [rcx], eax
+    1f69: 	mov	eax, dword ptr [rip]    # 0x1f6f <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x112>
+    1f6f: 	cmp	eax, 0xf
+    1f72: 	je	0x1f78 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x11b>
+    1f74: 	xor	cl, cl
+    1f76: 	jmp	0x1f7b <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x11e>
+    1f78: 	mov	cl, 0x1
+    1f7b: 	mov	r9d, 0x108
+    1f81: 	lea	r8, [rip]               # 0x1f88 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x12b>
+    1f88: 	lea	rdx, [rip]              # 0x1f8f <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x132>
+    1f8f: 	call	0x1f94 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x137>
+    1f94: 	lea	rcx, [rsp + 0x58]
+    1f99: 	call	0x1f9e <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x141>
+    1f9e: 	lea	rax, [rsp + 0x58]
+    1fa3: 	mov	dword ptr [rsp + 0x58], 0x1
+    1fab: 	mov	dword ptr [rsp + 0x5c], 0x2
+    1fb3: 	mov	qword ptr [rsp + 0x60], 0x3
+    1fbc: 	nop
+    1fbd: 	mov	eax, dword ptr [rsp + 0x5c]
+    1fc1: 	add	dword ptr [rsp + 0x58], eax
+    1fc5: 	mov	qword ptr [rsp + 0x60], 0x32
+    1fce: 	cmp	dword ptr [rsp + 0x58], 0x3
+    1fd3: 	jne	0x1fe4 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x187>
+    1fd5: 	cmp	dword ptr [rsp + 0x5c], 0x2
+    1fda: 	jne	0x1fe4 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x187>
+    1fdc: 	cmp	qword ptr [rsp + 0x60], 0x32
+    1fe2: 	je	0x1fe8 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x18b>
+    1fe4: 	xor	cl, cl
+    1fe6: 	jmp	0x1feb <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x18e>
+    1fe8: 	mov	cl, 0x1
+    1feb: 	mov	r9d, 0x111
+    1ff1: 	lea	r8, [rip]               # 0x1ff8 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x19b>
+    1ff8: 	lea	rdx, [rip]              # 0x1fff <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1a2>
+    1fff: 	call	0x2004 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1a7>
+    2004: 	mov	ecx, 0x3
+    2009: 	call	0x200e <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1b1>
+    200e: 	mov	qword ptr [rsp + 0x50], rax
+    2013: 	mov	qword ptr [rsp + 0x48], 0x0
+    201c: 	nop
+    201d: 	mov	rax, qword ptr [rsp + 0x50]
+    2022: 	add	rax, qword ptr [rsp + 0x50]
+    2027: 	mov	qword ptr [rsp + 0x48], rax
+    202c: 	cmp	qword ptr [rsp + 0x48], 0x7d6
+    2035: 	je	0x203b <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1de>
+    2037: 	xor	cl, cl
+    2039: 	jmp	0x203e <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1e1>
+    203b: 	mov	cl, 0x1
+    203e: 	mov	r9d, 0x11c
+    2044: 	lea	r8, [rip]               # 0x204b <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1ee>
+    204b: 	lea	rdx, [rip]              # 0x2052 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1f5>
+    2052: 	call	0x2057 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x1fa>
+    2057: 	mov	ecx, 0x4
+    205c: 	call	0x2061 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x204>
+    2061: 	mov	qword ptr [rsp + 0x40], rax
+    2066: 	nop
+    2067: 	mov	rcx, 0x7
+    206e: 	add	rcx, qword ptr [rsp + 0x40]
+    2073: 	mov	qword ptr [rsp + 0x40], rcx
+    2078: 	cmp	qword ptr [rsp + 0x40], 0x3f3
+    2081: 	je	0x2087 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x22a>
+    2083: 	xor	cl, cl
+    2085: 	jmp	0x208a <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x22d>
+    2087: 	mov	cl, 0x1
+    208a: 	mov	r9d, 0x126
+    2090: 	lea	r8, [rip]               # 0x2097 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x23a>
+    2097: 	lea	rdx, [rip]              # 0x209e <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x241>
+    209e: 	call	0x20a3 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x246>
+    20a3: 	lea	rcx, [rsp + 0x30]
+    20a8: 	call	0x20ad <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x250>
+    20ad: 	lea	rax, [rsp + 0x30]
+    20b2: 	mov	dword ptr [rsp + 0x30], 0xa
+    20ba: 	mov	dword ptr [rsp + 0x34], 0x14
+    20c2: 	mov	qword ptr [rsp + 0x38], 0x1e
+    20cb: 	lea	rdx, [rsp + 0x30]
+    20d0: 	mov	ecx, 0x3
+    20d5: 	call	0x20da <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x27d>
+    20da: 	cmp	rax, 0x21
+    20de: 	je	0x20e4 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x287>
+    20e0: 	xor	cl, cl
+    20e2: 	jmp	0x20e7 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x28a>
+    20e4: 	mov	cl, 0x1
+    20e7: 	mov	r9d, 0x128
+    20ed: 	lea	r8, [rip]               # 0x20f4 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x297>
+    20f4: 	lea	rdx, [rip]              # 0x20fb <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x29e>
+    20fb: 	call	0x2100 <?TestMemory@InlineAsm@Tests@bf@@CAXXZ+0x2a3>
+    2100: 	add	rsp, 0x78
+    2104: 	ret
+
+0000000000002105 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ>:
+    2105: 	push	rdi
+    2107: 	push	rsi
+    2109: 	push	rbx
+    210b: 	sub	rsp, 0x50
+    210f: 	mov	ecx, 0x1
+    2114: 	call	0x2119 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x14>
+    2119: 	mov	rbx, rax
+    211c: 	mov	ecx, 0x2
+    2121: 	call	0x2126 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x21>
+    2126: 	mov	rsi, rax
+    2129: 	xor	rdi, rdi
+    212c: 	mov	qword ptr [rsp + 0x48], rbx
+    2131: 	mov	qword ptr [rsp + 0x40], rsi
+    2136: 	mov	rcx, qword ptr [rsp + 0x48]
+    213b: 	mov	r10, qword ptr [rsp + 0x40]
+    2140: 	add	rcx, r10
+    2143: 	imul	r10, rcx, 0x2
+    2147: 	mov	r9, r10
+    214a: 	mov	qword ptr [rsp + 0x38], r9
+    214f: 	mov	rdi, qword ptr [rsp + 0x38]
+    2154: 	cmp	rdi, 0xfa6
+    215b: 	je	0x2161 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x5c>
+    215d: 	xor	cl, cl
+    215f: 	jmp	0x2164 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x5f>
+    2161: 	mov	cl, 0x1
+    2164: 	mov	r9d, 0x264
+    216a: 	lea	r8, [rip]               # 0x2171 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x6c>
+    2171: 	lea	rdx, [rip]              # 0x2178 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x73>
+    2178: 	call	0x217d <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x78>
+    217d: 	cmp	rbx, 0x3e9
+    2184: 	je	0x218a <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x85>
+    2186: 	xor	cl, cl
+    2188: 	jmp	0x218d <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x88>
+    218a: 	mov	cl, 0x1
+    218d: 	mov	r9d, 0x265
+    2193: 	lea	r8, [rip]               # 0x219a <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x95>
+    219a: 	lea	rdx, [rip]              # 0x21a1 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x9c>
+    21a1: 	call	0x21a6 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xa1>
+    21a6: 	cmp	rsi, 0x3ea
+    21ad: 	je	0x21b3 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xae>
+    21af: 	xor	cl, cl
+    21b1: 	jmp	0x21b6 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xb1>
+    21b3: 	mov	cl, 0x1
+    21b6: 	mov	r9d, 0x266
+    21bc: 	lea	r8, [rip]               # 0x21c3 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xbe>
+    21c3: 	lea	rdx, [rip]              # 0x21ca <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xc5>
+    21ca: 	call	0x21cf <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xca>
+    21cf: 	mov	qword ptr [rsp + 0x30], rbx
+    21d4: 	mov	qword ptr [rsp + 0x28], rsi
+    21d9: 	mov	rcx, qword ptr [rsp + 0x30]
+    21de: 	mov	r10, qword ptr [rsp + 0x28]
+    21e3: 	shr	rcx
+    21e6: 	mov	r9, rcx
+    21e9: 	xor	r10, r10
+    21ec: 	mov	qword ptr [rsp + 0x20], r9
+    21f1: 	mov	rdi, qword ptr [rsp + 0x20]
+    21f6: 	cmp	rdi, 0x1f4
+    21fd: 	je	0x2203 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0xfe>
+    21ff: 	xor	cl, cl
+    2201: 	jmp	0x2206 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x101>
+    2203: 	mov	cl, 0x1
+    2206: 	mov	r9d, 0x26e
+    220c: 	lea	r8, [rip]               # 0x2213 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x10e>
+    2213: 	lea	rdx, [rip]              # 0x221a <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x115>
+    221a: 	call	0x221f <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x11a>
+    221f: 	cmp	rbx, 0x3e9
+    2226: 	jne	0x2231 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x12c>
+    2228: 	cmp	rsi, 0x3ea
+    222f: 	je	0x2235 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x130>
+    2231: 	xor	cl, cl
+    2233: 	jmp	0x2238 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x133>
+    2235: 	mov	cl, 0x1
+    2238: 	mov	r9d, 0x26f
+    223e: 	lea	r8, [rip]               # 0x2245 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x140>
+    2245: 	lea	rdx, [rip]              # 0x224c <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x147>
+    224c: 	call	0x2251 <?TestModifiedInput@InlineAsm@Tests@bf@@CAXXZ+0x14c>
+    2251: 	add	rsp, 0x50
+    2255: 	pop	rbx
+    2257: 	pop	rsi
+    2259: 	pop	rdi
+    225b: 	ret
+
+000000000000225c <?TestSizes@InlineAsm@Tests@bf@@CAXXZ>:
+    225c: 	push	r13
+    225e: 	push	r14
+    2260: 	push	r15
+    2262: 	push	rbx
+    2264: 	push	r12
+    2266: 	push	rdi
+    2268: 	push	rsi
+    226a: 	sub	rsp, 0x70
+    226e: 	xor	rcx, rcx
+    2271: 	call	0x2276 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x1a>
+    2276: 	mov	sil, al
+    2279: 	xor	rcx, rcx
+    227c: 	call	0x2281 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x25>
+    2281: 	mov	di, ax
+    2284: 	xor	rcx, rcx
+    2287: 	call	0x228c <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x30>
+    228c: 	mov	r12d, eax
+    228f: 	xor	rcx, rcx
+    2292: 	call	0x2297 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x3b>
+    2297: 	mov	rbx, rax
+    229a: 	mov	dword ptr [rsp + 0x6c], 0x0
+    22a2: 	mov	dword ptr [rsp + 0x68], 0x0
+    22aa: 	mov	qword ptr [rsp + 0x60], 0x0
+    22b3: 	mov	byte ptr [rsp + 0x5f], sil
+    22b8: 	mov	word ptr [rsp + 0x5c], di
+    22bd: 	mov	dword ptr [rsp + 0x58], r12d
+    22c2: 	mov	qword ptr [rsp + 0x50], rbx
+    22c7: 	xor	r10d, r10d
+    22ca: 	mov	r10b, byte ptr [rsp + 0x5f]
+    22cf: 	xor	r9d, r9d
+    22d2: 	mov	r9w, word ptr [rsp + 0x5c]
+    22d8: 	mov	r8d, dword ptr [rsp + 0x58]
+    22dd: 	mov	r11, qword ptr [rsp + 0x50]
+    22e2: 	movzx	r15d, r10b
+    22e6: 	movzx	r14d, r9w
+    22ea: 	mov	r13, r11
+    22ed: 	add	r10b, 0x1
+    22f1: 	add	r9w, 0x1
+    22f6: 	add	r8d, 0x1
+    22fa: 	add	r11, 0x1
+    22fe: 	mov	dword ptr [rsp + 0x4c], r15d
+    2303: 	mov	dword ptr [rsp + 0x48], r14d
+    2308: 	mov	qword ptr [rsp + 0x40], r13
+    230d: 	mov	eax, dword ptr [rsp + 0x4c]
+    2311: 	mov	dword ptr [rsp + 0x6c], eax
+    2315: 	mov	eax, dword ptr [rsp + 0x48]
+    2319: 	mov	dword ptr [rsp + 0x68], eax
+    231d: 	mov	rax, qword ptr [rsp + 0x40]
+    2322: 	mov	qword ptr [rsp + 0x60], rax
+    2327: 	cmp	dword ptr [rsp + 0x6c], 0xe8
+    232f: 	je	0x2335 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0xd9>
+    2331: 	xor	cl, cl
+    2333: 	jmp	0x2338 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0xdc>
+    2335: 	mov	cl, 0x1
+    2338: 	mov	r9d, 0x9d
+    233e: 	lea	r8, [rip]               # 0x2345 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0xe9>
+    2345: 	lea	rdx, [rip]              # 0x234c <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0xf0>
+    234c: 	call	0x2351 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0xf5>
+    2351: 	cmp	dword ptr [rsp + 0x68], 0x3e8
+    2359: 	je	0x235f <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x103>
+    235b: 	xor	cl, cl
+    235d: 	jmp	0x2362 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x106>
+    235f: 	mov	cl, 0x1
+    2362: 	mov	r9d, 0x9e
+    2368: 	lea	r8, [rip]               # 0x236f <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x113>
+    236f: 	lea	rdx, [rip]              # 0x2376 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x11a>
+    2376: 	call	0x237b <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x11f>
+    237b: 	cmp	qword ptr [rsp + 0x60], 0x3e8
+    2384: 	je	0x238a <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x12e>
+    2386: 	xor	cl, cl
+    2388: 	jmp	0x238d <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x131>
+    238a: 	mov	cl, 0x1
+    238d: 	mov	r9d, 0x9f
+    2393: 	lea	r8, [rip]               # 0x239a <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x13e>
+    239a: 	lea	rdx, [rip]              # 0x23a1 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x145>
+    23a1: 	call	0x23a6 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x14a>
+    23a6: 	cmp	sil, -0x18
+    23aa: 	jne	0x23c5 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x169>
+    23ac: 	cmp	di, 0x3e8
+    23b1: 	jne	0x23c5 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x169>
+    23b3: 	cmp	r12d, 0x3e8
+    23ba: 	jne	0x23c5 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x169>
+    23bc: 	cmp	rbx, 0x3e8
+    23c3: 	je	0x23c9 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x16d>
+    23c5: 	xor	cl, cl
+    23c7: 	jmp	0x23cc <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x170>
+    23c9: 	mov	cl, 0x1
+    23cc: 	mov	r9d, 0xa1
+    23d2: 	lea	r8, [rip]               # 0x23d9 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x17d>
+    23d9: 	lea	rdx, [rip]              # 0x23e0 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x184>
+    23e0: 	call	0x23e5 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x189>
+    23e5: 	xor	r13b, r13b
+    23e8: 	mov	r14b, 0x61
+    23ec: 	mov	r15d, 0x10
+    23f2: 	mov	dword ptr [rsp + 0x3c], r12d
+    23f7: 	mov	byte ptr [rsp + 0x3a], r14b
+    23fc: 	mov	dword ptr [rsp + 0x34], r15d
+    2401: 	mov	r10d, dword ptr [rsp + 0x3c]
+    2406: 	xor	r8d, r8d
+    2409: 	mov	r8b, byte ptr [rsp + 0x3a]
+    240e: 	mov	r11d, dword ptr [rsp + 0x34]
+    2413: 	cmp	r10d, 0x7d0
+    241a: 	setl	r9b
+    241e: 	sub	r8b, 0x20
+    2422: 	or	r11d, 0x20
+    2426: 	mov	byte ptr [rsp + 0x3b], r9b
+    242b: 	mov	byte ptr [rsp + 0x3a], r8b
+    2430: 	mov	dword ptr [rsp + 0x34], r11d
+    2435: 	mov	r13b, byte ptr [rsp + 0x3b]
+    243a: 	mov	r14b, byte ptr [rsp + 0x3a]
+    243f: 	mov	r15d, dword ptr [rsp + 0x34]
+    2444: 	mov	r9d, 0xad
+    244a: 	lea	r8, [rip]               # 0x2451 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x1f5>
+    2451: 	lea	rdx, [rip]              # 0x2458 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x1fc>
+    2458: 	mov	cl, r13b
+    245b: 	call	0x2460 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x204>
+    2460: 	cmp	r14b, 0x41
+    2464: 	je	0x246a <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x20e>
+    2466: 	xor	cl, cl
+    2468: 	jmp	0x246d <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x211>
+    246a: 	mov	cl, 0x1
+    246d: 	mov	r9d, 0xae
+    2473: 	lea	r8, [rip]               # 0x247a <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x21e>
+    247a: 	lea	rdx, [rip]              # 0x2481 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x225>
+    2481: 	call	0x2486 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x22a>
+    2486: 	cmp	r15d, 0x30
+    248a: 	je	0x2490 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x234>
+    248c: 	xor	cl, cl
+    248e: 	jmp	0x2493 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x237>
+    2490: 	mov	cl, 0x1
+    2493: 	mov	r9d, 0xaf
+    2499: 	lea	r8, [rip]               # 0x24a0 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x244>
+    24a0: 	lea	rdx, [rip]              # 0x24a7 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x24b>
+    24a7: 	call	0x24ac <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x250>
+    24ac: 	xor	cl, cl
+    24ae: 	mov	word ptr [rsp + 0x30], di
+    24b3: 	mov	qword ptr [rsp + 0x28], rbx
+    24b8: 	xor	r10d, r10d
+    24bb: 	mov	r10w, word ptr [rsp + 0x30]
+    24c1: 	mov	ax, r10w
+    24c5: 	mov	bl, ah
+    24c7: 	mov	byte ptr [rsp + 0x33], bl
+    24cb: 	mov	rbx, qword ptr [rsp + 0x28]
+    24d0: 	mov	cl, byte ptr [rsp + 0x33]
+    24d4: 	cmp	cl, 0x3
+    24d7: 	je	0x24dd <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x281>
+    24d9: 	xor	al, al
+    24db: 	jmp	0x24e0 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x284>
+    24dd: 	mov	al, 0x1
+    24e0: 	mov	byte ptr [rsp + 0x27], cl
+    24e4: 	mov	r9d, 0xb8
+    24ea: 	lea	r8, [rip]               # 0x24f1 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x295>
+    24f1: 	lea	rdx, [rip]              # 0x24f8 <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x29c>
+    24f8: 	mov	cl, al
+    24fa: 	call	0x24ff <?TestSizes@InlineAsm@Tests@bf@@CAXXZ+0x2a3>
+    24ff: 	mov	cl, byte ptr [rsp + 0x27]
+    2503: 	add	rsp, 0x70
+    2507: 	pop	rsi
+    2509: 	pop	rdi
+    250b: 	pop	r12
+    250d: 	pop	rbx
+    250f: 	pop	r15
+    2511: 	pop	r14
+    2513: 	pop	r13
+    2515: 	ret
+
+0000000000002516 <?TestStack@InlineAsm@Tests@bf@@CAXXZ>:
+    2516: 	push	rbp
+    2518: 	push	rbx
+    251a: 	sub	rsp, 0x48
+    251e: 	mov	rbp, rsp
+    2521: 	mov	ecx, 0x1
+    2526: 	call	0x252b <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x15>
+    252b: 	mov	qword ptr [rbp + 0x40], rax
+    252f: 	mov	ecx, 0x2
+    2534: 	call	0x2539 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x23>
+    2539: 	mov	qword ptr [rbp + 0x38], rax
+    253d: 	mov	qword ptr [rbp + 0x30], 0x0
+    2545: 	nop
+    2546: 	push	rbx
+    2547: 	mov	rbx, qword ptr [rbp + 0x40]
+    254b: 	push	rbx
+    254c: 	sub	rsp, 0x20
+    2550: 	mov	qword ptr [rsp + 0x8], rbx
+    2555: 	mov	qword ptr [rbp + 0x38], rbx
+    2559: 	add	qword ptr [rbp + 0x40], 0x1
+    255e: 	mov	rax, qword ptr [rsp + 0x8]
+    2563: 	add	rsp, 0x20
+    2567: 	pop	rcx
+    2568: 	add	rax, rcx
+    256b: 	mov	qword ptr [rbp + 0x30], rax
+    256f: 	pop	rbx
+    2570: 	cmp	qword ptr [rbp + 0x40], 0x3ea
+    2578: 	je	0x257e <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x68>
+    257a: 	xor	cl, cl
+    257c: 	jmp	0x2581 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x6b>
+    257e: 	mov	cl, 0x1
+    2581: 	mov	r9d, 0x247
+    2587: 	lea	r8, [rip]               # 0x258e <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x78>
+    258e: 	lea	rdx, [rip]              # 0x2595 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x7f>
+    2595: 	call	0x259a <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x84>
+    259a: 	cmp	qword ptr [rbp + 0x38], 0x3e9
+    25a2: 	je	0x25a8 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x92>
+    25a4: 	xor	cl, cl
+    25a6: 	jmp	0x25ab <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x95>
+    25a8: 	mov	cl, 0x1
+    25ab: 	mov	r9d, 0x248
+    25b1: 	lea	r8, [rip]               # 0x25b8 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xa2>
+    25b8: 	lea	rdx, [rip]              # 0x25bf <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xa9>
+    25bf: 	call	0x25c4 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xae>
+    25c4: 	cmp	qword ptr [rbp + 0x30], 0x7d2
+    25cc: 	je	0x25d2 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xbc>
+    25ce: 	xor	cl, cl
+    25d0: 	jmp	0x25d5 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xbf>
+    25d2: 	mov	cl, 0x1
+    25d5: 	mov	r9d, 0x249
+    25db: 	lea	r8, [rip]               # 0x25e2 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xcc>
+    25e2: 	lea	rdx, [rip]              # 0x25e9 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xd3>
+    25e9: 	call	0x25ee <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xd8>
+    25ee: 	mov	ecx, 0x3
+    25f3: 	call	0x25f8 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0xe2>
+    25f8: 	mov	qword ptr [rbp + 0x28], rax
+    25fc: 	mov	qword ptr [rbp + 0x20], 0x0
+    2604: 	nop
+    2605: 	push	qword ptr [rbp + 0x28]
+    2608: 	inc	qword ptr [rbp + 0x28]
+    260c: 	pop	qword ptr [rbp + 0x20]
+    260f: 	cmp	qword ptr [rbp + 0x28], 0x3ec
+    2617: 	jne	0x2623 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x10d>
+    2619: 	cmp	qword ptr [rbp + 0x20], 0x3eb
+    2621: 	je	0x2627 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x111>
+    2623: 	xor	cl, cl
+    2625: 	jmp	0x262a <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x114>
+    2627: 	mov	cl, 0x1
+    262a: 	mov	r9d, 0x254
+    2630: 	lea	r8, [rip]               # 0x2637 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x121>
+    2637: 	lea	rdx, [rip]              # 0x263e <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x128>
+    263e: 	call	0x2643 <?TestStack@InlineAsm@Tests@bf@@CAXXZ+0x12d>
+    2643: 	nop
+    2644: 	lea	rsp, [rbp + 0x48]
+    2648: 	pop	rbx
+    264a: 	pop	rbp
+    264c: 	ret
+
+000000000000264d <?Trash@InlineAsm@Tests@bf@@CATint@@Tint@@0@Z>:
+    264d: 	push	r13
+    264f: 	push	r14
+    2651: 	push	r15
+    2653: 	push	rsi
+    2655: 	push	rbx
+    2657: 	sub	rsp, 0x20
+    265b: 	mov	rbx, rcx
+    265e: 	xor	rsi, rsi
+    2661: 	mov	qword ptr [rsp + 0x18], rbx
+    2666: 	mov	qword ptr [rsp + 0x10], rdx
+    266b: 	mov	qword ptr [rsp], rdx
+    266f: 	mov	r15, qword ptr [rsp + 0x18]
+    2674: 	mov	r14, qword ptr [rsp + 0x10]
+    2679: 	mov	rax, -0x1
+    2680: 	mov	rcx, rax
+    2683: 	mov	rdx, rax
+    2686: 	mov	r8, rax
+    2689: 	mov	r9, rax
+    268c: 	mov	r10, rax
+    268f: 	mov	r11, rax
+    2692: 	movq	xmm0, rax
+    2697: 	movq	xmm1, rax
+    269c: 	movq	xmm2, rax
+    26a1: 	movq	xmm3, rax
+    26a6: 	movq	xmm4, rax
+    26ab: 	movq	xmm5, rax
+    26b0: 	imul	r13, r15, 0xa
+    26b4: 	add	r13, r14
+    26b7: 	mov	qword ptr [rsp + 0x8], r13
+    26bc: 	mov	rdx, qword ptr [rsp]
+    26c0: 	mov	rsi, qword ptr [rsp + 0x8]
+    26c5: 	mov	rax, rsi
+    26c8: 	add	rsp, 0x20
+    26cc: 	pop	rbx
+    26ce: 	pop	rsi
+    26d0: 	pop	r15
+    26d2: 	pop	r14
+    26d4: 	pop	r13
+    26d6: 	ret
+
+00000000000026d7 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z>:
+    26d7: 	push	rbp
+    26d9: 	push	r15
+    26db: 	push	r12
+    26dd: 	push	r14
+    26df: 	push	rdi
+    26e1: 	push	r13
+    26e3: 	push	rbx
+    26e5: 	push	rsi
+    26e7: 	sub	rsp, 0x78
+    26eb: 	mov	rbp, rsp
+    26ee: 	mov	rsi, rcx
+    26f1: 	sub	rsp, 0x40
+    26f5: 	cmp	rsp, qword ptr [rsp]
+    26f9: 	lea	rax, [rsp + 0x20]
+    26fe: 	mov	qword ptr [rbp + 0x70], rax
+    2702: 	and	qword ptr [rbp + 0x70], -0x40
+    2707: 	sub	rsp, 0x30
+    270b: 	mov	rax, qword ptr [rbp + 0x70]
+    270f: 	xor	r11, r11
+    2712: 	mov	qword ptr [rax], r11
+    2715: 	mov	qword ptr [rax + 0x8], r11
+    2719: 	mov	qword ptr [rax + 0x10], r11
+    271d: 	mov	qword ptr [rax + 0x18], r11
+    2721: 	mov	qword ptr [rax + 0x20], r11
+    2725: 	mov	qword ptr [rax + 0x28], r11
+    2729: 	mov	qword ptr [rax + 0x30], r11
+    272d: 	mov	qword ptr [rax + 0x38], r11
+    2731: 	mov	rax, qword ptr [rbp + 0x70]
+    2735: 	lea	rbx, [rax + 0x8]
+    2739: 	mov	rax, rbx
+    273c: 	mov	qword ptr [rax], rsi
+    273f: 	mov	rbx, rsi
+    2742: 	lea	rax, [8*rsi]
+    274a: 	add	rax, 0xf
+    274e: 	and	rax, -0x10
+    2752: 	call	0x2757 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x80>
+    2757: 	sub	rsp, rax
+    275a: 	lea	r13, [rsp + 0x20]
+    275f: 	xor	rdi, rdi
+    2762: 	test	rbx, rbx
+    2765: 	je	0x276d <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x96>
+    2767: 	mov	r14, r13
+    276a: 	mov	rdi, rbx
+    276d: 	lea	r8, [8*rbx]
+    2775: 	xor	dl, dl
+    2777: 	mov	rcx, r13
+    277a: 	call	0x277f <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0xa8>
+    277f: 	mov	r12, r13
+    2782: 	lea	rax, [rsi - 0x1]
+    2786: 	mov	qword ptr [r12 + 8*rax], 0x7
+    278e: 	mov	qword ptr [rbp + 0x68], rsi
+    2792: 	xor	r13, r13
+    2795: 	mov	rax, qword ptr [rbp + 0x70]
+    2799: 	lea	r8, [rax + 0x8]
+    279d: 	mov	rax, qword ptr [rbp + 0x70]
+    27a1: 	lea	rdx, [rax + 0x10]
+    27a5: 	mov	rbx, r8
+    27a8: 	mov	rax, rbx
+    27ab: 	mov	qword ptr [rbp + 0x58], rax
+    27af: 	mov	rbx, rdx
+    27b2: 	mov	rax, rbx
+    27b5: 	mov	qword ptr [rbp + 0x50], rax
+    27b9: 	mov	qword ptr [rbp + 0x48], rsi
+    27bd: 	mov	rcx, qword ptr [rbp + 0x58]
+    27c1: 	mov	rdx, qword ptr [rbp + 0x50]
+    27c5: 	mov	rbx, qword ptr [rbp + 0x48]
+    27c9: 	push	qword ptr [rbp + 0x68]
+    27cc: 	add	rbx, 0x5
+    27d0: 	mov	rax, qword ptr [rcx]
+    27d3: 	add	qword ptr [rbp + 0x68], rax
+    27d7: 	mov	r10, rbx
+    27da: 	pop	qword ptr [rdx]
+    27dc: 	mov	qword ptr [rbp + 0x40], r10
+    27e0: 	mov	r13, qword ptr [rbp + 0x40]
+    27e4: 	cmp	qword ptr [rbp + 0x68], 0xa
+    27e9: 	jne	0x2802 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x12b>
+    27eb: 	cmp	r13, 0xa
+    27ef: 	jne	0x2802 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x12b>
+    27f1: 	mov	rax, qword ptr [rbp + 0x70]
+    27f5: 	lea	rbx, [rax + 0x10]
+    27f9: 	mov	rax, rbx
+    27fc: 	cmp	qword ptr [rax], 0x5
+    2800: 	je	0x2806 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x12f>
+    2802: 	xor	cl, cl
+    2804: 	jmp	0x2809 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x132>
+    2806: 	mov	cl, 0x1
+    2809: 	mov	r9d, 0x286
+    280f: 	lea	r8, [rip]               # 0x2816 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x13f>
+    2816: 	lea	rdx, [rip]              # 0x281d <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x146>
+    281d: 	call	0x2822 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x14b>
+    2822: 	xor	r15, r15
+    2825: 	lea	rax, [rsi - 0x1]
+    2829: 	mov	rbx, qword ptr [r12 + 8*rax]
+    282d: 	mov	qword ptr [rbp + 0x30], rbx
+    2831: 	mov	r10, qword ptr [rbp + 0x30]
+    2835: 	mov	rbx, r10
+    2838: 	shl	rbx
+    283b: 	mov	qword ptr [rbp + 0x38], rbx
+    283f: 	mov	rax, qword ptr [rbp + 0x38]
+    2843: 	mov	r15, rax
+    2846: 	cmp	r15, 0xe
+    284a: 	je	0x2850 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x179>
+    284c: 	xor	cl, cl
+    284e: 	jmp	0x2853 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x17c>
+    2850: 	mov	cl, 0x1
+    2853: 	mov	r9d, 0x28e
+    2859: 	lea	r8, [rip]               # 0x2860 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x189>
+    2860: 	lea	rdx, [rip]              # 0x2867 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x190>
+    2867: 	call	0x286c <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x195>
+    286c: 	mov	dword ptr [rbp + 0x64], 0x0
+    2873: 	mov	dword ptr [rbp + 0x60], 0x0
+    287a: 	xor	eax, eax
+    287c: 	cpuid
+    287e: 	mov	dword ptr [rbp + 0x64], eax
+    2881: 	mov	dword ptr [rbp + 0x60], ebx
+    2884: 	xor	ebx, ebx
+    2886: 	mov	dword ptr [rbp + 0x28], ebx
+    2889: 	xor	eax, eax
+    288b: 	cpuid
+    288d: 	mov	dword ptr [rbp + 0x2c], ebx
+    2890: 	mov	ebx, dword ptr [rbp + 0x28]
+    2893: 	mov	ebx, dword ptr [rbp + 0x2c]
+    2896: 	cmp	dword ptr [rbp + 0x64], 0x0
+    289a: 	jle	0x28a1 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1ca>
+    289c: 	cmp	dword ptr [rbp + 0x60], ebx
+    289f: 	je	0x28a5 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1ce>
+    28a1: 	xor	cl, cl
+    28a3: 	jmp	0x28a8 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1d1>
+    28a5: 	mov	cl, 0x1
+    28a8: 	mov	r9d, 0x29a
+    28ae: 	lea	r8, [rip]               # 0x28b5 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1de>
+    28b5: 	lea	rdx, [rip]              # 0x28bc <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1e5>
+    28bc: 	call	0x28c1 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1ea>
+    28c1: 	mov	rax, qword ptr [rbp + 0x70]
+    28c5: 	and	rax, 0x3f
+    28c9: 	test	rax, rax
+    28cc: 	je	0x28d2 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1fb>
+    28ce: 	xor	cl, cl
+    28d0: 	jmp	0x28d5 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x1fe>
+    28d2: 	mov	cl, 0x1
+    28d5: 	mov	r9d, 0x29c
+    28db: 	lea	r8, [rip]               # 0x28e2 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x20b>
+    28e2: 	lea	rdx, [rip]              # 0x28e9 <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x212>
+    28e9: 	call	0x28ee <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x217>
+    28ee: 	mov	rax, qword ptr [rbp + 0x70]
+    28f2: 	lea	rdx, [rax + 0x8]
+    28f6: 	lea	rax, [rsi - 0x1]
+    28fa: 	mov	r8, qword ptr [r12 + 8*rax]
+    28fe: 	mov	r9, rdx
+    2901: 	mov	rax, qword ptr [r9]
+    2904: 	add	rax, r8
+    2907: 	mov	rdx, r14
+    290a: 	test	rdi, rdi
+    290d: 	jle	0x291c <?UseBasePointer@InlineAsm@Tests@bf@@CATint@@Tint@@@Z+0x245>
+    290f: 	movabs	rdi, -0x2222222222222223
+    2919: 	mov	qword ptr [rdx], rdi
+    291c: 	lea	rsp, [rbp + 0x78]
+    2920: 	pop	rsi
+    2922: 	pop	rbx
+    2924: 	pop	r13
+    2926: 	pop	rdi
+    2928: 	pop	r14
+    292a: 	pop	r12
+    292c: 	pop	r15
+    292e: 	pop	rbp
+    2930: 	ret
+
+0000000000002931 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ>:
+    2931: 	mov	al, byte ptr [rip]      # 0x2937 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x6>
+    2937: 	test	al, 0x1
+    293a: 	jne	0x2987 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x56>
+    293c: 	mov	byte ptr [rip - 0x1], 0x1 # 0x2942 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x11>
+    2943: 	mov	qword ptr [rip - 0x4], 0x3e8 # 0x294a <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x19>
+    294e: 	mov	dword ptr [rip - 0x4], 0x5 # 0x2954 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x23>
+    2958: 	lea	rax, [rip]              # 0x295f <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x2e>
+    295f: 	mov	r11d, 0xa
+    2965: 	mov	qword ptr [rax], r11
+    2968: 	mov	r11b, 0x14
+    296b: 	mov	qword ptr [rax + 0x8], r11
+    296f: 	mov	r11b, 0x1e
+    2972: 	mov	qword ptr [rax + 0x10], r11
+    2976: 	mov	r11b, 0x28
+    2979: 	mov	qword ptr [rax + 0x18], r11
+    297d: 	mov	dword ptr [rip - 0x4], 0x3fc00000 # 0x2983 <?__BfStaticCtor@InlineAsm@Tests@bf@@SAXXZ+0x52>
+    2987: 	ret
+
+0000000000002988 <FORCELINKMOD_Tests_InlineAsm>:
+    2988: 	sub	rsp, 0x8
+    298c: 	add	rsp, 0x8
+    2990: 	ret
+
+rt__.lib(Tests_InlineAsm_Aligned.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <FORCELINKMOD_Tests_InlineAsm_Aligned>:
+       0: 	sub	rsp, 0x8
+       4: 	add	rsp, 0x8
+       8: 	ret
+
+rt__.lib(Tests_InlineAsm_Flags.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <FORCELINKMOD_Tests_InlineAsm_Flags>:
+       0: 	sub	rsp, 0x8
+       4: 	add	rsp, 0x8
+       8: 	ret
+
+rt__.lib(Tests_InlineAsm_Holder.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?DynamicCastToTypeId@Holder@InlineAsm@Tests@bf@@IEAAPEAVObject@System@4@H@Z>:
+       0: 	cmp	edx, 0x3
+       3: 	je	0x12 <?DynamicCastToTypeId@Holder@InlineAsm@Tests@bf@@IEAAPEAVObject@System@4@H@Z+0x12>
+       5: 	cmp	edx, 0x38e
+       b: 	je	0x12 <?DynamicCastToTypeId@Holder@InlineAsm@Tests@bf@@IEAAPEAVObject@System@4@H@Z+0x12>
+       d: 	xor	rax, rax
+      10: 	jmp	0x15 <?DynamicCastToTypeId@Holder@InlineAsm@Tests@bf@@IEAAPEAVObject@System@4@H@Z+0x15>
+      12: 	mov	rax, rcx
+      15: 	ret
+
+0000000000000016 <?GCMarkMembers@Holder@InlineAsm@Tests@bf@@IEAAXXZ>:
+      16: 	ret
+      17: 	nop
+      18: 	nop
+      19: 	nop
+      1a: 	nop
+
+000000000000001b <?__BfCtor@Holder@InlineAsm@Tests@bf@@QEAAXXZ>:
+      1b: 	ret
+      1c: 	nop
+      1d: 	nop
+      1e: 	nop
+      1f: 	nop
+
+0000000000000020 <?__BfCtorClear@Holder@InlineAsm@Tests@bf@@AEAAXXZ>:
+      20: 	lea	rax, [rcx + 0x10]
+      24: 	xor	r11, r11
+      27: 	mov	qword ptr [rax], r11
+      2a: 	mov	qword ptr [rax + 0x8], r11
+      2e: 	ret
+
+rt__.lib(Tests_InlineAsm_Item.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?__BfCtor@Item@InlineAsm@Tests@bf@@QEAAXXZ>:
+       0: 	xor	r11, r11
+       3: 	mov	qword ptr [rcx], r11
+       6: 	mov	qword ptr [rcx + 0x8], r11
+       a: 	ret
+
+000000000000000b <FORCELINKMOD_Tests_InlineAsm_Item>:
+       b: 	sub	rsp, 0x8
+       f: 	add	rsp, 0x8
+      13: 	ret
+
+rt__.lib(_wuYUSDSyT3lxj_wuYUSDSyT3lxj.obj):	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z>:
+       0: 	cmp	edx, 0x3
+       3: 	je	0x22 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z+0x22>
+       5: 	cmp	edx, 0xc5
+       b: 	je	0x22 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z+0x22>
+       d: 	cmp	edx, 0x429
+      13: 	je	0x22 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z+0x22>
+      15: 	cmp	edx, 0x42a
+      1b: 	je	0x22 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z+0x22>
+      1d: 	xor	rax, rax
+      20: 	jmp	0x25 <?DynamicCastToTypeId@_wuYUSDSyT3lxj@bf@@IEAAPEAVObject@System@2@H@Z+0x25>
+      22: 	mov	rax, rcx
+      25: 	ret
+
+0000000000000026 <?GCMarkMembers@_wuYUSDSyT3lxj@bf@@IEAAXXZ>:
+      26: 	sub	rsp, 0x28
+      2a: 	call	0x2f <?GCMarkMembers@_wuYUSDSyT3lxj@bf@@IEAAXXZ+0x9>
+      2f: 	add	rsp, 0x28
+      33: 	ret
+
+0000000000000034 <FORCELINKMOD__wuYUSDSyT3lxj_wuYUSDSyT3lxj>:
+      34: 	sub	rsp, 0x8
+      38: 	add	rsp, 0x8
+      3c: 	ret

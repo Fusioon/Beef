@@ -1,0 +1,10 @@
+breakpoint set -f BeMCContext.cpp -l 13641
+run
+frame variable text
+frame variable --raw text
+memory read -c 48 text.mPtr
+memory read -c 64 &text
+breakpoint disable 1
+command script import inj2.py
+inj
+continue

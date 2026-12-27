@@ -1,0 +1,12 @@
+(1, 1, 400)
+using System;
+namespace P;
+class Program
+{
+	public static T Gen<T>(T a, T b) where T : operator T + T, struct
+	{
+		return a;
+	}
+	c void { Gen<int64>(1, 2); UseGen() { Gen<int64>(1, 2); Gen<int32>(1, 2); Gen<float>(1, 2); }
+	public static void Main() { }
+}

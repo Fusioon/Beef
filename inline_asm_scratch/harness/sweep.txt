@@ -1,0 +1,870 @@
+ABS_F def:FPSW, use: nops=0 ndefs=0
+ADDR16_PREFIX def: use: nops=0 ndefs=0
+ADDR32_PREFIX def: use: nops=0 ndefs=0
+ADD_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ADD_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ADD_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ADD_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ADD_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+ADD_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+ADD_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+AESDEC128KL def:EFLAGS, use: nops=7 ndefs=1 L
+AESDEC256KL def:EFLAGS, use: nops=7 ndefs=1 L
+AESDECWIDE128KL def:EFLAGS,XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, use:XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, nops=5 ndefs=0 L
+AESDECWIDE256KL def:EFLAGS,XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, use:XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, nops=5 ndefs=0 L
+AESENC128KL def:EFLAGS, use: nops=7 ndefs=1 L
+AESENC256KL def:EFLAGS, use: nops=7 ndefs=1 L
+AESENCWIDE128KL def:EFLAGS,XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, use:XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, nops=5 ndefs=0 L
+AESENCWIDE256KL def:EFLAGS,XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, use:XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,XMM7, nops=5 ndefs=0 L
+ARPL16mr def: use: nops=6 ndefs=0 S
+ARPL16rr def: use: nops=2 ndefs=1
+ASAN_CHECK_MEMACCESS def:R10,R11,EFLAGS, use: nops=2 ndefs=0 L S
+BOUNDS16rm def: use: nops=6 ndefs=1
+BOUNDS32rm def: use: nops=6 ndefs=1
+CATCHRET def: use: nops=2 ndefs=0
+CHS_F def:FPSW, use: nops=0 ndefs=0
+CLAC def:EFLAGS, use: nops=0 ndefs=0
+CLC def:EFLAGS, use:EFLAGS, nops=0 ndefs=0
+CLD def:DF, use: nops=0 ndefs=0
+CLDEMOTE def: use: nops=5 ndefs=0 L S
+CLEANUPRET def: use: nops=0 ndefs=0
+CLFLUSH def: use: nops=5 ndefs=0 L S
+CLFLUSHOPT def: use: nops=5 ndefs=0 L S
+CLGI def: use: nops=0 ndefs=0
+CLI def:EFLAGS, use:EFLAGS, nops=0 ndefs=0
+CLRSSBSY def:SSP, use: nops=5 ndefs=0 L S
+CLTS def: use: nops=0 ndefs=0
+CLUI def: use: nops=0 ndefs=0 L S
+CLWB def: use: nops=5 ndefs=0 L S
+CLZERO32r def: use:EAX, nops=0 ndefs=0
+CLZERO64r def: use:RAX, nops=0 ndefs=0
+CMC def:EFLAGS, use:EFLAGS, nops=0 ndefs=0
+CMOVBE_F def:FPSW, use: nops=1 ndefs=0
+CMOVB_F def:FPSW, use: nops=1 ndefs=0
+CMOVE_F def:FPSW, use: nops=1 ndefs=0
+CMOVNBE_F def:FPSW, use: nops=1 ndefs=0
+CMOVNB_F def:FPSW, use: nops=1 ndefs=0
+CMOVNE_F def:FPSW, use: nops=1 ndefs=0
+CMOVNP_F def:FPSW, use: nops=1 ndefs=0
+CMOVP_F def:FPSW, use: nops=1 ndefs=0
+CMPSB def:EDI,ESI,EFLAGS, use:EDI,ESI,DF, nops=3 ndefs=0
+CMPSL def:EDI,ESI,EFLAGS, use:EDI,ESI,DF, nops=3 ndefs=0
+CMPSQ def:EDI,ESI,EFLAGS, use:EDI,ESI,DF, nops=3 ndefs=0
+CMPSW def:EDI,ESI,EFLAGS, use:EDI,ESI,DF, nops=3 ndefs=0
+COMP_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+COM_FIPr def:EFLAGS,FPSW, use:ST0,FPCW, nops=1 ndefs=0
+COM_FIr def:EFLAGS,FPSW, use:ST0,FPCW, nops=1 ndefs=0
+COM_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+CPUID def:EAX,EBX,ECX,EDX, use:EAX,ECX, nops=0 ndefs=0
+CS_PREFIX def: use: nops=0 ndefs=0
+DATA16_PREFIX def: use: nops=0 ndefs=0
+DIV16m def:AX,DX,EFLAGS, use:AX,DX, nops=5 ndefs=0 L
+DIV16m_EVEX def:AX,DX,EFLAGS, use:AX,DX, nops=5 ndefs=0 L
+DIV16m_NF def:AX,DX, use:AX,DX, nops=5 ndefs=0 L
+DIV16r def:AX,DX,EFLAGS, use:AX,DX, nops=1 ndefs=0
+DIV16r_EVEX def:AX,DX,EFLAGS, use:AX,DX, nops=1 ndefs=0
+DIV16r_NF def:AX,DX, use:AX,DX, nops=1 ndefs=0
+DIV32m def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=5 ndefs=0 L
+DIV32m_EVEX def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=5 ndefs=0 L
+DIV32m_NF def:EAX,EDX, use:EAX,EDX, nops=5 ndefs=0 L
+DIV32r def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+DIV32r_EVEX def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+DIV32r_NF def:EAX,EDX, use:EAX,EDX, nops=1 ndefs=0
+DIV64m def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=5 ndefs=0 L
+DIV64m_EVEX def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=5 ndefs=0 L
+DIV64m_NF def:RAX,RDX, use:RAX,RDX, nops=5 ndefs=0 L
+DIV64r def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=1 ndefs=0
+DIV64r_EVEX def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=1 ndefs=0
+DIV64r_NF def:RAX,RDX, use:RAX,RDX, nops=1 ndefs=0
+DIV8m def:AL,AH,EFLAGS, use:AX, nops=5 ndefs=0 L
+DIV8m_EVEX def:AL,AH,EFLAGS, use:AX, nops=5 ndefs=0 L
+DIV8m_NF def:AL,AH, use:AX, nops=5 ndefs=0 L
+DIV8r def:AL,AH,EFLAGS, use:AX, nops=1 ndefs=0
+DIV8r_EVEX def:AL,AH,EFLAGS, use:AX, nops=1 ndefs=0
+DIV8r_NF def:AL,AH, use:AX, nops=1 ndefs=0
+DIVR_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIVR_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIVR_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIVR_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIVR_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+DIVR_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+DIVR_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+DIV_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIV_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIV_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIV_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+DIV_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+DIV_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+DIV_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+DS_PREFIX def: use: nops=0 ndefs=0
+EH_SjLj_LongJmp32 def: use: nops=5 ndefs=0
+EH_SjLj_LongJmp64 def: use: nops=5 ndefs=0
+EH_SjLj_SetJmp32 def: use: nops=6 ndefs=1
+EH_SjLj_SetJmp64 def: use: nops=6 ndefs=1
+EH_SjLj_Setup def: use: nops=1 ndefs=0
+ENCLS def: use: nops=0 ndefs=0
+ENCLU def: use: nops=0 ndefs=0
+ENCLV def: use: nops=0 ndefs=0
+ENCODEKEY128 def:XMM0,XMM1,XMM2,XMM4,XMM5,XMM6,EFLAGS, use:XMM0, nops=2 ndefs=1
+ENCODEKEY256 def:XMM0,XMM1,XMM2,XMM3,XMM4,XMM5,XMM6,EFLAGS, use:XMM0,XMM1, nops=2 ndefs=1
+ENDBR32 def: use: nops=0 ndefs=0
+ENDBR64 def: use: nops=0 ndefs=0
+ENQCMD16 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMD32 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMD32_EVEX def:EFLAGS, use: nops=6 ndefs=0
+ENQCMD64 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMD64_EVEX def:EFLAGS, use: nops=6 ndefs=0
+ENQCMDS16 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMDS32 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMDS32_EVEX def:EFLAGS, use: nops=6 ndefs=0
+ENQCMDS64 def:EFLAGS, use: nops=6 ndefs=0
+ENQCMDS64_EVEX def:EFLAGS, use: nops=6 ndefs=0
+ENTER def: use: nops=2 ndefs=0
+ERETS def:RSP,EFLAGS, use: nops=0 ndefs=0
+ERETU def:RSP,EFLAGS, use: nops=0 ndefs=0
+ES_PREFIX def: use: nops=0 ndefs=0
+F2XM1 def:FPSW, use:FPCW, nops=0 ndefs=0
+FARCALL16i def: use:ESP,SSP, nops=2 ndefs=0
+FARCALL16m def: use:ESP,SSP, nops=5 ndefs=0 L
+FARCALL32i def: use:ESP,SSP, nops=2 ndefs=0
+FARCALL32m def: use:ESP,SSP, nops=5 ndefs=0 L
+FARCALL64m def: use:RSP,SSP, nops=5 ndefs=0 L
+FARJMP16i def: use: nops=2 ndefs=0
+FARJMP16m def: use: nops=5 ndefs=0 L
+FARJMP32i def: use: nops=2 ndefs=0
+FARJMP32m def: use: nops=5 ndefs=0 L
+FARJMP64m def: use: nops=5 ndefs=0 L
+FBLDm def:FPSW, use: nops=5 ndefs=0 L
+FBSTPm def:FPSW, use:FPCW, nops=5 ndefs=0 S
+FCOM32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FCOM64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FCOMP32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FCOMP64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FCOMPP def:FPSW, use:FPCW, nops=0 ndefs=0
+FCOS def:FPSW, use:FPCW, nops=0 ndefs=0
+FDECSTP def:FPSW, use: nops=0 ndefs=0
+FEMMS def: use: nops=0 ndefs=0 L S
+FFREE def:FPSW, use: nops=1 ndefs=0
+FFREEP def:FPSW, use: nops=1 ndefs=0
+FICOM16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FICOM32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FICOMP16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FICOMP32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+FINCSTP def:FPSW, use: nops=0 ndefs=0
+FLDCW16m def:FPSW,FPCW, use: nops=5 ndefs=0 L
+FLDENVm def:FPSW,FPCW, use: nops=5 ndefs=0 L
+FLDL2E def:FPSW, use:FPCW, nops=0 ndefs=0
+FLDL2T def:FPSW, use:FPCW, nops=0 ndefs=0
+FLDLG2 def:FPSW, use:FPCW, nops=0 ndefs=0
+FLDLN2 def:FPSW, use:FPCW, nops=0 ndefs=0
+FLDPI def:FPSW, use:FPCW, nops=0 ndefs=0
+FNCLEX def:FPSW, use: nops=0 ndefs=0
+FNINIT def:FPSW,FPCW, use: nops=0 ndefs=0
+FNOP def:FPSW, use: nops=0 ndefs=0
+FNSTCW16m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+FNSTSWm def:FPSW, use:FPSW, nops=5 ndefs=0 S
+FPATAN def:FPSW, use:FPCW, nops=0 ndefs=0
+FPREM def:FPSW, use:FPCW, nops=0 ndefs=0
+FPREM1 def:FPSW, use:FPCW, nops=0 ndefs=0
+FPTAN def:FPSW, use:FPCW, nops=0 ndefs=0
+FRNDINT def:FPSW, use:FPCW, nops=0 ndefs=0
+FRSTORm def:FPSW,FPCW, use: nops=5 ndefs=0 L
+FSAVEm def:FPSW,FPCW, use:FPSW,FPCW, nops=5 ndefs=0 S
+FSCALE def:FPSW, use:FPCW, nops=0 ndefs=0
+FSIN def:FPSW, use:FPCW, nops=0 ndefs=0
+FSINCOS def:FPSW, use:FPCW, nops=0 ndefs=0
+FSTENVm def:FPSW,FPCW, use:FPSW,FPCW, nops=5 ndefs=0 S
+FS_PREFIX def: use: nops=0 ndefs=0
+FXRSTOR def:FPSW,FPCW, use: nops=5 ndefs=0 L S
+FXRSTOR64 def:FPSW,FPCW, use: nops=5 ndefs=0 L S
+FXSAVE def: use:FPSW,FPCW, nops=5 ndefs=0 L S
+FXSAVE64 def: use:FPSW,FPCW, nops=5 ndefs=0 L S
+FXTRACT def:FPSW, use:FPCW, nops=0 ndefs=0
+FYL2X def:FPSW, use:FPCW, nops=0 ndefs=0
+FYL2XP1 def:FPSW, use:FPCW, nops=0 ndefs=0
+GETSEC def:RAX,RBX,RCX, use:RAX,RBX,RCX,RDX, nops=0 ndefs=0
+GS_PREFIX def: use: nops=0 ndefs=0
+HLT def: use: nops=0 ndefs=0
+HRESET def: use:EAX, nops=1 ndefs=0
+IDIV16m def:AX,DX,EFLAGS, use:AX,DX, nops=5 ndefs=0 L
+IDIV16m_EVEX def:AX,DX,EFLAGS, use:AX,DX, nops=5 ndefs=0 L
+IDIV16m_NF def:AX,DX, use:AX,DX, nops=5 ndefs=0 L
+IDIV16r def:AX,DX,EFLAGS, use:AX,DX, nops=1 ndefs=0
+IDIV16r_EVEX def:AX,DX,EFLAGS, use:AX,DX, nops=1 ndefs=0
+IDIV16r_NF def:AX,DX, use:AX,DX, nops=1 ndefs=0
+IDIV32m def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=5 ndefs=0 L
+IDIV32m_EVEX def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=5 ndefs=0 L
+IDIV32m_NF def:EAX,EDX, use:EAX,EDX, nops=5 ndefs=0 L
+IDIV32r def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+IDIV32r_EVEX def:EAX,EDX,EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+IDIV32r_NF def:EAX,EDX, use:EAX,EDX, nops=1 ndefs=0
+IDIV64m def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=5 ndefs=0 L
+IDIV64m_EVEX def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=5 ndefs=0 L
+IDIV64m_NF def:RAX,RDX, use:RAX,RDX, nops=5 ndefs=0 L
+IDIV64r def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=1 ndefs=0
+IDIV64r_EVEX def:RAX,RDX,EFLAGS, use:RAX,RDX, nops=1 ndefs=0
+IDIV64r_NF def:RAX,RDX, use:RAX,RDX, nops=1 ndefs=0
+IDIV8m def:AL,AH,EFLAGS, use:AX, nops=5 ndefs=0 L
+IDIV8m_EVEX def:AL,AH,EFLAGS, use:AX, nops=5 ndefs=0 L
+IDIV8m_NF def:AL,AH, use:AX, nops=5 ndefs=0 L
+IDIV8r def:AL,AH,EFLAGS, use:AX, nops=1 ndefs=0
+IDIV8r_EVEX def:AL,AH,EFLAGS, use:AX, nops=1 ndefs=0
+IDIV8r_NF def:AL,AH, use:AX, nops=1 ndefs=0
+ILD_F16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ILD_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+ILD_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+IN16ri def:AX, use: nops=1 ndefs=0
+IN16rr def:AX, use:DX, nops=0 ndefs=0
+IN32ri def:EAX, use: nops=1 ndefs=0
+IN32rr def:EAX, use:DX, nops=0 ndefs=0
+IN8ri def:AL, use: nops=1 ndefs=0
+IN8rr def:AL, use:DX, nops=0 ndefs=0
+INCSSPD def:SSP, use:SSP, nops=1 ndefs=0 L S
+INCSSPQ def:SSP, use:SSP, nops=1 ndefs=0 L S
+INSB def:EDI, use:DX,EDI,DF, nops=1 ndefs=0
+INSL def:EDI, use:DX,EDI,DF, nops=1 ndefs=0
+INSW def:EDI, use:DX,EDI,DF, nops=1 ndefs=0
+INT def: use: nops=1 ndefs=0 L S
+INT3 def: use: nops=0 ndefs=0 L S
+INTO def: use:EFLAGS, nops=0 ndefs=0
+INVD def: use: nops=0 ndefs=0
+INVEPT32 def: use: nops=6 ndefs=0
+INVEPT64 def: use: nops=6 ndefs=0
+INVEPT64_EVEX def: use: nops=6 ndefs=0
+INVLPG def: use: nops=5 ndefs=0
+INVLPGA32 def: use:EAX,ECX, nops=0 ndefs=0
+INVLPGA64 def: use:RAX,ECX, nops=0 ndefs=0
+INVLPGB32 def: use:EAX,EDX, nops=0 ndefs=0
+INVLPGB64 def: use:RAX,EDX, nops=0 ndefs=0
+INVPCID32 def: use: nops=6 ndefs=0 L S
+INVPCID64 def: use: nops=6 ndefs=0
+INVPCID64_EVEX def: use: nops=6 ndefs=0
+INVVPID32 def: use: nops=6 ndefs=0
+INVVPID64 def: use: nops=6 ndefs=0
+INVVPID64_EVEX def: use: nops=6 ndefs=0
+IRET16 def: use: nops=0 ndefs=0
+IRET32 def: use: nops=0 ndefs=0
+IRET64 def: use: nops=0 ndefs=0
+ISTT_FP16m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ISTT_FP32m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ISTT_FP64m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+IST_F16m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+IST_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+IST_FP16m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+IST_FP32m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+IST_FP64m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+Int_eh_sjlj_setup_dispatch def: use: nops=0 ndefs=0
+JCC_1 def: use:EFLAGS, nops=2 ndefs=0 (noSE)
+JCC_2 def: use:EFLAGS, nops=2 ndefs=0 (noSE)
+JCC_4 def: use:EFLAGS, nops=2 ndefs=0 (noSE)
+JCXZ def: use:CX, nops=1 ndefs=0 (noSE)
+JECXZ def: use:ECX, nops=1 ndefs=0 (noSE)
+JMP16m def: use: nops=5 ndefs=0 L (noSE)
+JMP16m_NT def: use: nops=5 ndefs=0 L (noSE)
+JMP16r def: use: nops=1 ndefs=0 (noSE)
+JMP16r_NT def: use: nops=1 ndefs=0 (noSE)
+JMP32m def: use: nops=5 ndefs=0 L (noSE)
+JMP32m_NT def: use: nops=5 ndefs=0 L (noSE)
+JMP32r def: use: nops=1 ndefs=0 (noSE)
+JMP32r_NT def: use: nops=1 ndefs=0 (noSE)
+JMP64m def: use: nops=5 ndefs=0 L (noSE)
+JMP64m_NT def: use: nops=5 ndefs=0 L (noSE)
+JMP64m_REX def: use: nops=5 ndefs=0 L
+JMP64r def: use: nops=1 ndefs=0 (noSE)
+JMP64r_NT def: use: nops=1 ndefs=0 (noSE)
+JMP64r_REX def: use: nops=1 ndefs=0
+JMPABS64i def: use: nops=1 ndefs=0
+JMP_1 def: use: nops=1 ndefs=0 (noSE)
+JMP_2 def: use: nops=1 ndefs=0 (noSE)
+JMP_4 def: use: nops=1 ndefs=0 (noSE)
+JRCXZ def: use:RCX, nops=1 ndefs=0 (noSE)
+KCFI_CHECK def:R10,R11,EFLAGS, use: nops=2 ndefs=0
+LAR16rm def:EFLAGS, use: nops=6 ndefs=1 L
+LAR16rr def:EFLAGS, use: nops=2 ndefs=1
+LAR32rm def:EFLAGS, use: nops=6 ndefs=1 L
+LAR32rr def:EFLAGS, use: nops=2 ndefs=1
+LAR64rm def:EFLAGS, use: nops=6 ndefs=1 L
+LAR64rr def:EFLAGS, use: nops=2 ndefs=1
+LDMXCSR def:MXCSR, use: nops=5 ndefs=0 L S
+LDS16rm def: use: nops=6 ndefs=1
+LDS32rm def: use: nops=6 ndefs=1
+LDTILECFG def:TMM0,TMM1,TMM2,TMM3,TMM4,TMM5,TMM6,TMM7, use: nops=5 ndefs=0 L S
+LDTILECFG_EVEX def:TMM0,TMM1,TMM2,TMM3,TMM4,TMM5,TMM6,TMM7, use: nops=5 ndefs=0 L S
+LD_F0 def:FPSW, use:FPCW, nops=0 ndefs=0
+LD_F1 def:FPSW, use:FPCW, nops=0 ndefs=0
+LD_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+LD_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+LD_F80m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+LD_Frr def:FPSW, use:FPCW, nops=1 ndefs=0
+LEA64_16r def: use: nops=6 ndefs=1
+LEA64_8r def: use: nops=6 ndefs=1
+LES16rm def: use: nops=6 ndefs=1
+LES32rm def: use: nops=6 ndefs=1
+LFENCE def: use: nops=0 ndefs=0 L S
+LFS16rm def: use: nops=6 ndefs=1
+LFS32rm def: use: nops=6 ndefs=1
+LFS64rm def: use: nops=6 ndefs=1
+LGDT16m def: use: nops=5 ndefs=0
+LGDT32m def: use: nops=5 ndefs=0
+LGDT64m def: use: nops=5 ndefs=0
+LGS16rm def: use: nops=6 ndefs=1
+LGS32rm def: use: nops=6 ndefs=1
+LGS64rm def: use: nops=6 ndefs=1
+LIDT16m def: use: nops=5 ndefs=0
+LIDT32m def: use: nops=5 ndefs=0
+LIDT64m def: use: nops=5 ndefs=0
+LKGS16m def: use: nops=5 ndefs=0 L
+LKGS16r def: use: nops=1 ndefs=0
+LLDT16m def: use: nops=5 ndefs=0 L
+LLDT16r def: use: nops=1 ndefs=0
+LLWPCB def: use: nops=1 ndefs=0 L S
+LLWPCB64 def: use: nops=1 ndefs=0 L S
+LMSW16m def: use: nops=5 ndefs=0 L
+LMSW16r def: use: nops=1 ndefs=0
+LOADIWKEY def:EFLAGS, use:XMM0,EAX, nops=2 ndefs=0 L S
+LOCK_PREFIX def: use: nops=0 ndefs=0
+LODSB def:AL,ESI, use:ESI,DF, nops=2 ndefs=0
+LODSL def:EAX,ESI, use:ESI,DF, nops=2 ndefs=0
+LODSQ def:RAX,ESI, use:ESI,DF, nops=2 ndefs=0
+LODSW def:AX,ESI, use:ESI,DF, nops=2 ndefs=0
+LOOP def: use: nops=1 ndefs=0
+LOOPE def: use: nops=1 ndefs=0
+LOOPNE def: use: nops=1 ndefs=0
+LRET16 def: use: nops=0 ndefs=0
+LRET32 def: use: nops=0 ndefs=0
+LRET64 def: use: nops=0 ndefs=0
+LRETI16 def: use: nops=1 ndefs=0
+LRETI32 def: use: nops=1 ndefs=0
+LRETI64 def: use: nops=1 ndefs=0
+LSL16rm def:EFLAGS, use: nops=6 ndefs=1 L
+LSL16rr def:EFLAGS, use: nops=2 ndefs=1
+LSL32rm def:EFLAGS, use: nops=6 ndefs=1 L
+LSL32rr def:EFLAGS, use: nops=2 ndefs=1
+LSL64rm def:EFLAGS, use: nops=6 ndefs=1 L
+LSL64rr def:EFLAGS, use: nops=2 ndefs=1
+LSS16rm def: use: nops=6 ndefs=1
+LSS32rm def: use: nops=6 ndefs=1
+LSS64rm def: use: nops=6 ndefs=1
+LTRm def: use: nops=5 ndefs=0 L
+LTRr def: use: nops=1 ndefs=0
+LWPINS32rmi def:EFLAGS, use: nops=7 ndefs=0 L S
+LWPINS32rri def:EFLAGS, use: nops=3 ndefs=0 L S
+LWPINS64rmi def:EFLAGS, use: nops=7 ndefs=0 L S
+LWPINS64rri def:EFLAGS, use: nops=3 ndefs=0 L S
+LWPVAL32rmi def: use: nops=7 ndefs=0 L S
+LWPVAL32rri def: use: nops=3 ndefs=0 L S
+LWPVAL64rmi def: use: nops=7 ndefs=0 L S
+LWPVAL64rri def: use: nops=3 ndefs=0 L S
+MASKMOVDQU def: use:EDI, nops=2 ndefs=0 L S
+MASKMOVDQU64 def: use:RDI, nops=2 ndefs=0 L S
+MFENCE def: use: nops=0 ndefs=0 L S
+MMX_EMMS def:MM0,MM1,MM2,MM3,MM4,MM5,MM6,MM7,ST0,ST1,ST2,ST3,ST4,ST5,ST6,ST7, use: nops=0 ndefs=0 L S
+MMX_MASKMOVQ def: use:EDI, nops=2 ndefs=0 L S
+MMX_MASKMOVQ64 def: use:RDI, nops=2 ndefs=0 L S
+MMX_MOVD64mr def: use: nops=6 ndefs=0 S
+MMX_MOVFR642Qrr def: use: nops=2 ndefs=1
+MMX_MOVNTQmr def: use: nops=6 ndefs=0 L S
+MMX_MOVQ2FR64rr def: use: nops=2 ndefs=1
+MONITOR32rrr def: use:EAX,ECX,EDX, nops=0 ndefs=0
+MONITOR64rrr def: use:RAX,ECX,EDX, nops=0 ndefs=0
+MONITORX32rrr def: use:EAX,ECX,EDX, nops=0 ndefs=0
+MONITORX64rrr def: use:RAX,ECX,EDX, nops=0 ndefs=0
+MONTMUL def:RAX,RDX,RSI, use:RAX,RSI, nops=0 ndefs=0
+MOV16ms def: use: nops=6 ndefs=0 S
+MOV16rs def: use: nops=2 ndefs=1
+MOV16sm def: use: nops=6 ndefs=1 L
+MOV16sr def: use: nops=2 ndefs=1
+MOV32cr def: use: nops=2 ndefs=1
+MOV32dr def: use: nops=2 ndefs=1
+MOV32rc def: use: nops=2 ndefs=1
+MOV32rd def: use: nops=2 ndefs=1
+MOV32rs def: use: nops=2 ndefs=1
+MOV32sr def: use: nops=2 ndefs=1
+MOV64cr def: use: nops=2 ndefs=1
+MOV64dr def: use: nops=2 ndefs=1
+MOV64rc def: use: nops=2 ndefs=1
+MOV64rd def: use: nops=2 ndefs=1
+MOV64rs def: use: nops=2 ndefs=1
+MOV64sr def: use: nops=2 ndefs=1
+MOVDIR64B16 def: use: nops=6 ndefs=0
+MOVDIR64B32 def: use: nops=6 ndefs=0 L S
+MOVDIR64B32_EVEX def: use: nops=6 ndefs=0 L S
+MOVDIR64B64 def: use: nops=6 ndefs=0 L S
+MOVDIR64B64_EVEX def: use: nops=6 ndefs=0 L S
+MOVDIRI32 def: use: nops=6 ndefs=0 L S
+MOVDIRI32_EVEX def: use: nops=6 ndefs=0 L S
+MOVDIRI64 def: use: nops=6 ndefs=0 L S
+MOVDIRI64_EVEX def: use: nops=6 ndefs=0 L S
+MOVSB def:EDI,ESI, use:EDI,ESI,DF, nops=3 ndefs=0
+MOVSL def:EDI,ESI, use:EDI,ESI,DF, nops=3 ndefs=0
+MOVSQ def:EDI,ESI, use:EDI,ESI,DF, nops=3 ndefs=0
+MOVSW def:EDI,ESI, use:EDI,ESI,DF, nops=3 ndefs=0
+MULX32Hrm def: use:EDX, nops=6 ndefs=1 L
+MULX32Hrr def: use:EDX, nops=2 ndefs=1
+MULX64Hrm def: use:RDX, nops=6 ndefs=1 L
+MULX64Hrr def: use:RDX, nops=2 ndefs=1
+MUL_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+MUL_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+MUL_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+MUL_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+MUL_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+MUL_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+MUL_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+MWAITXrrr def: use:ECX,EAX,EBX, nops=0 ndefs=0
+MWAITrr def: use:ECX,EAX, nops=0 ndefs=0 L S
+OR32mi8Locked def:EFLAGS, use: nops=6 ndefs=0
+OUT16ir def: use:AX, nops=1 ndefs=0
+OUT16rr def: use:DX,AX, nops=0 ndefs=0
+OUT32ir def: use:EAX, nops=1 ndefs=0
+OUT32rr def: use:DX,EAX, nops=0 ndefs=0
+OUT8ir def: use:AL, nops=1 ndefs=0
+OUT8rr def: use:DX,AL, nops=0 ndefs=0
+OUTSB def:ESI, use:DX,ESI,DF, nops=2 ndefs=0
+OUTSL def:ESI, use:DX,ESI,DF, nops=2 ndefs=0
+OUTSW def:ESI, use:DX,ESI,DF, nops=2 ndefs=0
+PAUSE def: use: nops=0 ndefs=0 L S
+PBNDKB def:RAX,EFLAGS, use:RBX,RCX, nops=0 ndefs=0
+PCONFIG def:RAX,RBX,RCX,RDX,EFLAGS, use:RAX,RBX,RCX,RDX, nops=0 ndefs=0
+POPDS16 def: use: nops=0 ndefs=0
+POPDS32 def: use: nops=0 ndefs=0
+POPES16 def: use: nops=0 ndefs=0
+POPES32 def: use: nops=0 ndefs=0
+POPFS16 def: use: nops=0 ndefs=0
+POPFS32 def: use: nops=0 ndefs=0
+POPFS64 def: use: nops=0 ndefs=0
+POPGS16 def: use: nops=0 ndefs=0
+POPGS32 def: use: nops=0 ndefs=0
+POPGS64 def: use: nops=0 ndefs=0
+POPSS16 def: use: nops=0 ndefs=0
+POPSS32 def: use: nops=0 ndefs=0
+PREFETCHRST2 def: use: nops=5 ndefs=0 L S
+PSMASH def:EAX,EFLAGS, use:RAX, nops=0 ndefs=0
+PTCMMIMFP16PS def: use: nops=3 ndefs=0 L S
+PTCMMIMFP16PSV def: use: nops=7 ndefs=1 L S
+PTCMMRLFP16PS def: use: nops=3 ndefs=0 L S
+PTCMMRLFP16PSV def: use: nops=7 ndefs=1 L S
+PTCVTROWD2PSrre def: use: nops=3 ndefs=1 L S
+PTCVTROWD2PSrreV def: use: nops=5 ndefs=1 L S
+PTCVTROWD2PSrri def: use: nops=3 ndefs=1 L S
+PTCVTROWD2PSrriV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2BF16Hrre def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2BF16HrreV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2BF16Hrri def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2BF16HrriV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2BF16Lrre def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2BF16LrreV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2BF16Lrri def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2BF16LrriV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2PHHrre def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2PHHrreV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2PHHrri def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2PHHrriV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2PHLrre def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2PHLrreV def: use: nops=5 ndefs=1 L S
+PTCVTROWPS2PHLrri def: use: nops=3 ndefs=1 L S
+PTCVTROWPS2PHLrriV def: use: nops=5 ndefs=1 L S
+PTDPBF16PS def: use: nops=3 ndefs=0 L S
+PTDPBF8PS def: use: nops=3 ndefs=0 L S
+PTDPBF8PSV def: use: nops=7 ndefs=1 L S
+PTDPBHF8PS def: use: nops=3 ndefs=0 L S
+PTDPBHF8PSV def: use: nops=7 ndefs=1 L S
+PTDPBSSD def: use: nops=3 ndefs=0 L S
+PTDPBSUD def: use: nops=3 ndefs=0 L S
+PTDPBUSD def: use: nops=3 ndefs=0 L S
+PTDPBUUD def: use: nops=3 ndefs=0 L S
+PTDPFP16PS def: use: nops=3 ndefs=0 L S
+PTDPHBF8PS def: use: nops=3 ndefs=0 L S
+PTDPHBF8PSV def: use: nops=7 ndefs=1 L S
+PTDPHF8PS def: use: nops=3 ndefs=0 L S
+PTDPHF8PSV def: use: nops=7 ndefs=1 L S
+PTILELOADD def: use: nops=6 ndefs=0 L
+PTILELOADDRS def: use: nops=6 ndefs=0 L
+PTILELOADDRST1 def: use: nops=6 ndefs=0 L
+PTILELOADDT1 def: use: nops=6 ndefs=0 L
+PTILEMOVROWrre def: use: nops=3 ndefs=1 L S
+PTILEMOVROWrreV def: use: nops=5 ndefs=1 L S
+PTILEMOVROWrri def: use: nops=3 ndefs=1 L S
+PTILEMOVROWrriV def: use: nops=5 ndefs=1 L S
+PTILESTORED def: use: nops=6 ndefs=0 S
+PTILEZERO def: use: nops=1 ndefs=0 L S
+PTMMULTF32PS def: use: nops=3 ndefs=0 L S
+PTMMULTF32PSV def: use: nops=7 ndefs=1 L S
+PTWRITE64m def: use: nops=5 ndefs=0 L S
+PTWRITE64r def: use: nops=1 ndefs=0 L S
+PTWRITEm def: use: nops=5 ndefs=0 L S
+PTWRITEr def: use: nops=1 ndefs=0 L S
+PUSHCS16 def: use: nops=0 ndefs=0
+PUSHCS32 def: use: nops=0 ndefs=0
+PUSHDS16 def: use: nops=0 ndefs=0
+PUSHDS32 def: use: nops=0 ndefs=0
+PUSHES16 def: use: nops=0 ndefs=0
+PUSHES32 def: use: nops=0 ndefs=0
+PUSHFS16 def: use: nops=0 ndefs=0
+PUSHFS32 def: use: nops=0 ndefs=0
+PUSHFS64 def: use: nops=0 ndefs=0
+PUSHGS16 def: use: nops=0 ndefs=0
+PUSHGS32 def: use: nops=0 ndefs=0
+PUSHGS64 def: use: nops=0 ndefs=0
+PUSHSS16 def: use: nops=0 ndefs=0
+PUSHSS32 def: use: nops=0 ndefs=0
+PVALIDATE32 def:EAX,EFLAGS, use:EAX,ECX,EDX, nops=0 ndefs=0
+PVALIDATE64 def:EAX,EFLAGS, use:RAX,RCX,RDX, nops=0 ndefs=0
+RDFSBASE def: use: nops=1 ndefs=1 L S
+RDFSBASE64 def: use: nops=1 ndefs=1 L S
+RDGSBASE def: use: nops=1 ndefs=1 L S
+RDGSBASE64 def: use: nops=1 ndefs=1 L S
+RDMSR def:EAX,EDX, use:ECX, nops=0 ndefs=0
+RDMSRLIST def: use:RSI,RDI,RCX, nops=0 ndefs=0
+RDMSRri def: use: nops=2 ndefs=1 L
+RDMSRri_EVEX def: use: nops=2 ndefs=1 L
+RDPID32 def: use: nops=1 ndefs=1 L S
+RDPID64 def: use: nops=1 ndefs=1
+RDPKRUr def:EAX,EDX, use:ECX, nops=0 ndefs=0
+RDPMC def:RAX,RDX, use:ECX, nops=0 ndefs=0
+RDPRU def:EAX,EDX, use:ECX, nops=0 ndefs=0
+RDRAND16r def:EFLAGS, use: nops=1 ndefs=1
+RDRAND32r def:EFLAGS, use: nops=1 ndefs=1
+RDRAND64r def:EFLAGS, use: nops=1 ndefs=1
+RDSEED16r def:EFLAGS, use: nops=1 ndefs=1
+RDSEED32r def:EFLAGS, use: nops=1 ndefs=1
+RDSEED64r def:EFLAGS, use: nops=1 ndefs=1
+RDSSPD def: use:SSP, nops=2 ndefs=1 L S
+RDSSPQ def: use:SSP, nops=2 ndefs=1 L S
+RDTSC def:RAX,RDX, use: nops=0 ndefs=0
+RDTSCP def:RAX,RCX,RDX, use: nops=0 ndefs=0
+REPNE_PREFIX def:ECX, use:ECX,DF, nops=0 ndefs=0
+REP_PREFIX def:ECX, use:ECX,DF, nops=0 ndefs=0
+RET16 def: use: nops=0 ndefs=0
+RET32 def: use: nops=0 ndefs=0
+RET64 def: use: nops=0 ndefs=0
+RETI16 def: use: nops=1 ndefs=0
+RETI32 def: use: nops=1 ndefs=0
+RETI64 def: use: nops=1 ndefs=0
+REX64_PREFIX def: use: nops=0 ndefs=0
+RMPADJUST def:EAX,EFLAGS, use:RAX,RCX,RDX, nops=0 ndefs=0
+RMPQUERY def:RAX,RCX,RDX,EFLAGS, use:RAX,RDX, nops=0 ndefs=0
+RMPUPDATE def:EAX,EFLAGS, use:RAX,RCX, nops=0 ndefs=0
+RSM def: use: nops=0 ndefs=0
+RSTORSSP def:SSP, use:SSP, nops=5 ndefs=0 L S
+SALC def:AL, use:EFLAGS, nops=0 ndefs=0
+SAVEPREVSSP def:SSP, use:SSP, nops=0 ndefs=0 L S
+SCASB def:EDI,EFLAGS, use:AL,EDI,DF, nops=1 ndefs=0
+SCASL def:EDI,EFLAGS, use:EAX,EDI,DF, nops=1 ndefs=0
+SCASQ def:EDI,EFLAGS, use:RAX,EDI,DF, nops=1 ndefs=0
+SCASW def:EDI,EFLAGS, use:AX,EDI,DF, nops=1 ndefs=0
+SEAMCALL def: use: nops=0 ndefs=0
+SEAMOPS def: use: nops=0 ndefs=0
+SEAMRET def: use: nops=0 ndefs=0
+SENDUIPI def: use: nops=1 ndefs=0 L S
+SERIALIZE def: use: nops=0 ndefs=0 L S
+SETSSBSY def:SSP, use:SSP, nops=0 ndefs=0 L S
+SFENCE def: use: nops=0 ndefs=0 L S
+SGDT16m def: use: nops=5 ndefs=0
+SGDT32m def: use: nops=5 ndefs=0
+SGDT64m def: use: nops=5 ndefs=0
+SIDT16m def: use: nops=5 ndefs=0
+SIDT32m def: use: nops=5 ndefs=0
+SIDT64m def: use: nops=5 ndefs=0
+SKINIT def: use:EAX, nops=0 ndefs=0
+SLDT16m def: use: nops=5 ndefs=0 S
+SLDT16r def: use: nops=1 ndefs=1
+SLDT32r def: use: nops=1 ndefs=1
+SLDT64r def: use: nops=1 ndefs=1
+SLWPCB def: use: nops=1 ndefs=1 L S
+SLWPCB64 def: use: nops=1 ndefs=1 L S
+SMSW16m def: use: nops=5 ndefs=0
+SMSW16r def: use: nops=1 ndefs=1
+SMSW32r def: use: nops=1 ndefs=1
+SMSW64r def: use: nops=1 ndefs=1
+SQRT_F def:FPSW, use:FPCW, nops=0 ndefs=0
+SS_PREFIX def: use: nops=0 ndefs=0
+STAC def:EFLAGS, use: nops=0 ndefs=0
+STACKALLOC_W_PROBING def: use: nops=1 ndefs=0
+STC def:EFLAGS, use:EFLAGS, nops=0 ndefs=0
+STD def:DF, use: nops=0 ndefs=0
+STGI def: use: nops=0 ndefs=0
+STI def:EFLAGS, use:EFLAGS, nops=0 ndefs=0
+STMXCSR def: use:MXCSR, nops=5 ndefs=0 S
+STOSB def:EDI, use:AL,EDI,DF, nops=1 ndefs=0
+STOSL def:EDI, use:EAX,EDI,DF, nops=1 ndefs=0
+STOSQ def:RDI, use:RAX,RDI,DF, nops=1 ndefs=0
+STOSW def:EDI, use:AX,EDI,DF, nops=1 ndefs=0
+STR16r def: use: nops=1 ndefs=1
+STR32r def: use: nops=1 ndefs=1
+STR64r def: use: nops=1 ndefs=1
+STRm def: use: nops=5 ndefs=0 S
+STTILECFG def: use: nops=5 ndefs=0 L S
+STTILECFG_EVEX def: use: nops=5 ndefs=0 L S
+STUI def: use: nops=0 ndefs=0 L S
+ST_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ST_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ST_FP32m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ST_FP64m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ST_FP80m def:FPSW, use:FPCW, nops=5 ndefs=0 S
+ST_FPrr def:FPSW, use:FPCW, nops=1 ndefs=0
+ST_Frr def:FPSW, use:FPCW, nops=1 ndefs=0
+SUBR_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUBR_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUBR_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUBR_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUBR_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+SUBR_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+SUBR_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+SUB_F32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUB_F64m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUB_FI16m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUB_FI32m def:FPSW, use:FPCW, nops=5 ndefs=0 L
+SUB_FPrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+SUB_FST0r def:FPSW, use:FPCW, nops=1 ndefs=0
+SUB_FrST0 def:FPSW, use:FPCW, nops=1 ndefs=0
+SWAPGS def: use: nops=0 ndefs=0
+SYSCALL def: use: nops=0 ndefs=0
+SYSENTER def: use: nops=0 ndefs=0
+SYSEXIT def: use: nops=0 ndefs=0
+SYSEXIT64 def: use: nops=0 ndefs=0
+SYSRET def: use: nops=0 ndefs=0
+SYSRET64 def: use: nops=0 ndefs=0
+TAILJMPd def: use:ESP,SSP, nops=1 ndefs=0
+TAILJMPd64 def: use:RSP,SSP, nops=1 ndefs=0
+TAILJMPd64_CC def: use:RSP,EFLAGS,SSP, nops=2 ndefs=0
+TAILJMPd_CC def: use:ESP,EFLAGS,SSP, nops=2 ndefs=0
+TAILJMPm def: use:ESP,SSP, nops=5 ndefs=0 L
+TAILJMPm64 def: use:RSP,SSP, nops=5 ndefs=0 L
+TAILJMPm64_REX def: use:RSP,SSP, nops=5 ndefs=0 L
+TAILJMPr def: use:ESP,SSP, nops=1 ndefs=0
+TAILJMPr64 def: use:RSP,SSP, nops=1 ndefs=0
+TAILJMPr64_REX def: use:RSP,SSP, nops=1 ndefs=0
+TCMMIMFP16PS def: use: nops=4 ndefs=1
+TCMMRLFP16PS def: use: nops=4 ndefs=1
+TCRETURNdi64cc def: use:RSP,EFLAGS,SSP, nops=3 ndefs=0
+TCRETURNdicc def: use:ESP,EFLAGS,SSP, nops=3 ndefs=0
+TCVTROWD2PSrte def: use: nops=3 ndefs=1
+TCVTROWD2PSrti def: use: nops=3 ndefs=1
+TCVTROWPS2BF16Hrte def: use: nops=3 ndefs=1
+TCVTROWPS2BF16Hrti def: use: nops=3 ndefs=1
+TCVTROWPS2BF16Lrte def: use: nops=3 ndefs=1
+TCVTROWPS2BF16Lrti def: use: nops=3 ndefs=1
+TCVTROWPS2PHHrte def: use: nops=3 ndefs=1
+TCVTROWPS2PHHrti def: use: nops=3 ndefs=1
+TCVTROWPS2PHLrte def: use: nops=3 ndefs=1
+TCVTROWPS2PHLrti def: use: nops=3 ndefs=1
+TDCALL def: use: nops=0 ndefs=0
+TDPBF16PS def: use: nops=4 ndefs=1
+TDPBF8PS def: use: nops=4 ndefs=1
+TDPBHF8PS def: use: nops=4 ndefs=1
+TDPBSSD def: use: nops=4 ndefs=1
+TDPBSUD def: use: nops=4 ndefs=1
+TDPBUSD def: use: nops=4 ndefs=1
+TDPBUUD def: use: nops=4 ndefs=1
+TDPFP16PS def: use: nops=4 ndefs=1
+TDPHBF8PS def: use: nops=4 ndefs=1
+TDPHF8PS def: use: nops=4 ndefs=1
+TESTUI def:EFLAGS, use: nops=0 ndefs=0
+TILELOADD def: use: nops=6 ndefs=1 L
+TILELOADDRS def: use: nops=6 ndefs=1
+TILELOADDRST1 def: use: nops=6 ndefs=1
+TILELOADDRST1_EVEX def: use: nops=6 ndefs=1
+TILELOADDRS_EVEX def: use: nops=6 ndefs=1
+TILELOADDT1 def: use: nops=6 ndefs=1 L
+TILELOADDT1_EVEX def: use: nops=6 ndefs=1 L
+TILELOADD_EVEX def: use: nops=6 ndefs=1 L
+TILEMOVROWrte def: use: nops=3 ndefs=1
+TILEMOVROWrti def: use: nops=3 ndefs=1
+TILERELEASE def:TMM0,TMM1,TMM2,TMM3,TMM4,TMM5,TMM6,TMM7, use: nops=0 ndefs=0 L S
+TILESTORED def: use: nops=6 ndefs=0 S
+TILESTORED_EVEX def: use: nops=6 ndefs=0 S
+TILEZERO def: use: nops=1 ndefs=1
+TLBSYNC def: use: nops=0 ndefs=0
+TMMULTF32PS def: use: nops=4 ndefs=1
+TPAUSE def:EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+TRAP def: use: nops=0 ndefs=0 L
+TST_F def:FPSW, use:FPCW, nops=0 ndefs=0
+UBSAN_UD1 def: use: nops=1 ndefs=0
+UCOM_FIPr def:EFLAGS,FPSW, use:ST0,FPCW, nops=1 ndefs=0
+UCOM_FIr def:EFLAGS,FPSW, use:ST0,FPCW, nops=1 ndefs=0
+UCOM_FPPr def:FPSW, use:ST0,FPCW, nops=0 ndefs=0
+UCOM_FPr def:FPSW, use:ST0,FPCW, nops=1 ndefs=0
+UCOM_Fr def:FPSW, use:ST0,FPCW, nops=1 ndefs=0
+UD1Lm def: use: nops=6 ndefs=0 L
+UD1Lr def: use: nops=2 ndefs=0 L
+UD1Qm def: use: nops=6 ndefs=0 L
+UD1Qr def: use: nops=2 ndefs=0 L
+UD1Wm def: use: nops=6 ndefs=0 L
+UD1Wr def: use: nops=2 ndefs=0 L
+UIRET def: use: nops=0 ndefs=0
+UMONITOR16 def: use: nops=1 ndefs=0 L S
+UMONITOR32 def: use: nops=1 ndefs=0 L S
+UMONITOR64 def: use: nops=1 ndefs=0 L S
+UMWAIT def:EFLAGS, use:EAX,EDX, nops=1 ndefs=0
+VASTART_SAVE_XMM_REGS def:EFLAGS, use: nops=6 ndefs=0 S
+VCOMISBF16Zrm def:EFLAGS, use: nops=6 ndefs=0 L
+VCOMISBF16Zrr def:EFLAGS, use: nops=2 ndefs=0
+VCOMPRESSPDZ128rr def: use: nops=2 ndefs=1
+VCOMPRESSPDZ256rr def: use: nops=2 ndefs=1
+VCOMPRESSPDZrr def: use: nops=2 ndefs=1
+VCOMPRESSPSZ128rr def: use: nops=2 ndefs=1
+VCOMPRESSPSZ256rr def: use: nops=2 ndefs=1
+VCOMPRESSPSZrr def: use: nops=2 ndefs=1
+VCOMXSDZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VCOMXSHZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VCOMXSSZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VERRm def:EFLAGS, use: nops=5 ndefs=0 L
+VERRr def:EFLAGS, use: nops=1 ndefs=0
+VERWm def:EFLAGS, use: nops=5 ndefs=0 L
+VERWr def:EFLAGS, use: nops=1 ndefs=0
+VEXPANDPDZ128rm def: use: nops=6 ndefs=1 L
+VEXPANDPDZ128rr def: use: nops=2 ndefs=1
+VEXPANDPDZ256rm def: use: nops=6 ndefs=1 L
+VEXPANDPDZ256rr def: use: nops=2 ndefs=1
+VEXPANDPDZrm def: use: nops=6 ndefs=1 L
+VEXPANDPDZrr def: use: nops=2 ndefs=1
+VEXPANDPSZ128rm def: use: nops=6 ndefs=1 L
+VEXPANDPSZ128rr def: use: nops=2 ndefs=1
+VEXPANDPSZ256rm def: use: nops=6 ndefs=1 L
+VEXPANDPSZ256rr def: use: nops=2 ndefs=1
+VEXPANDPSZrm def: use: nops=6 ndefs=1 L
+VEXPANDPSZrr def: use: nops=2 ndefs=1
+VGATHERPF0DPDm def: use: nops=6 ndefs=0 L S
+VGATHERPF0DPSm def: use: nops=6 ndefs=0 L S
+VGATHERPF0QPDm def: use: nops=6 ndefs=0 L S
+VGATHERPF0QPSm def: use: nops=6 ndefs=0 L S
+VGATHERPF1DPDm def: use: nops=6 ndefs=0 L S
+VGATHERPF1DPSm def: use: nops=6 ndefs=0 L S
+VGATHERPF1QPDm def: use: nops=6 ndefs=0 L S
+VGATHERPF1QPSm def: use: nops=6 ndefs=0 L S
+VLDMXCSR def:MXCSR, use: nops=5 ndefs=0 L S
+VMASKMOVDQU def: use:EDI, nops=2 ndefs=0 L S
+VMASKMOVDQU64 def: use:RDI, nops=2 ndefs=0 L S
+VMCALL def: use: nops=0 ndefs=0
+VMCLEARm def: use: nops=5 ndefs=0
+VMFUNC def: use: nops=0 ndefs=0
+VMLAUNCH def: use: nops=0 ndefs=0
+VMLOAD32 def: use:EAX, nops=0 ndefs=0
+VMLOAD64 def: use:RAX, nops=0 ndefs=0
+VMMCALL def: use: nops=0 ndefs=0
+VMOVSH2Wrr def: use: nops=2 ndefs=1
+VMPTRLDm def: use: nops=5 ndefs=0
+VMPTRSTm def: use: nops=5 ndefs=0
+VMREAD32mr def: use: nops=6 ndefs=0 S
+VMREAD32rr def: use: nops=2 ndefs=1
+VMREAD64mr def: use: nops=6 ndefs=0 S
+VMREAD64rr def: use: nops=2 ndefs=1
+VMRESUME def: use: nops=0 ndefs=0
+VMRUN32 def: use:EAX, nops=0 ndefs=0
+VMRUN64 def: use:RAX, nops=0 ndefs=0
+VMSAVE32 def: use:EAX, nops=0 ndefs=0
+VMSAVE64 def: use:RAX, nops=0 ndefs=0
+VMWRITE32rm def: use: nops=6 ndefs=1 L
+VMWRITE32rr def: use: nops=2 ndefs=1
+VMWRITE64rm def: use: nops=6 ndefs=1 L
+VMWRITE64rr def: use: nops=2 ndefs=1
+VMXOFF def: use: nops=0 ndefs=0
+VMXON def: use: nops=5 ndefs=0
+VPCOMPRESSBZ128rr def: use: nops=2 ndefs=1
+VPCOMPRESSBZ256rr def: use: nops=2 ndefs=1
+VPCOMPRESSBZrr def: use: nops=2 ndefs=1
+VPCOMPRESSDZ128rr def: use: nops=2 ndefs=1
+VPCOMPRESSDZ256rr def: use: nops=2 ndefs=1
+VPCOMPRESSDZrr def: use: nops=2 ndefs=1
+VPCOMPRESSQZ128rr def: use: nops=2 ndefs=1
+VPCOMPRESSQZ256rr def: use: nops=2 ndefs=1
+VPCOMPRESSQZrr def: use: nops=2 ndefs=1
+VPCOMPRESSWZ128rr def: use: nops=2 ndefs=1
+VPCOMPRESSWZ256rr def: use: nops=2 ndefs=1
+VPCOMPRESSWZrr def: use: nops=2 ndefs=1
+VPEXPANDBZ128rm def: use: nops=6 ndefs=1 L
+VPEXPANDBZ128rr def: use: nops=2 ndefs=1
+VPEXPANDBZ256rm def: use: nops=6 ndefs=1 L
+VPEXPANDBZ256rr def: use: nops=2 ndefs=1
+VPEXPANDBZrm def: use: nops=6 ndefs=1 L
+VPEXPANDBZrr def: use: nops=2 ndefs=1
+VPEXPANDDZ128rm def: use: nops=6 ndefs=1 L
+VPEXPANDDZ128rr def: use: nops=2 ndefs=1
+VPEXPANDDZ256rm def: use: nops=6 ndefs=1 L
+VPEXPANDDZ256rr def: use: nops=2 ndefs=1
+VPEXPANDDZrm def: use: nops=6 ndefs=1 L
+VPEXPANDDZrr def: use: nops=2 ndefs=1
+VPEXPANDQZ128rm def: use: nops=6 ndefs=1 L
+VPEXPANDQZ128rr def: use: nops=2 ndefs=1
+VPEXPANDQZ256rm def: use: nops=6 ndefs=1 L
+VPEXPANDQZ256rr def: use: nops=2 ndefs=1
+VPEXPANDQZrm def: use: nops=6 ndefs=1 L
+VPEXPANDQZrr def: use: nops=2 ndefs=1
+VPEXPANDWZ128rm def: use: nops=6 ndefs=1 L
+VPEXPANDWZ128rr def: use: nops=2 ndefs=1
+VPEXPANDWZ256rm def: use: nops=6 ndefs=1 L
+VPEXPANDWZ256rr def: use: nops=2 ndefs=1
+VPEXPANDWZrm def: use: nops=6 ndefs=1 L
+VPEXPANDWZrr def: use: nops=2 ndefs=1
+VSCATTERPF0DPDm def: use: nops=6 ndefs=0 L S
+VSCATTERPF0DPSm def: use: nops=6 ndefs=0 L S
+VSCATTERPF0QPDm def: use: nops=6 ndefs=0 L S
+VSCATTERPF0QPSm def: use: nops=6 ndefs=0 L S
+VSCATTERPF1DPDm def: use: nops=6 ndefs=0 L S
+VSCATTERPF1DPSm def: use: nops=6 ndefs=0 L S
+VSCATTERPF1QPDm def: use: nops=6 ndefs=0 L S
+VSCATTERPF1QPSm def: use: nops=6 ndefs=0 L S
+VSTMXCSR def: use:MXCSR, nops=5 ndefs=0 S
+VUCOMXSDZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VUCOMXSHZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VUCOMXSSZrrb_Int def:EFLAGS, use:MXCSR, nops=2 ndefs=0
+VZEROALL def:YMM0,YMM1,YMM2,YMM3,YMM4,YMM5,YMM6,YMM7,YMM8,YMM9,YMM10,YMM11,YMM12,YMM13,YMM14,YMM15, use: nops=0 ndefs=0
+VZEROUPPER def:YMM0,YMM1,YMM2,YMM3,YMM4,YMM5,YMM6,YMM7,YMM8,YMM9,YMM10,YMM11,YMM12,YMM13,YMM14,YMM15, use: nops=0 ndefs=0
+WAIT def:FPSW, use: nops=0 ndefs=0
+WBINVD def: use: nops=0 ndefs=0 L S
+WBNOINVD def: use: nops=0 ndefs=0 L S
+WRFSBASE def: use: nops=1 ndefs=0 L S
+WRFSBASE64 def: use: nops=1 ndefs=0 L S
+WRGSBASE def: use: nops=1 ndefs=0 L S
+WRGSBASE64 def: use: nops=1 ndefs=0 L S
+WRMSR def: use:EAX,ECX,EDX, nops=0 ndefs=0
+WRMSRLIST def: use:RSI,RDI,RCX, nops=0 ndefs=0
+WRMSRNS def: use:EAX,ECX,EDX, nops=0 ndefs=0
+WRMSRNSir def: use: nops=2 ndefs=0 S
+WRMSRNSir_EVEX def: use: nops=2 ndefs=0 S
+WRPKRUr def: use:EAX,ECX,EDX, nops=0 ndefs=0
+WRSSD def: use: nops=6 ndefs=0 L S
+WRSSD_EVEX def: use: nops=6 ndefs=0 L S
+WRSSQ def: use: nops=6 ndefs=0 L S
+WRSSQ_EVEX def: use: nops=6 ndefs=0 L S
+WRUSSD def: use: nops=6 ndefs=0 L S
+WRUSSD_EVEX def: use: nops=6 ndefs=0 L S
+WRUSSQ def: use: nops=6 ndefs=0 L S
+WRUSSQ_EVEX def: use: nops=6 ndefs=0 L S
+XABORT def: use: nops=1 ndefs=0 L S
+XACQUIRE_PREFIX def: use: nops=0 ndefs=0
+XAM_F def:FPSW, use: nops=0 ndefs=0
+XAM_Fp32 def:FPSW, use: nops=1 ndefs=0
+XAM_Fp64 def:FPSW, use: nops=1 ndefs=0
+XAM_Fp80 def:FPSW, use: nops=1 ndefs=0
+XBEGIN def: use: nops=1 ndefs=1 L S
+XBEGIN_2 def:EAX, use: nops=1 ndefs=0
+XBEGIN_4 def:EAX, use: nops=1 ndefs=0
+XCH_F def:FPSW, use:FPCW, nops=1 ndefs=0
+XCRYPTCBC def:RSI,RDI, use:RBX,RDX,RSI,RDI, nops=0 ndefs=0
+XCRYPTCFB def:RSI,RDI, use:RBX,RDX,RSI,RDI, nops=0 ndefs=0
+XCRYPTCTR def:RSI,RDI, use:RBX,RDX,RSI,RDI, nops=0 ndefs=0
+XCRYPTECB def:RSI,RDI, use:RBX,RDX,RSI,RDI, nops=0 ndefs=0
+XCRYPTOFB def:RSI,RDI, use:RBX,RDX,RSI,RDI, nops=0 ndefs=0
+XEND def: use: nops=0 ndefs=0 L S
+XGETBV def:EDX,EAX, use:ECX, nops=0 ndefs=0
+XRELEASE_PREFIX def: use: nops=0 ndefs=0
+XRESLDTRK def: use: nops=0 ndefs=0 L S
+XRSTOR def: use:EDX,EAX, nops=5 ndefs=0 L S
+XRSTOR64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XRSTORS def: use:EDX,EAX, nops=5 ndefs=0 L S
+XRSTORS64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVE def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVE64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVEC def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVEC64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVEOPT def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVEOPT64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVES def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSAVES64 def: use:EDX,EAX, nops=5 ndefs=0 L S
+XSETBV def: use:EDX,EAX,ECX, nops=0 ndefs=0 L S
+XSHA1 def:RAX,RSI,RDI, use:RAX,RSI,RDI, nops=0 ndefs=0
+XSHA256 def:RAX,RSI,RDI, use:RAX,RSI,RDI, nops=0 ndefs=0
+XSTORE def:RAX,RDI, use:RDX,RDI, nops=0 ndefs=0
+XSUSLDTRK def: use: nops=0 ndefs=0 L S
+XTEST def:EFLAGS, use: nops=0 ndefs=0

@@ -1,0 +1,44 @@
+r("""	delegate int IntFunc(int value);
+""","""	struct ThisFields
+	{
+		public int mA;
+		public int mB;
+
+		// 'this' isn't in memory here
+		[NoInline]
+		public int Sum()
+		{
+			asm (out result)
+			{
+				mov result, mA
+				add result, mB
+				add result, mA
+			}
+			return result;
+		}
+
+		[NoInline]
+		public void Change() mut
+		{
+			asm (clobbers(rax))
+			{
+				mov rax, mB
+				add mA, rax
+				add mB, 1
+			}
+		}
+	}
+
+	[Test]
+	static void TestThisFields()
+	{
+		ThisFields value;
+		value.mA = GetValue(-990);
+		value.mB = GetValue(-1000);
+		value.Change();
+		Test.Assert((value.mA == 11) && (value.mB == 2));
+		Test.Assert(value.Sum() == 24);
+	}
+
+	delegate int IntFunc(int value);
+""")

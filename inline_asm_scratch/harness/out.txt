@@ -1,0 +1,163 @@
+mov eax, 1                             xdef=eax idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[eax:w other ]
+xchg rax, rcx                          xdef=rcx idef=rax xuse=rcx mem=- iuse=rax sdef=- suse=- ops=[rax:r:w rcx:r:w ]
+mul rcx                                xdef=- idef=rax,rdx xuse=rcx mem=- iuse=rax sdef=EFLAGS  suse=- ops=[rcx:r ]
+div ecx                                xdef=- idef=eax,edx xuse=ecx mem=- iuse=eax,edx sdef=EFLAGS  suse=- ops=[ecx:r ]
+cpuid                                  xdef=- idef=eax,ebx,ecx,edx xuse=- mem=- iuse=eax,ecx sdef=- suse=- ops=[]
+rep movsb                              xdef=- idef=edi,esi,rcx xuse=- mem=rdi,rsi iuse=edi,esi,rcx sdef=- suse=DF  ops=[]
+push rax                               xdef=- idef=rsp xuse=rax mem=- iuse=rsp sdef=- suse=- STORE ops=[rax:r ]
+add qword ptr [rax + rcx*8], rdx       xdef=- idef=- xuse=rdx mem=rax,rcx iuse=- sdef=EFLAGS  suse=- LOAD STORE ops=[mem:r:w rdx:r ]
+cmpxchg qword ptr [rdi], rsi           xdef=- idef=rax xuse=rsi mem=rdi iuse=rax sdef=EFLAGS  suse=- LOAD STORE ops=[mem:r:w rsi:r ]
+call rax                               xdef=- idef=- xuse=rax mem=- iuse=rsp sdef=- suse=- CALL ops=[rax:r ] UNKNOWN(the called code can modify any register)
+syscall                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[] UNKNOWN(the register effects of 'syscall' aren't known)
+jmp rax                                xdef=- idef=- xuse=rax mem=- iuse=- sdef=- suse=- BR INDIRECT ops=[rax:r ] UNKNOWN(the target of an indirect jump isn't known)
+ret                                    xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- RET ops=[] UNKNOWN(this leaves the assembly block)
+vaddps ymm0, ymm1, ymm2                xdef=ymm0 idef=- xuse=ymm1,ymm2 mem=- iuse=- sdef=- suse=MXCSR  ops=[ymm0:w ymm1:r ymm2:r ]
+mov al, 1                              xdef=al idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[al:w other ]
+sysenter                               xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[] UNKNOWN(the register effects of 'sysenter' aren't known)
+int 0x80                               xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE ops=[other ] UNKNOWN(the register effects of 'int' aren't known)
+int3                                   xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE ops=[]
+xgetbv                                 xdef=- idef=edx,eax xuse=- mem=- iuse=ecx sdef=- suse=- ops=[]
+rdtsc                                  xdef=- idef=rax,rdx xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+rdtscp                                 xdef=- idef=rax,rcx,rdx xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+rdpmc                                  xdef=- idef=rax,rdx xuse=- mem=- iuse=ecx sdef=- suse=- ops=[]
+rdmsr                                  xdef=- idef=eax,edx xuse=- mem=- iuse=ecx sdef=- suse=- ops=[]
+loop foo                               xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- BR COND ops=[other ]
+loopne foo                             xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- BR COND ops=[other ]
+jrcxz foo                              xdef=- idef=- xuse=- mem=- iuse=rcx sdef=- suse=- BR COND ops=[other ]
+jecxz foo                              xdef=- idef=- xuse=- mem=- iuse=ecx sdef=- suse=- BR COND ops=[other ]
+jne foo                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=EFLAGS  BR COND ops=[other ]
+jnz foo                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=EFLAGS  BR COND ops=[other ]
+jmp foo                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- BR ops=[other ]
+vzeroupper                             xdef=- idef=ymm0,ymm1,ymm2,ymm3,ymm4,ymm5,ymm6,ymm7,ymm8,ymm9,ymm10,ymm11,ymm12,ymm13,ymm14,ymm15 xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+vzeroall                               xdef=- idef=ymm0,ymm1,ymm2,ymm3,ymm4,ymm5,ymm6,ymm7,ymm8,ymm9,ymm10,ymm11,ymm12,ymm13,ymm14,ymm15 xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+fld st(1)                              xdef=- idef=- xuse=st(1) mem=- iuse=- sdef=X87  suse=X87  X87STACK ops=[st(1):r ]
+fstp st(0)                             xdef=- idef=- xuse=st mem=- iuse=- sdef=X87  suse=X87  X87STACK ops=[st:r ]
+fld qword ptr [rax]                    xdef=- idef=- xuse=- mem=rax iuse=- sdef=X87  suse=X87  LOAD X87STACK ops=[mem:r ]
+fninit                                 xdef=- idef=- xuse=- mem=- iuse=- sdef=X87  suse=- X87STACK ops=[]
+emms                                   xdef=- idef=mm0,mm1,mm2,mm3,mm4,mm5,mm6,mm7,st,st(1),st(2),st(3),st(4),st(5),st(6),st(7) xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE X87STACK ops=[]
+paddb mm0, mm1                         xdef=mm0 idef=- xuse=mm0,mm1 mem=- iuse=- sdef=- suse=- X87STACK ops=[mm0:r:w mm1:r ]
+ldmxcsr dword ptr [rax]                xdef=- idef=- xuse=- mem=rax iuse=- sdef=MXCSR  suse=- LOAD STORE ops=[mem:r:w ]
+stmxcsr dword ptr [rax]                xdef=- idef=- xuse=- mem=rax iuse=- sdef=- suse=MXCSR  STORE ops=[mem:w ]
+fxrstor [rax]                          xdef=- idef=- xuse=- mem=rax iuse=- sdef=X87  suse=- LOAD STORE X87STACK ops=[mem:r:w ] UNKNOWN(the register effects of 'fxrstor' aren't known)
+xsave [rax]                            xdef=- idef=- xuse=- mem=rax iuse=edx,eax sdef=- suse=- LOAD STORE ops=[mem:r:w ]
+lock xadd dword ptr [rbx], eax         xdef=eax idef=- xuse=eax mem=rbx iuse=- sdef=EFLAGS  suse=- LOAD STORE ops=[mem:r:w eax:r:w ]
+mov rdx, gs:[0x30]                     xdef=rdx idef=- xuse=- mem=gs iuse=- sdef=- suse=- LOAD ops=[rdx:w mem:r ]
+mov rdx, qword ptr gs:[rcx+0x30]       xdef=rdx idef=- xuse=- mem=rcx,gs iuse=- sdef=- suse=- LOAD ops=[rdx:w mem:r ]
+xor eax, eax                           xdef=eax idef=- xuse=eax mem=- iuse=- sdef=EFLAGS  suse=- ops=[eax:r:w eax:r:w ]
+cld                                    xdef=- idef=- xuse=- mem=- iuse=- sdef=DF  suse=- ops=[]
+std                                    xdef=- idef=- xuse=- mem=- iuse=- sdef=DF  suse=- ops=[]
+pushfq                                 xdef=- idef=rsp xuse=- mem=- iuse=rsp sdef=- suse=EFLAGS DF  STORE ops=[]
+popfq                                  xdef=- idef=rsp xuse=- mem=- iuse=rsp sdef=EFLAGS DF  suse=- LOAD ops=[]
+lahf                                   xdef=- idef=ah xuse=- mem=- iuse=- sdef=- suse=EFLAGS  ops=[]
+sahf                                   xdef=- idef=- xuse=- mem=- iuse=ah sdef=EFLAGS  suse=- ops=[]
+leave                                  xdef=- idef=rbp,rsp xuse=- mem=- iuse=rbp,rsp sdef=- suse=- LOAD ops=[]
+enter 16, 0                            xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[other other ]
+cmp rax, rbx                           xdef=- idef=- xuse=rax,rbx mem=- iuse=- sdef=EFLAGS  suse=- ops=[rax:r rbx:r ]
+adc rax, 1                             xdef=rax idef=- xuse=rax mem=- iuse=- sdef=EFLAGS  suse=EFLAGS  ops=[rax:r:w other ]
+imul rax, rbx, 3                       xdef=rax idef=- xuse=rbx mem=- iuse=- sdef=EFLAGS  suse=- ops=[rax:w rbx:r other ]
+bsf rax, rcx                           xdef=rax idef=- xuse=rax,rcx mem=- iuse=- sdef=EFLAGS  suse=- ops=[rax:r:w rcx:r ]
+mov rax, 0x123456789abcdef0            xdef=rax idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[rax:w other ]
+lea rax, [rbx+rcx*4+8]                 xdef=rax idef=- xuse=rbx,rcx mem=- iuse=- sdef=- suse=- ops=[rax:w mem ]
+movaps xmm0, xmm1                      xdef=xmm0 idef=- xuse=xmm1 mem=- iuse=- sdef=- suse=- ops=[xmm0:w xmm1:r ]
+shl eax, cl                            xdef=eax idef=- xuse=eax mem=- iuse=cl sdef=EFLAGS  suse=- ops=[eax:r:w cl:r ]
+mov ah, bl                             xdef=ah idef=- xuse=bl mem=- iuse=- sdef=- suse=- ops=[ah:w bl:r ]
+cmpxchg16b xmmword ptr [rdi]           xdef=- idef=rax,rdx xuse=- mem=rdi iuse=rax,rbx,rcx,rdx sdef=EFLAGS  suse=- LOAD STORE ops=[mem:r:w ]
+maskmovdqu xmm0, xmm1                  xdef=- idef=- xuse=xmm0,xmm1 mem=- iuse=rdi sdef=- suse=- LOAD STORE ops=[xmm0:r xmm1:r ]
+monitorx                               xdef=- idef=- xuse=- mem=- iuse=rax,ecx,edx sdef=- suse=- ops=[]
+mwait                                  xdef=- idef=- xuse=- mem=- iuse=ecx,eax sdef=- suse=- LOAD STORE ops=[]
+rdrand eax                             xdef=eax idef=- xuse=- mem=- iuse=- sdef=EFLAGS  suse=- ops=[eax:w ]
+xlatb                                  xdef=- idef=al xuse=- mem=- iuse=al,ebx sdef=- suse=- LOAD ops=[]
+in al, dx                              xdef=- idef=al xuse=- mem=- iuse=dx sdef=- suse=- ops=[al:w dx:r ]
+out dx, al                             xdef=- idef=- xuse=- mem=- iuse=dx,al sdef=- suse=- ops=[dx:r al:r ]
+rep lodsq                              xdef=- idef=rax,esi,rcx xuse=- mem=rsi iuse=esi,rcx sdef=- suse=DF  ops=[]
+scasb                                  xdef=- idef=edi xuse=- mem=rdi iuse=al,edi sdef=EFLAGS  suse=DF  ops=[]
+repne scasb                            xdef=- idef=edi,rcx xuse=- mem=rdi iuse=al,edi,rcx sdef=EFLAGS  suse=DF  ops=[]
+.byte 0x90                             xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- DIRECTIVE ops=[] UNKNOWN('.byte' emits raw data)
+_emit 0x90                             xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- DIRECTIVE ops=[] UNKNOWN('_emit' emits raw data)
+.globl x                               ERROR(col 0): Unsupported directive '.globl'
+mov eax, rcx                           ERROR(col 0): invalid operand for instruction
+foo eax                                ERROR(col 0): invalid instruction mnemonic 'foo'
+mov eax                                ERROR(col 0): invalid operand for instruction
+movabs rax, foo                        xdef=- idef=rax xuse=- mem=- iuse=- sdef=- suse=- LOAD ops=[rax:w other ]
+lock add rax, rbx                      xdef=rax idef=- xuse=rax,rbx mem=- iuse=- sdef=EFLAGS  suse=- ops=[rax:r:w rbx:r ]
+swapgs                                 xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+wrmsr                                  xdef=- idef=- xuse=- mem=- iuse=eax,ecx,edx sdef=- suse=- ops=[]
+umwait eax                             xdef=- idef=- xuse=eax mem=- iuse=eax,edx sdef=EFLAGS  suse=- ops=[eax:r ]
+ptwrite eax                            xdef=- idef=- xuse=eax mem=- iuse=- sdef=- suse=- LOAD STORE ops=[eax:r ]
+serialize                              xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE ops=[]
+clzero rax                             xdef=- idef=- xuse=- mem=- iuse=rax sdef=- suse=- ops=[rax:r ]
+vpgatherdd xmm0, dword ptr [rax + xmm1*4], xmm2 xdef=xmm0,xmm2 idef=- xuse=xmm0,xmm2 mem=rax,xmm1 iuse=- sdef=- suse=- LOAD ops=[xmm0:r:w mem:r xmm2:r:w ]
+jmp foo                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- BR ops=[other ]
+lar eax, cx                            xdef=eax idef=- xuse=cx mem=- iuse=- sdef=EFLAGS  suse=- ops=[eax:w cx:r ]
+sidt [rax]                             xdef=- idef=- xuse=- mem=rax iuse=- sdef=- suse=- ops=[mem ]
+hlt                                    xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[]
+xsetbv                                 xdef=- idef=- xuse=- mem=- iuse=edx,eax,ecx sdef=- suse=- LOAD STORE ops=[]
+pause                                  xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE ops=[]
+ud2                                    xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD ops=[]
+rdfsbase rax                           xdef=rax idef=- xuse=- mem=- iuse=- sdef=- suse=- LOAD STORE ops=[rax:w ]
+tpause eax                             xdef=- idef=- xuse=eax mem=- iuse=eax,edx sdef=EFLAGS  suse=- ops=[eax:r ]
+aesenc128kl xmm0, [rax]                xdef=xmm0 idef=- xuse=xmm0 mem=rax iuse=- sdef=EFLAGS  suse=- LOAD ops=[xmm0:r:w mem:r ]
+loadiwkey xmm0, xmm1                   xdef=- idef=- xuse=xmm0,xmm1 mem=- iuse=xmm0,eax sdef=EFLAGS  suse=- LOAD STORE ops=[xmm0:r xmm1:r ]
+encodekey128 eax, ecx                  xdef=eax idef=xmm0,xmm1,xmm2,xmm4,xmm5,xmm6 xuse=ecx mem=- iuse=xmm0 sdef=EFLAGS  suse=- ops=[eax:w ecx:r ]
+sha256rnds2 xmm0, xmm1                 xdef=xmm0 idef=- xuse=xmm0,xmm1 mem=- iuse=xmm0 sdef=- suse=- ops=[xmm0:r:w xmm1:r ]
+pcmpestri xmm0, xmm1, 0                xdef=- idef=ecx xuse=xmm0,xmm1 mem=- iuse=eax,edx sdef=EFLAGS  suse=- ops=[xmm0:r xmm1:r other ]
+blendvps xmm1, xmm2                    xdef=xmm1 idef=- xuse=xmm1,xmm2 mem=- iuse=xmm0 sdef=- suse=- ops=[xmm1:r:w xmm2:r ]
+xstore                                 xdef=- idef=rax,rdi xuse=- mem=- iuse=rdx,rdi sdef=- suse=- ops=[]
+rep movsd                              xdef=- idef=edi,esi,rcx xuse=- mem=rdi,rsi iuse=edi,esi,rcx sdef=- suse=DF  ops=[]
+movsd xmm0, xmm1                       xdef=xmm0 idef=- xuse=xmm0,xmm1 mem=- iuse=- sdef=- suse=- ops=[xmm0:r:w xmm1:r ]
+call foo                               xdef=- idef=- xuse=- mem=- iuse=rsp sdef=- suse=- CALL ops=[other ] UNKNOWN(the called code can modify any register)
+pushad                                 ERROR(col 0): invalid instruction mnemonic 'pushad'
+mov cr0, rax                           xdef=cr0 idef=- xuse=rax mem=- iuse=- sdef=- suse=- ops=[cr0:w rax:r ]
+incsspd eax                            xdef=- idef=- xuse=eax mem=- iuse=- sdef=- suse=- LOAD STORE ops=[eax:r ]
+--- x86
+mov eax, 1                             xdef=eax idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[eax:w other ]
+mov rax, 1                             ERROR(col 4): register %rax is only available in 64-bit mode
+push eax                               xdef=- idef=esp xuse=eax mem=- iuse=esp sdef=- suse=- STORE ops=[eax:r ]
+pushad                                 xdef=- idef=esp xuse=- mem=- iuse=edi,esi,ebp,ebx,edx,ecx,eax,esp sdef=- suse=- STORE ops=[]
+popad                                  xdef=- idef=edi,esi,ebp,ebx,edx,ecx,eax,esp xuse=- mem=- iuse=esp sdef=- suse=- LOAD ops=[]
+rep movsb                              xdef=- idef=edi,esi,ecx xuse=- mem=edi,esi iuse=edi,esi,ecx sdef=- suse=DF  ops=[]
+cpuid                                  xdef=- idef=eax,ebx,ecx,edx xuse=- mem=- iuse=eax,ecx sdef=- suse=- ops=[]
+loop foo                               xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- BR COND ops=[other ]
+aaa                                    xdef=- idef=ax xuse=- mem=- iuse=al sdef=EFLAGS  suse=EFLAGS  ops=[]
+mov sil, 1                             ERROR(col 4): register %sil is only available in 64-bit mode
+syscall                                xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[] UNKNOWN(the register effects of 'syscall' aren't known)
+inc eax                                xdef=eax idef=- xuse=eax mem=- iuse=- sdef=EFLAGS  suse=- ops=[eax:r:w ]
+call eax                               xdef=- idef=- xuse=eax mem=- iuse=esp sdef=- suse=- CALL ops=[eax:r ] UNKNOWN(the called code can modify any register)
+leave                                  xdef=- idef=ebp,esp xuse=- mem=- iuse=ebp,esp sdef=- suse=- LOAD ops=[]
+enter 8, 0                             xdef=- idef=- xuse=- mem=- iuse=- sdef=- suse=- ops=[other other ]
+cmpxchg8b qword ptr [edi]              xdef=- idef=eax,edx xuse=- mem=edi iuse=eax,ebx,ecx,edx sdef=EFLAGS  suse=- LOAD STORE ops=[mem:r:w ]
+bound eax, qword ptr [ecx]             ERROR(col 0): invalid operand for instruction
+les eax, [ecx]                         xdef=eax idef=- xuse=- mem=ecx iuse=- sdef=- suse=- ops=[eax:w mem ]
+xlatb                                  xdef=- idef=al xuse=- mem=- iuse=al,ebx sdef=- suse=- LOAD ops=[]
+--- mnemonics
+mov=1 add=1 lea=1 cpuid=1 rdtsc=1 syscall=1 movaps=1 vaddps=1 popcnt=1 cmpxchg=1 jne=1 jnz=1 MOV=1 lock=0 rep=0 foo=0 movv=0 ptr=0 _emit=1 .byte=1 .globl=0 movsd=1 movabs=1 nop=1 ret=1 retn=1 in=1 out=1 and=1 or=1 xor=1 not=1 int=1 pushad=0 cmpeqps=1 sal=1 
+x64 mnemonics 2097, x86 2086, 1826 ms for both
+dups 0
+list mov: x64=1 x86=1
+list add: x64=1 x86=1
+list jne: x64=1 x86=1
+list jnz: x64=1 x86=1
+list cpuid: x64=1 x86=1
+list vaddps: x64=1 x86=1
+list popcnt: x64=1 x86=1
+list pushad: x64=0 x86=1
+list cmpxchg: x64=1 x86=1
+
+REGS 221: rax/64/c1/e0->rax rcx/64/c1/e1->rcx rdx/64/c1/e2->rdx rsi/64/c1/e6->rsi rdi/64/c1/e7->rdi r8/64/c1/e8->r8 r9/64/c1/e9->r9 r10/64/c1/e10->r10 r11/64/c1/e11->r11 rbx/64/c1/e3->rbx r14/64/c1/e14->r14 r15/64/c1/e15->r15 r12/64/c1/e12->r12 r13/64/c1/e13->r13 rbp/64/c1/e5->rbp rsp/64/c1/e4!->rsp eax/32/c1/e0->rax ecx/32/c1/e1->rcx edx/32/c1/e2->rdx esi/32/c1/e6->rsi edi/32/c1/e7->rdi ebx/32/c1/e3->rbx ebp/32/c1/e5->rbp esp/32/c1/e4!->rsp r8d/32/c1/e8->r8 r9d/32/c1/e9->r9 r10d/32/c1/e10->r10 r11d/32/c1/e11->r11 r14d/32/c1/e14->r14 r15d/32/c1/e15->r15 r12d/32/c1/e12->r12 r13d/32/c1/e13->r13 ax/16/c1/e0->rax cx/16/c1/e1->rcx dx/16/c1/e2->rdx si/16/c1/e6->rsi di/16/c1/e7->rdi bx/16/c1/e3->rbx bp/16/c1/e5->rbp sp/16/c1/e4!->rsp r8w/16/c1/e8->r8 r9w/16/c1/e9->r9 r10w/16/c1/e10->r10 r11w/16/c1/e11->r11 r14w/16/c1/e14->r14 r15w/16/c1/e15->r15 r12w/16/c1/e12->r12 r13w/16/c1/e13->r13 al/8/c1/e0->rax cl/8/c1/e1->rcx dl/8/c1/e2->rdx ah/8/c2/e4->rax ch/8/c2/e5->rcx dh/8/c2/e6->rdx bl/8/c1/e3->rbx bh/8/c2/e7->rbx sil/8/c1/e6->rsi dil/8/c1/e7->rdi bpl/8/c1/e5->rbp spl/8/c1/e4!->rsp r8b/8/c1/e8->r8 r9b/8/c1/e9->r9 r10b/8/c1/e10->r10 r11b/8/c1/e11->r11 r14b/8/c1/e14->r14 r15b/8/c1/e15->r15 r12b/8/c1/e12->r12 r13b/8/c1/e13->r13 xmm0/128/c3/e0->zmm0 xmm1/128/c3/e1->zmm1 xmm2/128/c3/e2->zmm2 xmm3/128/c3/e3->zmm3 xmm4/128/c3/e4->zmm4 xmm5/128/c3/e5->zmm5 xmm6/128/c3/e6->zmm6 xmm7/128/c3/e7->zmm7 xmm8/128/c3/e8->zmm8 xmm9/128/c3/e9->zmm9 xmm10/128/c3/e10->zmm10 xmm11/128/c3/e11->zmm11 xmm12/128/c3/e12->zmm12 xmm13/128/c3/e13->zmm13 xmm14/128/c3/e14->zmm14 xmm15/128/c3/e15->zmm15 xmm16/128/c3/e16->zmm16 xmm17/128/c3/e17->zmm17 xmm18/128/c3/e18->zmm18 xmm19/128/c3/e19->zmm19 xmm20/128/c3/e20->zmm20 xmm21/128/c3/e21->zmm21 xmm22/128/c3/e22->zmm22 xmm23/128/c3/e23->zmm23 xmm24/128/c3/e24->zmm24 xmm25/128/c3/e25->zmm25 xmm26/128/c3/e26->zmm26 xmm27/128/c3/e27->zmm27 xmm28/128/c3/e28->zmm28 xmm29/128/c3/e29->zmm29 xmm30/128/c3/e30->zmm30 xmm31/128/c3/e31->zmm31 ymm0/256/c4/e0->zmm0 ymm1/256/c4/e1->zmm1 ymm2/256/c4/e2->zmm2 ymm3/256/c4/e3->zmm3 ymm4/256/c4/e4->zmm4 ymm5/256/c4/e5->zmm5 ymm6/256/c4/e6->zmm6 ymm7/256/c4/e7->zmm7 ymm8/256/c4/e8->zmm8 ymm9/256/c4/e9->zmm9 ymm10/256/c4/e10->zmm10 ymm11/256/c4/e11->zmm11 ymm12/256/c4/e12->zmm12 ymm13/256/c4/e13->zmm13 ymm14/256/c4/e14->zmm14 ymm15/256/c4/e15->zmm15 ymm16/256/c4/e16->zmm16 ymm17/256/c4/e17->zmm17 ymm18/256/c4/e18->zmm18 ymm19/256/c4/e19->zmm19 ymm20/256/c4/e20->zmm20 ymm21/256/c4/e21->zmm21 ymm22/256/c4/e22->zmm22 ymm23/256/c4/e23->zmm23 ymm24/256/c4/e24->zmm24 ymm25/256/c4/e25->zmm25 ymm26/256/c4/e26->zmm26 ymm27/256/c4/e27->zmm27 ymm28/256/c4/e28->zmm28 ymm29/256/c4/e29->zmm29 ymm30/256/c4/e30->zmm30 ymm31/256/c4/e31->zmm31 zmm0/512/c5/e0->zmm0 zmm1/512/c5/e1->zmm1 zmm2/512/c5/e2->zmm2 zmm3/512/c5/e3->zmm3 zmm4/512/c5/e4->zmm4 zmm5/512/c5/e5->zmm5 zmm6/512/c5/e6->zmm6 zmm7/512/c5/e7->zmm7 zmm8/512/c5/e8->zmm8 zmm9/512/c5/e9->zmm9 zmm10/512/c5/e10->zmm10 zmm11/512/c5/e11->zmm11 zmm12/512/c5/e12->zmm12 zmm13/512/c5/e13->zmm13 zmm14/512/c5/e14->zmm14 zmm15/512/c5/e15->zmm15 zmm16/512/c5/e16->zmm16 zmm17/512/c5/e17->zmm17 zmm18/512/c5/e18->zmm18 zmm19/512/c5/e19->zmm19 zmm20/512/c5/e20->zmm20 zmm21/512/c5/e21->zmm21 zmm22/512/c5/e22->zmm22 zmm23/512/c5/e23->zmm23 zmm24/512/c5/e24->zmm24 zmm25/512/c5/e25->zmm25 zmm26/512/c5/e26->zmm26 zmm27/512/c5/e27->zmm27 zmm28/512/c5/e28->zmm28 zmm29/512/c5/e29->zmm29 zmm30/512/c5/e30->zmm30 zmm31/512/c5/e31->zmm31 mm0/64/c6/e0->mm0 mm1/64/c6/e1->mm1 mm2/64/c6/e2->mm2 mm3/64/c6/e3->mm3 mm4/64/c6/e4->mm4 mm5/64/c6/e5->mm5 mm6/64/c6/e6->mm6 mm7/64/c6/e7->mm7 st/80/c7/e0->st st(1)/80/c7/e1->st(1) st(2)/80/c7/e2->st(2) st(3)/80/c7/e3->st(3) st(4)/80/c7/e4->st(4) st(5)/80/c7/e5->st(5) st(6)/80/c7/e6->st(6) st(7)/80/c7/e7->st(7) k0/64/c8/e0->k0 k1/64/c8/e1->k1 k2/64/c8/e2->k2 k3/64/c8/e3->k3 k4/64/c8/e4->k4 k5/64/c8/e5->k5 k6/64/c8/e6->k6 k7/64/c8/e7->k7 cs/16/c9/e1->cs ds/16/c9/e3->ds ss/16/c9/e2->ss es/16/c9/e0->es fs/16/c9/e4->fs gs/16/c9/e5->gs cr0/64/c10/e0->cr0 cr2/64/c10/e2->cr2 cr3/64/c10/e3->cr3 cr4/64/c10/e4->cr4 cr8/64/c10/e8->cr8 dr0/32/c11/e0->dr0 dr1/32/c11/e1->dr1 dr2/32/c11/e2->dr2 dr3/32/c11/e3->dr3 dr4/32/c11/e4->dr4 dr5/32/c11/e5->dr5 dr6/32/c11/e6->dr6 dr7/32/c11/e7->dr7 tmm0/8192/c12/e0->tmm0 tmm1/8192/c12/e1->tmm1 tmm2/8192/c12/e2->tmm2 tmm3/8192/c12/e3->tmm3 tmm4/8192/c12/e4->tmm4 tmm5/8192/c12/e5->tmm5 tmm6/8192/c12/e6->tmm6 tmm7/8192/c12/e7->tmm7 flags/32/c14/e0->flags eip/32/c13/e0!->rip fpcr/16/c15/e0->fpcr fpsr/16/c15/e0->fpsr mxcsr/32/c15/e0->mxcsr rip/64/c13/e0!->rip 
+REGS 95: eax/32/c1/e0->eax ecx/32/c1/e1->ecx edx/32asm:2:18: error: symbol 'a' is already defined
+__bf_asm_line_1: a:
+                 ^
+/c1/e2->edx esi/32/c1/e6->esi edi/32/c1/e7->edi ebx/32/c1/e3->ebx ebp/32/c1/e5->ebp esp/32/c1/e4!->esp ax/16/c1/e0->eax cx/16/c1/e1->ecx dx/16/c1/e2->edx si/16/c1/e6->esi di/16/c1/e7->edi bx/16/c1/e3->ebx bp/16/c1/e5->ebp sp/16/c1/e4!->esp al/8/c1/e0->eax cl/8/c1/e1->ecx dl/8/c1/e2->edx ah/8/c2/e4->eax ch/8/c2/e5->ecx dh/8/c2/e6->edx bl/8/c1/e3->ebx bh/8/c2/e7->ebx xmm0/128/c3/e0->zmm0 xmm1/128/c3/e1->zmm1 xmm2/128/c3/e2->zmm2 xmm3/128/c3/e3->zmm3 xmm4/128/c3/e4->zmm4 xmm5/128/c3/e5->zmm5 xmm6/128/c3/e6->zmm6 xmm7/128/c3/e7->zmm7 ymm0/256/c4/e0->zmm0 ymm1/256/c4/e1->zmm1 ymm2/256/c4/e2->zmm2 ymm3/256/c4/e3->zmm3 ymm4/256/c4/e4->zmm4 ymm5/256/c4/e5->zmm5 ymm6/256/c4/e6->zmm6 ymm7/256/c4/e7->zmm7 zmm0/512/c5/e0->zmm0 zmm1/512/c5/e1->zmm1 zmm2/512/c5/e2->zmm2 zmm3/512/c5/e3->zmm3 zmm4/512/c5/e4->zmm4 zmm5/512/c5/e5->zmm5 zmm6/512/c5/e6->zmm6 zmm7/512/c5/e7->zmm7 mm0/64/c6/e0->mm0 mm1/64/c6/e1->mm1 mm2/64/c6/e2->mm2 mm3/64/c6/e3->mm3 mm4/64/c6/e4->mm4 mm5/64/c6/e5->mm5 mm6/64/c6/e6->mm6 mm7/64/c6/e7->mm7 st/80/c7/e0->st st(1)/80/c7/e1->st(1) st(2)/80/c7/e2->st(2) st(3)/80/c7/e3->st(3) st(4)/80/c7/e4->st(4) st(5)/80/c7/e5->st(5) st(6)/80/c7/e6->st(6) st(7)/80/c7/e7->st(7) k0/64/c8/e0->k0 k1/64/c8/e1->k1 k2/64/c8/e2->k2 k3/64/c8/e3->k3 k4/64/c8/e4->k4 k5/64/c8/e5->k5 k6/64/c8/e6->k6 k7/64/c8/e7->k7 cs/16/c9/e1->cs ds/16/c9/e3->ds ss/16/c9/e2->ss es/16/c9/e0->es fs/16/c9/e4->fs gs/16/c9/e5->gs cr0/64/c10/e0->cr0 cr2/64/c10/e2->cr2 cr3/64/c10/e3->cr3 cr4/64/c10/e4->cr4 dr0/32/c11/e0->dr0 dr1/32/c11/e1->dr1 dr2/32/c11/e2->dr2 dr3/32/c11/e3->dr3 dr4/32/c11/e4->dr4 dr5/32/c11/e5->dr5 dr6/32/c11/e6->dr6 dr7/32/c11/e7->dr7 flags/32/c14/e0->flags eip/32/c13/e0!->eip fpcr/16/c15/e0->fpcr fpsr/16/c15/e0->fpsr mxcsr/32/c15/e0->mxcsr 
+ASM {mov eax, 1|ret} -> b8 01 00 00 00 c3  offsets: 0 5
+ASM {top:| dec rcx| jnz top| jmp done|nop|done: ret} -> 48 ff c9 75 fb eb 01 90 c3  offsets: 0 0 3 5 7 8
+ASM {jmp nowhere} -> ERROR line -1: Undefined label 'nowhere'
+ASM {mov rax, foo} -> ERROR line -1: Undefined label 'foo'
+ASM {mov rax, qword ptr [rax]|mov eax, rcx} -> ERROR line 1: invalid operand for instruction
+ASM {_emit 0x90|.byte 1,2,3||} -> 90 01 02 03  offsets: 0 1 4 4
+ASM {} ->  offsets: 0
+ASM {a:|a:} -> ERROR line -1: Invalid instruction
+ASM {call foo} -> ERROR line -1: Undefined label 'foo'
+ASM {mov rdx, gs:[0x30]} -> 65 48 8b 14 25 30 00 00 00  offsets: 0
+ASM {.quad foo} -> ERROR line -1: Undefined label 'foo'
+ASM {mov eax, [ecx+edx*4+8]|pushad} -> 8b 44 91 08 60  offsets: 0 4
+threads bad=619 in 17736 ms (12000 x 3 parses)

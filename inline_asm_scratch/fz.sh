@@ -1,0 +1,2 @@
+S=/c/Users/USERNAME/AppData/Local/Temp/claude/s/380795802415/scratchpad
+for s in $1; do python $S/fuzz.py $s 150 $S/cases/fz/src/F.bf; for c in $2; do echo "== seed $s $c"; timeout 500 /e/BeefLSP/Beef/IDE/dist/BeefBuild_d.exe -proddir="$(cygpath -aw $S/cases/fz)" -config=$c -platform=Win64 -test > $S/fz_$c.log 2>&1; echo "rc $?"; grep -a -A2 "ERROR\|FUZZ\|Completed" $S/fz_$c.log | cut -c1-300 | head -${3:-12}; done; done

@@ -1,0 +1,1 @@
+$r="e:\BeefLSP\Beef\"; Set-Location $r; $l="C:\Users\USERNAME\AppData\Local\Temp\claude\s\380795802415\scratchpad\build.log"; & cmd /c "bin\msbuild.bat IDEHelper\IDEHelper.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:SolutionDir=$r /v:m > $l 2>&1"; "rc $LASTEXITCODE"; Select-String -Path $l -Pattern "error|BfInlineAsm.cpp\(" | Select-Object -First 30 | % { $_.Line }

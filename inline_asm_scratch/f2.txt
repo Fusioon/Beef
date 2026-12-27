@@ -1,0 +1,7 @@
+r("asm (in rcx = value, in rax = func, out rax = result, clobbers(callersaved, rbx,","asm (in rcx = value, in rax = func, out rax = result, out rcx = errors, clobbers(callersaved, rbx,")
+r("""			xor ecx, ecx
+		failed:
+			mov errors, rcx
+""","""			xor ecx, ecx
+		failed:
+""")

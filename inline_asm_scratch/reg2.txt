@@ -1,0 +1,57 @@
+Compiling for testing...
+[                              ]******************************
+Beef compilation time: 4.99s
+Frontend time: 4.49s
+Comptime execution time: 0.49s
+Starting testing on corlib...
+Test 'System.Collections.CompactListTest.TestClass' Time: 0ms
+Test 'System.Collections.CompactListTest.TestStruct' Time: 0ms
+Test 'System.Collections.CompactListTest.TestStructPtr' Time: 0ms
+Test 'System.Collections.LinkedListTests.CopyTo_CorrectSize' Time: 0ms
+Test 'System.Collections.LinkedListTests.CopyTo_LargerArray' Time: 0ms
+Test 'System.GUIDTests.Constructor' Time: 0ms
+Test 'System.GUIDTests.Create_GeneratesUniqueGUIDs' Time: 0ms
+Test 'System.GUIDTests.EmptyGUID' Time: 0ms
+Test 'System.GUIDTests.Equality' Time: 0ms
+Test 'System.GUIDTests.HashCode' Time: 0ms
+Test 'System.GUIDTests.Parse_BFormat' Time: 0ms
+Test 'System.GUIDTests.Parse_CaseInsensitive' Time: 0ms
+Test 'System.GUIDTests.Parse_DFormat' Time: 0ms
+Test 'System.GUIDTests.Parse_EmptyString' Time: 0ms
+Test 'System.GUIDTests.Parse_InvalidFormat' Time: 0ms
+Test 'System.GUIDTests.Parse_NFormat' Time: 0ms
+Test 'System.GUIDTests.Parse_PFormat' Time: 0ms
+Test 'System.GUIDTests.Parse_WithWhitespace' Time: 0ms
+Test 'System.GUIDTests.Parse_XFormat' Time: 0ms
+Test 'System.GUIDTests.RoundTripTest_AllFormats' Time: 0ms
+Test 'System.GUIDTests.RoundTripTest_RandomGUIDs' Time: 0ms
+Test 'System.GUIDTests.ToString_BFormat' Time: 0ms
+Test 'System.GUIDTests.ToString_ConsistentOutput' Time: 0ms
+Test 'System.GUIDTests.ToString_DFormat' Time: 0ms
+Test 'System.GUIDTests.ToString_InvalidFormat' Time: 0ms
+Test 'System.GUIDTests.ToString_NFormat' Time: 0ms
+Test 'System.GUIDTests.ToString_PFormat' Time: 0ms
+Test 'System.GUIDTests.ToString_XFormat' Time: 0ms
+Test 'System.IO.FileStreamTests.CreateTruncatesAnExistingFile' Time: 7ms
+Test 'System.IO.FileStreamTests.TruncateRequiresAnExistingFile' Time: 6ms
+Test 'System.IO.FileStreamTests.UnbufferedTruncateRequiresAnExistingFile' Time: 6ms
+Test 'System.IO.FileTests.WriteAll_PropagatesResult' Time: 1ms
+Test 'System.MathTests.FusedMultiplyAdd_SingleRounding' Time: 0ms
+Test 'System.MathTests.Round_Double_HighDigits' Time: 0ms
+Test 'System.MathTests.Round_Float_MidpointMode' Time: 0ms
+Test 'System.MathTests.Round_Float_ValidDigits' Time: 0ms
+Test 'System.StringTest.Test_Intern' Time: 1ms
+Test 'System.Text.EncodingTests.UTF16WithBOM_Encode_PreservesBOM' Time: 0ms
+Test 'System.Text.EncodingTests.UTF8WithBOM_Encode_PreservesBOM' Time: 0ms
+Test 'System.Text.UTF16Tests.Encode_BMP' Time: 0ms
+Test 'System.Text.UTF16Tests.Encode_Roundtrip' Time: 0ms
+Test 'System.Text.UTF16Tests.Encode_SurrogatePair' Time: 0ms
+Test 'System.Text.UTF16Tests.Encode_SurrogatePair_U10000' Time: 0ms
+Test 'System.Text.UTF16Tests.Encode_SurrogatePair_U10FFFF' Time: 0ms
+Test 'System.Text.UTF8Tests.Decode_SingleByte' Time: 0ms
+Test 'System.Text.UTF8Tests.Decode_TwoByte_BufferTooSmall' Time: 0ms
+Test 'System.Text.UTF8Tests.Decode_TwoByte_Success' Time: 0ms
+Test 'System.Text.UTF8Tests.TryDecode_BufferTooSmall' Time: 0ms
+Completed 48 of 48 tests for 'corlib'
+
+rc 0

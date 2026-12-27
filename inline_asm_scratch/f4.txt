@@ -1,0 +1,6 @@
+r("""			asm (out result)
+			{
+				mov result, mA""","""			int result = 0;
+			asm (out result)
+			{
+				mov result, mA""")

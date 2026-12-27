@@ -1,0 +1,5 @@
+time up
+== mut 23 reached 2875 / 6000 of env None
+time up
+== mut 24 reached 693 / 3000 of env None
+1 (True, '') crash_mut_24_171.txt

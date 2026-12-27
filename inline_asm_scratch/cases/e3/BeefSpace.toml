@@ -1,0 +1,5 @@
+FileVersion = 1
+Projects = {e3 = {Path = "."}}
+
+[Workspace]
+StartupProject = "e3"
