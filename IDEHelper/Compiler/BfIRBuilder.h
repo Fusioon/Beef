@@ -253,6 +253,7 @@ enum BfIRCmd : uint8
 	BfIRCmd_AlignedStore,
 	BfIRCmd_MemSet,
 	BfIRCmd_Fence,
+	BfIRCmd_InlineAsm,
 	BfIRCmd_StackSave,
 	BfIRCmd_StackRestore,
 
@@ -1034,6 +1035,219 @@ enum BfOverflowCheckKind : int8
 	BfOverflowCheckKind_Flag_UseAsm = 4
 };
 
+//////////////////////////////////////////////////////////////////////////
+
+enum BfIRInlineAsmOperandKind : uint8
+{
+	BfIRInlineAsmOperandKind_In, // mValue goes into the register
+	BfIRInlineAsmOperandKind_Out, // The register gets stored at mAddr
+	BfIRInlineAsmOperandKind_InOut, // Both
+	BfIRInlineAsmOperandKind_Mem // The memory at mAddr
+};
+
+enum BfIRInlineAsmRegClass : uint8
+{
+	BfIRInlineAsmRegClass_GPR, // An integer of mBitSize
+	BfIRInlineAsmRegClass_XMM // A 'float' or 'double', depending on mBitSize
+};
+
+enum BfIRInlineAsmOperandFlags : uint8
+{
+	BfIRInlineAsmOperandFlags_None = 0,
+	// The code changes the register of an 'In' operand, so the register doesn't hold the input value anymore afterwards. This isn't set
+	//  for a fixed register that is also used by an 'Out' operand.
+	BfIRInlineAsmOperandFlags_Modified = 1,
+	// A compiler-chosen register that is used in the same instruction as ah/bh/ch/dh, so its encoding can't need a REX prefix (ie: it
+	//  must be the a, b, c, or d register). For 'Mem' this is about the register that holds the address, where si and di are possible too.
+	BfIRInlineAsmOperandFlags_NoRex = 2,
+	// How the code accesses a 'Mem' operand. Neither is set for something like 'lea', which just needs the address.
+	BfIRInlineAsmOperandFlags_MemRead = 4,
+	BfIRInlineAsmOperandFlags_MemWritten = 8
+};
+
+enum BfIRInlineAsmFlags : uint8
+{
+	BfIRInlineAsmFlags_None = 0,
+	BfIRInlineAsmFlags_ClobbersMemory = 1, // Accesses memory other than through the 'Mem' operands
+	BfIRInlineAsmFlags_UsesStack = 2 // Moves the stack pointer. It always gets restored by the end of the code.
+};
+
+struct BfIRInlineAsmOperandBase
+{
+	BfIRInlineAsmOperandKind mKind;
+	BfIRInlineAsmRegClass mRegClass;
+	BfIRInlineAsmOperandFlags mFlags;
+	// The size of the value and of the register. For 'Mem' this is the size of the type, or zero if that's not a whole register size.
+	int mBitSize;
+	int mAlign; // Of mAddr, in bytes
+	String mRegister; // Intel name in lower case, or empty if it's the choice of the backend
+	// When mRegister is empty and there's a register: one with the size of the operand that the backend can choose. It isn't used by the
+	//  code, by any other operand, or by a clobber.
+	String mSuggestedRegister;
+
+	BfIRInlineAsmOperandBase()
+	{
+		mKind = BfIRInlineAsmOperandKind_In;
+		mRegClass = BfIRInlineAsmRegClass_GPR;
+		mFlags = BfIRInlineAsmOperandFlags_None;
+		mBitSize = 0;
+		mAlign = 1;
+	}
+
+	bool HasValue() const { return (mKind == BfIRInlineAsmOperandKind_In) || (mKind == BfIRInlineAsmOperandKind_InOut); }
+	bool HasAddr() const { return mKind != BfIRInlineAsmOperandKind_In; }
+};
+
+// Source position of a line in the text, zero-based
+struct BfIRInlineAsmLine
+{
+	int mLine;
+	int mColumn;
+};
+
+// Everything about an asm block that doesn't depend on values
+struct BfIRInlineAsmBase
+{
+	// Intel syntax, with one instruction or label definition per line and without a newline at the end. These are the placeholders:
+	//  $0   The operand with that index. Bound operands are replaced by the name of a register with the size of the operand, and memory
+	//        operands by an address including the brackets. Operands with a fixed register don't occur, they are mentioned by name.
+	//  $L0  The label with that index
+	//  $$   A dollar sign
+	String mText;
+	int mLabelCount;
+	BfIRInlineAsmFlags mFlags;
+	// Everything that the code changes apart from the operands. These are full registers (such as 'rax', 'zmm0', 'st(0)', 'mm0').
+	//  The arithmetic flags, direction flag, and x87/SSE status are not included, they must always be treated as clobbered.
+	Array<String> mClobbers;
+	// The pointer-sized registers that aren't used in any way (including reads that aren't through an operand), assuming that every
+	//  operand is in its mRegister or mSuggestedRegister. The backend can use these for the addresses of 'Mem' operands. The registers
+	//  that a function doesn't need to preserve come first.
+	Array<String> mFreeRegisters;
+	Array<BfIRInlineAsmLine> mLines; // For every line in the text
+	String mLocation; // The source location of the block, in a form that can be appended to an error message
+
+	BfIRInlineAsmBase()
+	{
+		mLabelCount = 0;
+		mFlags = BfIRInlineAsmFlags_None;
+	}
+
+	// 'getOperand' and 'getLabel' append what should replace the placeholder with that index
+	template <typename TOperandFunc, typename TLabelFunc>
+	void ExpandText(StringImpl& outText, const TOperandFunc& getOperand, const TLabelFunc& getLabel, const char* dollarStr = "$") const
+	{
+		int textLen = (int)mText.length();
+		for (int i = 0; i < textLen; i++)
+		{
+			char c = mText[i];
+			if ((c != '$') || (i + 1 >= textLen))
+			{
+				outText.Append(c);
+				continue;
+			}
+
+			i++;
+			if (mText[i] == '$')
+			{
+				outText += dollarStr;
+				continue;
+			}
+			bool isLabel = mText[i] == 'L';
+			if (isLabel)
+				i++;
+			int idx = 0;
+			while ((i < textLen) && (mText[i] >= '0') && (mText[i] <= '9'))
+				idx = idx * 10 + (mText[i++] - '0');
+			i--;
+			if (isLabel)
+				getLabel(idx, outText);
+			else
+				getOperand(idx, outText);
+		}
+	}
+};
+
+struct BfIRInlineAsmOperand : public BfIRInlineAsmOperandBase
+{
+	BfIRValue mValue;
+	BfIRValue mAddr;
+};
+
+struct BfIRInlineAsm : public BfIRInlineAsmBase
+{
+	Array<BfIRInlineAsmOperand> mOperands;
+};
+
+// Reads what BfIRBuilder::CreateInlineAsm wrote, for any code generator with a 'Read' method. TOperand is a BfIRInlineAsmOperandBase
+//  with an mValue and an mAddr, and both are always assigned.
+template <typename TCodeGen, typename TOperand>
+void BfIRReadInlineAsm(TCodeGen& codeGen, BfIRInlineAsmBase& inlineAsm, Array<TOperand>& operands)
+{
+	int flags = 0;
+	codeGen.Read(inlineAsm.mText);
+	codeGen.Read(inlineAsm.mLocation);
+	codeGen.Read(flags);
+	inlineAsm.mFlags = (BfIRInlineAsmFlags)flags;
+	codeGen.Read(inlineAsm.mLabelCount);
+
+	int operandCount = 0;
+	codeGen.Read(operandCount);
+	for (int operandIdx = 0; operandIdx < operandCount; operandIdx++)
+	{
+		TOperand operand;
+		int kind = 0;
+		int regClass = 0;
+		int operandFlags = 0;
+		codeGen.Read(kind);
+		codeGen.Read(regClass);
+		codeGen.Read(operandFlags);
+		codeGen.Read(operand.mBitSize);
+		codeGen.Read(operand.mAlign);
+		codeGen.Read(operand.mRegister);
+		codeGen.Read(operand.mSuggestedRegister);
+		operand.mKind = (BfIRInlineAsmOperandKind)kind;
+		operand.mRegClass = (BfIRInlineAsmRegClass)regClass;
+		operand.mFlags = (BfIRInlineAsmOperandFlags)operandFlags;
+		operand.mValue = NULL;
+		operand.mAddr = NULL;
+		if (operand.HasValue())
+			codeGen.Read(operand.mValue);
+		if (operand.HasAddr())
+			codeGen.Read(operand.mAddr);
+		operands.Add(operand);
+	}
+
+	int clobberCount = 0;
+	codeGen.Read(clobberCount);
+	for (int clobberIdx = 0; clobberIdx < clobberCount; clobberIdx++)
+	{
+		String clobber;
+		codeGen.Read(clobber);
+		inlineAsm.mClobbers.Add(clobber);
+	}
+
+	int freeRegisterCount = 0;
+	codeGen.Read(freeRegisterCount);
+	for (int regIdx = 0; regIdx < freeRegisterCount; regIdx++)
+	{
+		String freeRegister;
+		codeGen.Read(freeRegister);
+		inlineAsm.mFreeRegisters.Add(freeRegister);
+	}
+
+	int lineCount = 0;
+	codeGen.Read(lineCount);
+	for (int lineIdx = 0; lineIdx < lineCount; lineIdx++)
+	{
+		BfIRInlineAsmLine line;
+		codeGen.Read(line.mLine);
+		codeGen.Read(line.mColumn);
+		inlineAsm.mLines.Add(line);
+	}
+}
+
+//////////////////////////////////////////////////////////////////////////
+
 class BfIRBuilder : public BfIRConstHolder
 {
 public:
@@ -1301,6 +1515,7 @@ public:
 	BfIRValue CreateAlignedStore(BfIRValue val, BfIRValue ptr, int align, bool isVolatile = false);
 	BfIRValue CreateMemSet(BfIRValue addr, BfIRValue val, BfIRValue size, int align);
 	void CreateFence(BfIRFenceType fenceType);
+	void CreateInlineAsm(const BfIRInlineAsm& inlineAsm);
 	BfIRValue CreateStackSave();
 	BfIRValue CreateStackRestore(BfIRValue stackVal);
 

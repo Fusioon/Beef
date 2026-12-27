@@ -468,8 +468,12 @@ class BfRefTypeRef;
 class BfModifiedTypeRef;
 class BfConstTypeRef;
 class BfConstExprTypeRef;
+class BfInlineAsmBlock;
 class BfInlineAsmStatement;
+class BfInlineAsmBinding;
 class BfInlineAsmInstruction;
+class BfInlineAsmOperand;
+class BfInlineAsmMemTerm;
 class BfFieldDtorDeclaration;
 
 class BfStructuralVisitor
@@ -648,8 +652,12 @@ public:
 	virtual void Visit(BfUnscopedBlock* block);
 	virtual void Visit(BfBlockExtension* block);
 	virtual void Visit(BfRootNode* rootNode);
+	virtual void Visit(BfInlineAsmBlock* asmBlock);
 	virtual void Visit(BfInlineAsmStatement* asmStmt);
+	virtual void Visit(BfInlineAsmBinding* asmBinding);
 	virtual void Visit(BfInlineAsmInstruction* asmInst);
+	virtual void Visit(BfInlineAsmOperand* asmOperand);
+	virtual void Visit(BfInlineAsmMemTerm* asmMemTerm);
 };
 
 enum BfTypedValueKind
@@ -3572,72 +3580,101 @@ public:
 	BfExpression* mExpression;
 };	BF_AST_DECL(BfYieldStatement, BfStatement);
 
+// The brace body of an 'asm' statement as it comes from the parser, with newlines and ';' as BfToken_AsmNewline tokens.
+//  BfReducer converts this into the mInstructions of a BfInlineAsmStatement, so it doesn't occur in a reduced AST
+class BfInlineAsmBlock : public BfBlock
+{
+public:
+	BF_AST_TYPE(BfInlineAsmBlock, BfBlock);
+};	BF_AST_DECL(BfInlineAsmBlock, BfBlock);
+
+enum BfInlineAsmBindingKind : uint8
+{
+	BfInlineAsmBindingKind_None, // Incomplete or invalid, the reducer has already reported an error
+	BfInlineAsmBindingKind_In,
+	BfInlineAsmBindingKind_Out,
+	BfInlineAsmBindingKind_InOut,
+	BfInlineAsmBindingKind_Clobbers
+};
+
+// '(in|out|inout) name [= expression]' or 'clobbers(name, name)'
+class BfInlineAsmBinding : public BfAstNode
+{
+public:
+	BF_AST_TYPE(BfInlineAsmBinding, BfAstNode);
+
+	BfAstNode* mKindNode;
+	BfIdentifierNode* mNameNode;
+	BfTokenNode* mEqualsToken;
+	BfExpression* mExpression;
+
+	// Only for 'clobbers'
+	BfTokenNode* mOpenParen;
+	BfSizedArray<ASTREF(BfIdentifierNode*)> mRegisters;
+	BfSizedArray<ASTREF(BfTokenNode*)> mCommas;
+	BfTokenNode* mCloseParen;
+
+public:
+	BfInlineAsmBindingKind GetKind();
+};	BF_AST_DECL(BfInlineAsmBinding, BfAstNode);
+
+// One additive term inside the brackets of a memory operand: '[+|-] expression [* scale]'
+class BfInlineAsmMemTerm : public BfAstNode
+{
+public:
+	BF_AST_TYPE(BfInlineAsmMemTerm, BfAstNode);
+
+	BfTokenNode* mSignToken;
+	BfExpression* mExpression;
+	BfTokenNode* mMulToken;
+	BfLiteralExpression* mScale;
+};	BF_AST_DECL(BfInlineAsmMemTerm, BfAstNode);
+
+// '[size ptr] [segment:] ([terms] | expression)'
+class BfInlineAsmOperand : public BfAstNode
+{
+public:
+	BF_AST_TYPE(BfInlineAsmOperand, BfAstNode);
+
+	BfIdentifierNode* mSizeNode;
+	BfIdentifierNode* mPtrNode;
+	BfIdentifierNode* mSegmentNode;
+	BfTokenNode* mSegColonToken;
+	BfTokenNode* mOpenBracket;
+	BfSizedArray<ASTREF(BfInlineAsmMemTerm*)> mTerms;
+	BfTokenNode* mCloseBracket;
+	BfExpression* mExpression; // Only when there are no brackets
+};	BF_AST_DECL(BfInlineAsmOperand, BfAstNode);
+
+// '[label:] {prefix} mnemonic [operand {, operand}]'
+class BfInlineAsmInstruction : public BfAstNode
+{
+public:
+	BF_AST_TYPE(BfInlineAsmInstruction, BfAstNode);
+
+	BfIdentifierNode* mLabel;
+	BfTokenNode* mColonToken;
+	BfSizedArray<ASTREF(BfAstNode*)> mPrefixes;
+	BfAstNode* mMnemonic; // Not always an identifier, since mnemonics such as 'in' and 'not' are Beef tokens
+	BfSizedArray<ASTREF(BfInlineAsmOperand*)> mOperands;
+	BfSizedArray<ASTREF(BfTokenNode*)> mCommas;
+};	BF_AST_DECL(BfInlineAsmInstruction, BfAstNode);
+
 class BfInlineAsmStatement : public BfCompoundStatement
 {
 public:
 	BF_AST_TYPE(BfInlineAsmStatement, BfCompoundStatement);
 
+	BfTokenNode* mAsmToken;
+	BfTokenNode* mOpenParen;
+	BfSizedArray<ASTREF(BfInlineAsmBinding*)> mBindings;
+	BfSizedArray<ASTREF(BfTokenNode*)> mCommas;
+	BfTokenNode* mCloseParen;
 	BfTokenNode* mOpenBrace;
+	BfSizedArray<ASTREF(BfInlineAsmInstruction*)> mInstructions;
+	BfSizedArray<ASTREF(BfTokenNode*)> mSemicolons; // Instruction separators, in source order. Newline separators are kept as trivia
 	BfTokenNode* mCloseBrace;
-
-	Array<BfInlineAsmInstruction*> mInstructions;
-	//TODO: Make a block here
 };	BF_AST_DECL(BfInlineAsmStatement, BfCompoundStatement);
-
-class BfInlineAsmInstruction : public BfAstNode
-{
-public:
-	class AsmArg
-	{
-	public:
-		enum EArgType
-		{
-			ARGTYPE_Immediate,		// immediate integer; uses mInt only
-			ARGTYPE_FloatReg,		// float point st register; mInt is st reg index
-			ARGTYPE_IntReg,			// general integer register; mReg is register name
-			ARGTYPE_Memory,			// memory access; arg mem flags indicate additive permutation, [baseReg + adjReg*scalar + immDisplacement]
-		};
-		enum EArgMemFlags
-		{
-			ARGMEMF_ImmediateDisp	= (1 << 0),		// uses immediate displacement constant
-			ARGMEMF_BaseReg			= (1 << 1),		// uses unscaled base register
-			ARGMEMF_AdjReg			= (1 << 2),		// uses scaled adjustment register and scalar value
-		};
-
-		EArgType mType;
-		unsigned long mMemFlags;
-		String mSegPrefix; // if non-empty, cs|ds|es|fs|gs|ss
-		String mSizePrefix; // if non-empty, size prefix for memory accesses (e.g. byte|word|dword), syntactically followed by "ptr" although that's omitted here
-		int mInt; // memory displacement, immediate integer, fp st register index, etc.
-		String mReg; // general register, or unscaled base register for memory accesses
-		String mAdjReg; // scaled adjustment register for memory accesses
-		int mAdjRegScalar; // adjustment scalar (e.g. 2, 4, or 8).
-		String mMemberSuffix; // if non-empty, struct member suffix following memory access, e.g. [ebx].mFoo
-
-		AsmArg();
-
-		String ToString();
-	};
-
-	class AsmInst
-	{
-	public:
-		String mLabel;
-		Array<String> mOpPrefixes;
-		String mOpCode;
-		Array<AsmArg> mArgs;
-		int mDebugLine;
-
-		AsmInst();
-
-		String ToString();
-	};
-
-public:
-	BF_AST_TYPE(BfInlineAsmInstruction, BfAstNode);
-
-	AsmInst mAsmInst;
-};	BF_AST_DECL(BfInlineAsmInstruction, BfAstNode);
 
 const char* BfTokenToString(BfToken token);
 bool BfTokenIsKeyword(BfToken token);

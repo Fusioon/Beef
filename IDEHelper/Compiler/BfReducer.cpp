@@ -3,6 +3,8 @@
 #include "BfParser.h"
 #include "BfSystem.h"
 #include "BfUtil.h"
+#include "BfInlineAsm.h"
+#include "BfIRBuilder.h"
 #include "BeefySysLib/util/BeefPerf.h"
 #include "BeefySysLib/util/StackHelper.h"
 
@@ -11399,500 +11401,677 @@ void BfReducer::HandleRoot(BfRootNode* rootNode)
 		mSource->mParsingFailed = true;
 }
 
-static String NodeToString(BfAstNode* node)
+static bool IsToken(BfAstNode* node, BfToken token)
 {
-	return String(&node->GetSourceData()->mSrc[node->GetSrcStart()], node->GetSrcLength());
+	auto tokenNode = BfNodeDynCast<BfTokenNode>(node);
+	return (tokenNode != NULL) && (tokenNode->mToken == token);
+}
+
+// Mnemonics can collide with Beef keywords, so this accepts anything that lexes as a single word
+static bool IsInlineAsmWord(BfAstNode* node)
+{
+	if (node == NULL)
+		return false;
+	if (node->IsExact<BfIdentifierNode>())
+		return true;
+	auto tokenNode = BfNodeDynCast<BfTokenNode>(node);
+	return (tokenNode != NULL) && (tokenNode->mToken != BfToken_Asm) && (BfTokenIsKeyword(tokenNode->mToken));
+}
+
+// Moves nodes that couldn't be used for anything into the error nodes
+void BfReducer::AddInlineAsmErrorNodes(int startIdx, int endIdx, bool reportUnexpected)
+{
+	for (int idx = startIdx; idx < endIdx; idx++)
+	{
+		auto node = mVisitorPos.Get(idx);
+		if (node == NULL)
+			break;
+		if ((reportUnexpected) && (idx == startIdx))
+		{
+			if (node->IsA<BfBlock>())
+				Fail("Unexpected block", node);
+			else
+				Fail(StrFormat("Unexpected '%s'", node->ToString().c_str()), node);
+		}
+		AddErrorNode(node);
+	}
+}
+
+// If the node at 'idx' opens a paren or bracket group then this returns the index of the matching closing token. For anything else,
+//  including groups that aren't closed before 'endIdx', this returns 'idx'
+int BfReducer::GetInlineAsmGroupEnd(int idx, int endIdx)
+{
+	auto openToken = BfNodeDynCast<BfTokenNode>(mVisitorPos.Get(idx));
+	if (openToken == NULL)
+		return idx;
+
+	BfToken closeKind = BfToken_None;
+	if (openToken->mToken == BfToken_LParen)
+		closeKind = BfToken_RParen;
+	else if (openToken->mToken == BfToken_LBracket)
+		closeKind = BfToken_RBracket;
+	else
+		return idx;
+
+	int depth = 0;
+	for (int checkIdx = idx; checkIdx < endIdx; checkIdx++)
+	{
+		if (auto checkToken = BfNodeDynCast<BfTokenNode>(mVisitorPos.Get(checkIdx)))
+		{
+			if (checkToken->mToken == openToken->mToken)
+				depth++;
+			else if (checkToken->mToken == closeKind)
+			{
+				if (--depth == 0)
+					return checkIdx;
+			}
+		}
+	}
+	return idx;
+}
+
+// Creates an expression from all the nodes in the range
+BfExpression* BfReducer::CreateInlineAsmExpression(int startIdx, int endIdx)
+{
+	SetAndRestoreValue<int> prevTotalSize(mVisitorPos.mTotalSize, BF_MIN(endIdx, mVisitorPos.mTotalSize));
+	SetAndRestoreValue<bool> prevStmtHasError(mStmtHasError, false);
+
+	mVisitorPos.mReadPos = startIdx;
+	auto startNode = mVisitorPos.GetCurrent();
+	auto expr = CreateExpression(startNode, CreateExprFlags_NoAssignment);
+	if (expr == NULL)
+	{
+		if (!mStmtHasError)
+			Fail("Expression expected", startNode);
+		AddInlineAsmErrorNodes(startIdx, endIdx, false);
+	}
+	else
+		AddInlineAsmErrorNodes(mVisitorPos.mReadPos + 1, endIdx, !mStmtHasError);
+
+	if (mStmtHasError)
+		prevStmtHasError.CancelRestore();
+	return expr;
+}
+
+BfInlineAsmBinding* BfReducer::CreateInlineAsmBinding(int startIdx, int headerEndIdx, int& outEndIdx)
+{
+	int endIdx = startIdx;
+	while (endIdx < headerEndIdx)
+	{
+		auto node = mVisitorPos.Get(endIdx);
+		if ((IsToken(node, BfToken_Comma)) || (IsToken(node, BfToken_RParen)))
+			break;
+		endIdx = GetInlineAsmGroupEnd(endIdx, headerEndIdx) + 1;
+	}
+	outEndIdx = endIdx;
+
+	auto kindNode = mVisitorPos.Get(startIdx);
+	if (!IsInlineAsmWord(kindNode))
+	{
+		Fail("Expected 'in', 'out', 'inout', or 'clobbers'", kindNode);
+		AddInlineAsmErrorNodes(startIdx, endIdx, false);
+		return NULL;
+	}
+
+	auto binding = mAlloc->Alloc<BfInlineAsmBinding>();
+	ReplaceNode(kindNode, binding);
+	MEMBER_SET(binding, mKindNode, kindNode);
+	int idx = startIdx + 1;
+
+	auto bindingKind = binding->GetKind();
+	if (bindingKind == BfInlineAsmBindingKind_None)
+	{
+		Fail("Expected 'in', 'out', 'inout', or 'clobbers'", kindNode);
+		AddInlineAsmErrorNodes(idx, endIdx, false);
+		return binding;
+	}
+
+	if (bindingKind == BfInlineAsmBindingKind_Clobbers)
+	{
+		auto openParen = BfNodeDynCast<BfTokenNode>((idx < endIdx) ? mVisitorPos.Get(idx) : NULL);
+		if ((openParen == NULL) || (openParen->mToken != BfToken_LParen))
+		{
+			FailAfter("Expected '('", binding);
+			AddInlineAsmErrorNodes(idx, endIdx, false);
+			return binding;
+		}
+		MEMBER_SET(binding, mOpenParen, openParen);
+
+		int closeIdx = GetInlineAsmGroupEnd(idx, endIdx);
+		if (closeIdx == idx)
+		{
+			// Unterminated, so the commas are most likely ours and not the header's
+			endIdx = headerEndIdx;
+			outEndIdx = endIdx;
+			closeIdx = endIdx;
+		}
+		idx++;
+
+		BfDeferredAstSizedArray<BfIdentifierNode*> registers(binding->mRegisters, mAlloc);
+		BfDeferredAstSizedArray<BfTokenNode*> commas(binding->mCommas, mAlloc);
+		bool wantsName = true;
+		for ( ; idx < closeIdx; idx++)
+		{
+			auto node = mVisitorPos.Get(idx);
+			if (wantsName)
+			{
+				if (!node->IsExact<BfIdentifierNode>())
+				{
+					Fail("Expected register name", node);
+					AddErrorNode(node);
+					continue;
+				}
+				MoveNode(node, binding);
+				registers.push_back((BfIdentifierNode*)node);
+				wantsName = false;
+			}
+			else
+			{
+				if (!IsToken(node, BfToken_Comma))
+				{
+					AddInlineAsmErrorNodes(idx, idx + 1, true);
+					continue;
+				}
+				MoveNode(node, binding);
+				commas.push_back((BfTokenNode*)node);
+				wantsName = true;
+			}
+		}
+
+		// An empty list is valid, that means that there's nothing to add to what can be inferred
+		if ((wantsName) && (!commas.empty()) && (!mStmtHasError))
+			FailAfter("Expected register name", binding);
+		if (closeIdx < endIdx)
+		{
+			auto closeParen = (BfTokenNode*)mVisitorPos.Get(closeIdx);
+			MEMBER_SET(binding, mCloseParen, closeParen);
+			AddInlineAsmErrorNodes(closeIdx + 1, endIdx, true);
+		}
+		else
+			FailAfter("Expected ')'", binding);
+		return binding;
+	}
+
+	auto nameNode = (idx < endIdx) ? mVisitorPos.Get(idx) : NULL;
+	if ((nameNode == NULL) || (!nameNode->IsExact<BfIdentifierNode>()))
+	{
+		FailAfter("Expected register or operand name", binding);
+		AddInlineAsmErrorNodes(idx, endIdx, false);
+		return binding;
+	}
+	MEMBER_SET(binding, mNameNode, (BfIdentifierNode*)nameNode);
+	idx++;
+
+	if ((idx < endIdx) && (IsToken(mVisitorPos.Get(idx), BfToken_AssignEquals)))
+	{
+		auto equalsToken = (BfTokenNode*)mVisitorPos.Get(idx);
+		MEMBER_SET(binding, mEqualsToken, equalsToken);
+		idx++;
+
+		if (idx >= endIdx)
+		{
+			FailAfter("Expression expected", binding);
+			return binding;
+		}
+
+		auto expr = CreateInlineAsmExpression(idx, endIdx);
+		if (expr != NULL)
+			MEMBER_SET(binding, mExpression, expr);
+		return binding;
+	}
+
+	AddInlineAsmErrorNodes(idx, endIdx, true);
+	return binding;
+}
+
+void BfReducer::CreateInlineAsmHeader(BfInlineAsmStatement* asmStmt, int startIdx, int endIdx)
+{
+	SetAndRestoreValue<int> prevTotalSize(mVisitorPos.mTotalSize, endIdx);
+
+	auto openParen = BfNodeDynCast<BfTokenNode>(mVisitorPos.Get(startIdx));
+	if ((openParen == NULL) || (openParen->mToken != BfToken_LParen))
+	{
+		Fail("Expected '(' or '{'", mVisitorPos.Get(startIdx));
+		AddInlineAsmErrorNodes(startIdx, endIdx, false);
+		return;
+	}
+	MEMBER_SET(asmStmt, mOpenParen, openParen);
+
+	BfDeferredAstSizedArray<BfInlineAsmBinding*> bindings(asmStmt->mBindings, mAlloc);
+	BfDeferredAstSizedArray<BfTokenNode*> commas(asmStmt->mCommas, mAlloc);
+
+	bool wantsBinding = false; // After a comma
+	int idx = startIdx + 1;
+	while (true)
+	{
+		auto node = mVisitorPos.Get(idx);
+		auto tokenNode = BfNodeDynCast<BfTokenNode>(node);
+		if ((node == NULL) || ((tokenNode != NULL) && (tokenNode->mToken == BfToken_RParen)))
+		{
+			if (wantsBinding)
+				FailAfter("Expected 'in', 'out', 'inout', or 'clobbers'", commas.back());
+			if (tokenNode != NULL)
+			{
+				MEMBER_SET(asmStmt, mCloseParen, tokenNode);
+				AddInlineAsmErrorNodes(idx + 1, endIdx, true);
+			}
+			else if (!mStmtHasError)
+				FailAfter("Expected ')'", asmStmt);
+			break;
+		}
+
+		if ((tokenNode != NULL) && (tokenNode->mToken == BfToken_Comma))
+		{
+			Fail("Expected 'in', 'out', 'inout', or 'clobbers'", tokenNode);
+		}
+		else
+		{
+			auto binding = CreateInlineAsmBinding(idx, endIdx, idx);
+			if (binding != NULL)
+			{
+				MoveNode(binding, asmStmt);
+				bindings.push_back(binding);
+			}
+			tokenNode = BfNodeDynCast<BfTokenNode>(mVisitorPos.Get(idx));
+		}
+
+		wantsBinding = (tokenNode != NULL) && (tokenNode->mToken == BfToken_Comma);
+		if (wantsBinding)
+		{
+			MoveNode(tokenNode, asmStmt);
+			commas.push_back(tokenNode);
+			idx++;
+		}
+	}
+}
+
+// Splits the contents of a memory operand's brackets on the top-level '+' and '-' tokens
+void BfReducer::CreateInlineAsmMemTerms(BfInlineAsmOperand* operand, int startIdx, int endIdx)
+{
+	auto _IsSign = [&](int idx)
+		{
+			auto node = mVisitorPos.Get(idx);
+			return (IsToken(node, BfToken_Plus)) || (IsToken(node, BfToken_Minus));
+		};
+
+	// Whether a sign after this node is a unary operator that belongs to the term
+	auto _WantsValueAfter = [&](int idx)
+		{
+			auto tokenNode = BfNodeDynCast<BfTokenNode>(mVisitorPos.Get(idx));
+			return (tokenNode != NULL) &&
+				((tokenNode->mToken == BfToken_Tilde) || (BfTokenToBinaryOp(tokenNode->mToken) != BfBinaryOp_None));
+		};
+
+	BfDeferredAstSizedArray<BfInlineAsmMemTerm*> terms(operand->mTerms, mAlloc);
+	int idx = startIdx;
+	while (idx < endIdx)
+	{
+		auto term = mAlloc->Alloc<BfInlineAsmMemTerm>();
+		ReplaceNode(mVisitorPos.Get(idx), term);
+		terms.push_back(term);
+
+		if (_IsSign(idx))
+		{
+			auto signToken = (BfTokenNode*)mVisitorPos.Get(idx);
+			MEMBER_SET(term, mSignToken, signToken);
+			idx++;
+		}
+
+		int termEnd = idx;
+		while (termEnd < endIdx)
+		{
+			if ((termEnd > idx) && (_IsSign(termEnd)) && (!_WantsValueAfter(termEnd - 1)))
+				break;
+			termEnd = GetInlineAsmGroupEnd(termEnd, endIdx) + 1;
+		}
+
+		int termLen = termEnd - idx;
+		if (termLen == 0)
+		{
+			FailAfter("Expression expected", term);
+			MoveNode(term, operand);
+			break;
+		}
+
+		auto node = mVisitorPos.Get(idx);
+		bool isScaled = false;
+		if ((termLen >= 2) && (termLen <= 3) && (node->IsExact<BfIdentifierNode>()) && (IsToken(mVisitorPos.Get(idx + 1), BfToken_Star)))
+		{
+			BfLiteralExpression* scaleLiteral = NULL;
+			if (termLen == 3)
+				scaleLiteral = BfNodeDynCast<BfLiteralExpression>(mVisitorPos.Get(idx + 2));
+
+			// Anything else that is being multiplied, such as a constant by another constant, is a normal expression
+			if ((termLen == 2) || ((scaleLiteral != NULL) && (BfIRConstHolder::IsInt(scaleLiteral->mValue.mTypeCode))))
+			{
+				isScaled = true;
+				auto mulToken = (BfTokenNode*)mVisitorPos.Get(idx + 1);
+				MEMBER_SET(term, mExpression, (BfIdentifierNode*)node);
+				MEMBER_SET(term, mMulToken, mulToken);
+				if (scaleLiteral != NULL)
+				{
+					MEMBER_SET(term, mScale, scaleLiteral);
+				}
+				else
+					FailAfter("Expected scale", term);
+			}
+		}
+
+		if (!isScaled)
+		{
+			auto expr = CreateInlineAsmExpression(idx, termEnd);
+			if (expr != NULL)
+				MEMBER_SET(term, mExpression, expr);
+		}
+
+		MoveNode(term, operand);
+		idx = termEnd;
+	}
+}
+
+BfInlineAsmOperand* BfReducer::CreateInlineAsmOperand(int startIdx, int endIdx)
+{
+	auto _Get = [&](int idx) -> BfAstNode*
+		{
+			return (idx < endIdx) ? mVisitorPos.Get(idx) : NULL;
+		};
+
+	auto _IsWord = [&](int idx, bool(*checkFunc)(const StringView&))
+		{
+			auto node = _Get(idx);
+			return (node != NULL) && (node->IsExact<BfIdentifierNode>()) && (checkFunc(node->ToStringView()));
+		};
+
+	auto _IsSegment = [&](int idx)
+		{
+			return (_IsWord(idx, BfAsmIsSegmentName)) && (IsToken(_Get(idx + 1), BfToken_Colon));
+		};
+
+	auto operand = mAlloc->Alloc<BfInlineAsmOperand>();
+	ReplaceNode(mVisitorPos.Get(startIdx), operand);
+	int idx = startIdx;
+
+	if (_IsWord(idx, BfAsmIsSizeName))
+	{
+		// These names are contextual - without the 'ptr' they can refer to something in the Beef code
+		if (_IsWord(idx + 1, BfAsmIsPtrName))
+		{
+			MEMBER_SET(operand, mSizeNode, (BfIdentifierNode*)_Get(idx));
+			MEMBER_SET(operand, mPtrNode, (BfIdentifierNode*)_Get(idx + 1));
+			idx += 2;
+		}
+		else if ((IsToken(_Get(idx + 1), BfToken_LBracket)) || (_IsSegment(idx + 1)))
+		{
+			FailAfter("Expected 'ptr'", _Get(idx));
+			MEMBER_SET(operand, mSizeNode, (BfIdentifierNode*)_Get(idx));
+			idx++;
+		}
+	}
+
+	if (_IsSegment(idx))
+	{
+		MEMBER_SET(operand, mSegmentNode, (BfIdentifierNode*)_Get(idx));
+		MEMBER_SET(operand, mSegColonToken, (BfTokenNode*)_Get(idx + 1));
+		idx += 2;
+	}
+
+	if (idx >= endIdx)
+	{
+		FailAfter("Expected memory operand", operand);
+		return operand;
+	}
+
+	if (IsToken(_Get(idx), BfToken_LBracket))
+	{
+		auto openBracket = (BfTokenNode*)_Get(idx);
+		MEMBER_SET(operand, mOpenBracket, openBracket);
+
+		int closeIdx = GetInlineAsmGroupEnd(idx, endIdx);
+		bool isClosed = closeIdx != idx;
+		if (!isClosed)
+			closeIdx = endIdx;
+
+		if (idx + 1 == closeIdx)
+			FailAfter("Expression expected", openBracket);
+		CreateInlineAsmMemTerms(operand, idx + 1, closeIdx);
+
+		if (isClosed)
+		{
+			auto closeBracket = (BfTokenNode*)_Get(closeIdx);
+			MEMBER_SET(operand, mCloseBracket, closeBracket);
+			AddInlineAsmErrorNodes(closeIdx + 1, endIdx, true);
+		}
+		else
+			FailAfter("Expected ']'", operand);
+		return operand;
+	}
+
+	auto expr = CreateInlineAsmExpression(idx, endIdx);
+	if (expr != NULL)
+		MEMBER_SET(operand, mExpression, expr);
+	return operand;
+}
+
+// Creates an instruction from a line. This doesn't use the whole range if there are multiple labels, in which case 'outEndIdx' is the
+//  start of the next label
+BfInlineAsmInstruction* BfReducer::CreateInlineAsmInstruction(int startIdx, int endIdx, int& outEndIdx)
+{
+	outEndIdx = endIdx;
+
+	auto asmInst = mAlloc->Alloc<BfInlineAsmInstruction>();
+	ReplaceNode(mVisitorPos.Get(startIdx), asmInst);
+	int idx = startIdx;
+
+	auto _IsLabel = [&](int checkIdx)
+		{
+			return (checkIdx + 1 < endIdx) && (mVisitorPos.Get(checkIdx)->IsExact<BfIdentifierNode>()) &&
+				(IsToken(mVisitorPos.Get(checkIdx + 1), BfToken_Colon));
+		};
+
+	if (_IsLabel(idx))
+	{
+		MEMBER_SET(asmInst, mLabel, (BfIdentifierNode*)mVisitorPos.Get(idx));
+		MEMBER_SET(asmInst, mColonToken, (BfTokenNode*)mVisitorPos.Get(idx + 1));
+		idx += 2;
+
+		if ((idx == endIdx) || (_IsLabel(idx)))
+		{
+			outEndIdx = idx;
+			return asmInst;
+		}
+	}
+
+	{
+		BfDeferredAstSizedArray<BfAstNode*> prefixes(asmInst->mPrefixes, mAlloc);
+		while ((idx < endIdx) && (IsInlineAsmWord(mVisitorPos.Get(idx))) && (BfAsmIsPrefixName(mVisitorPos.Get(idx)->ToStringView())))
+		{
+			auto prefix = mVisitorPos.Get(idx);
+			MoveNode(prefix, asmInst);
+			prefixes.push_back(prefix);
+			idx++;
+		}
+	}
+
+	if (idx == endIdx)
+	{
+		FailAfter("Expected instruction mnemonic", asmInst);
+		return asmInst;
+	}
+
+	auto mnemonicNode = mVisitorPos.Get(idx);
+	if ((IsToken(mnemonicNode, BfToken_Dot)) && (idx + 1 < endIdx) && (IsInlineAsmWord(mVisitorPos.Get(idx + 1))) &&
+		(mVisitorPos.Get(idx + 1)->mSrcStart == mnemonicNode->mSrcEnd))
+	{
+		// Directives such as '.byte' lex as two nodes
+		auto directiveNode = mAlloc->Alloc<BfIdentifierNode>();
+		ReplaceNode(mnemonicNode, directiveNode);
+		directiveNode->SetTriviaStart(mnemonicNode->GetTriviaStart());
+		directiveNode->SetSrcEnd(mVisitorPos.Get(idx + 1)->GetSrcEnd());
+		mnemonicNode = directiveNode;
+		idx++;
+	}
+	else if (!IsInlineAsmWord(mnemonicNode))
+	{
+		if (IsToken(mnemonicNode, BfToken_Asm))
+			Fail("Inline assembly blocks cannot be nested", mnemonicNode);
+		else
+			Fail("Expected instruction mnemonic", mnemonicNode);
+		AddInlineAsmErrorNodes(idx, endIdx, false);
+		return asmInst;
+	}
+	MEMBER_SET(asmInst, mMnemonic, mnemonicNode);
+	idx++;
+
+	BfDeferredAstSizedArray<BfInlineAsmOperand*> operands(asmInst->mOperands, mAlloc);
+	BfDeferredAstSizedArray<BfTokenNode*> commas(asmInst->mCommas, mAlloc);
+	while (idx < endIdx)
+	{
+		int operandEnd = idx;
+		while ((operandEnd < endIdx) && (!IsToken(mVisitorPos.Get(operandEnd), BfToken_Comma)))
+			operandEnd = GetInlineAsmGroupEnd(operandEnd, endIdx) + 1;
+
+		if (operandEnd > idx)
+		{
+			auto operand = CreateInlineAsmOperand(idx, operandEnd);
+			MoveNode(operand, asmInst);
+			operands.push_back(operand);
+		}
+		else
+			FailAfter("Expected operand", asmInst);
+
+		if (operandEnd == endIdx)
+			break;
+
+		auto commaToken = (BfTokenNode*)mVisitorPos.Get(operandEnd);
+		MoveNode(commaToken, asmInst);
+		commas.push_back(commaToken);
+		idx = operandEnd + 1;
+		if (idx == endIdx)
+			FailAfter("Expected operand", commaToken);
+	}
+
+	return asmInst;
+}
+
+void BfReducer::CreateInlineAsmBody(BfInlineAsmStatement* asmStmt, BfInlineAsmBlock* asmBlock)
+{
+	SetAndRestoreValue<BfVisitorPos> prevVisitorPos(mVisitorPos, BfVisitorPos(asmBlock));
+
+	BfDeferredAstSizedArray<BfInlineAsmInstruction*> instructions(asmStmt->mInstructions, mAlloc);
+	BfDeferredAstSizedArray<BfTokenNode*> semicolons(asmStmt->mSemicolons, mAlloc);
+
+	int nodeCount = asmBlock->GetSize();
+	int idx = 0;
+	while (idx < nodeCount)
+	{
+		auto node = mVisitorPos.Get(idx);
+		if (IsToken(node, BfToken_AsmNewline))
+		{
+			// The newline tokens don't end up in the AST, the parser already made them part of the trivia of the following node
+			if (node->Equals(";"))
+			{
+				((BfTokenNode*)node)->SetToken(BfToken_Semicolon);
+				MoveNode(node, asmStmt);
+				semicolons.push_back((BfTokenNode*)node);
+			}
+			idx++;
+			continue;
+		}
+
+		int endIdx = idx + 1;
+		while ((endIdx < nodeCount) && (!IsToken(mVisitorPos.Get(endIdx), BfToken_AsmNewline)))
+			endIdx++;
+
+		// Don't let anything look past the end of the line
+		mVisitorPos.mTotalSize = endIdx;
+		while (idx < endIdx)
+		{
+			mVisitorPos.mReadPos = idx;
+			auto asmInst = CreateInlineAsmInstruction(idx, endIdx, idx);
+			MoveNode(asmInst, asmStmt);
+			instructions.push_back(asmInst);
+		}
+		mVisitorPos.mTotalSize = nodeCount;
+	}
 }
 
 BfInlineAsmStatement* BfReducer::CreateInlineAsmStatement(BfAstNode* asmNode)
 {
 	auto asmToken = BfNodeDynCast<BfTokenNode>(asmNode);
-	auto nextNode = mVisitorPos.GetNext();
-	auto blockNode = BfNodeDynCast<BfInlineAsmStatement>(nextNode);
-	if (blockNode == NULL)
-		return (BfInlineAsmStatement*)Fail("Expected inline assembly block", asmNode);
+	auto asmStmt = mAlloc->Alloc<BfInlineAsmStatement>();
+	ReplaceNode(asmToken, asmStmt);
+	MEMBER_SET(asmStmt, mAsmToken, asmToken);
 
-	ReplaceNode(asmToken, blockNode);
-
-	BfInlineAsmStatement* asmStatement = (BfInlineAsmStatement*)blockNode;
-
+	// The parser decides which block is our body, and whatever is before that is the header
+	int headerStart = mVisitorPos.mReadPos + 1;
+	int headerEnd = headerStart;
+	BfInlineAsmBlock* asmBlock = NULL;
+	for (int checkIdx = headerStart; true; checkIdx++)
 	{
-		auto processInstrNodes = [&](const Array<BfAstNode*>& nodes) -> BfInlineAsmInstruction*
-			{
-				int nodeCount = (int)nodes.size();
-				int curNodeIdx = 0;
-
-				auto instNode = mAlloc->Alloc<BfInlineAsmInstruction>();
-				//instNode->mSource = asmStatement->mSource;
-				int srcStart = nodes.front()->GetSrcStart();
-				int srcEnd = nodes.back()->GetSrcEnd();
-				instNode->Init(srcStart, srcStart, srcEnd);
-
-				auto replaceWithLower = [](String& s)
-					{
-						std::transform(s.begin(), s.end(), s.begin(), ::tolower);
-					};
-
-				auto readIdent = [&](String& outStr, bool forceLowerCase, const StringImpl& errorExpectation, bool peekOnly) -> bool
-					{
-						if (curNodeIdx >= nodeCount)
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Expected %s", errorExpectation.c_str()), instNode);
-							return false;
-						}
-						BfAstNode* curNode = nodes[curNodeIdx];
-						if (!peekOnly)
-							++curNodeIdx;
-						if (!BfNodeDynCast<BfIdentifierNode>(curNode))
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Found \"%s\", expected %s", NodeToString(curNode).c_str(), errorExpectation.c_str()), instNode);
-							return false;
-						}
-
-						outStr = NodeToString(curNode);
-						if (forceLowerCase)
-							replaceWithLower(outStr);
-						return true;
-					};
-				auto readToken = [&](BfToken tokenType, const StringImpl& errorExpectation, bool peekOnly) -> bool
-					{
-						if (curNodeIdx >= nodeCount)
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Expected %s", errorExpectation.c_str()), instNode);
-							return false;
-						}
-						BfAstNode* curNode = nodes[curNodeIdx];
-						if (!peekOnly)
-							++curNodeIdx;
-						auto tokenNode = BfNodeDynCast<BfTokenNode>(curNode);
-						if (!tokenNode || tokenNode->GetToken() != tokenType)
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Found \"%s\", expected %s", NodeToString(curNode).c_str(), errorExpectation.c_str()), instNode);
-							return false;
-						}
-
-						return true;
-					};
-				auto readInteger = [&](int& outInt, const StringImpl& errorExpectation, bool peekOnly, int& outAdvanceTokenCount) -> bool
-					{
-						int origCurNodeIdx = curNodeIdx;
-						outAdvanceTokenCount = 0;
-
-						bool negate = false;
-						if (readToken(BfToken_Minus, "", true))
-						{
-							++curNodeIdx;
-							++outAdvanceTokenCount;
-							negate = true;
-						}
-
-						if (curNodeIdx >= nodeCount)
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Expected %s", errorExpectation.c_str()), instNode);
-							else
-								curNodeIdx = origCurNodeIdx;
-
-							return false;
-						}
-
-						BfAstNode* curNode = nodes[curNodeIdx];
-						++curNodeIdx;
-						++outAdvanceTokenCount;
-						auto litNode = BfNodeDynCast<BfLiteralExpression>(curNode);
-						if (!litNode || litNode->mValue.mTypeCode != BfTypeCode_Int32)
-						{
-							if (!peekOnly)
-								Fail(StrFormat("Found \"%s\", expected %s", NodeToString(curNode).c_str(), errorExpectation.c_str()), instNode);
-							else
-								curNodeIdx = origCurNodeIdx;
-
-							return false;
-						}
-
-						outInt = litNode->mValue.mInt32;
-						if (negate)
-							outInt = -outInt;
-						if (peekOnly)
-							curNodeIdx = origCurNodeIdx;
-
-						return true;
-					};
-
-				auto readArgMemPrimaryExpr = [&](BfInlineAsmInstruction::AsmArg& outArg) -> bool
-					{
-						String primaryIdent;
-						int primaryInt;
-						int advanceTokenCount = 0;
-
-						if (readIdent(primaryIdent, false, "", true))
-						{
-							outArg.mMemFlags = BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg;
-							outArg.mReg = primaryIdent;
-							++curNodeIdx;
-							return true;
-						}
-						else if (readInteger(primaryInt, "", true, advanceTokenCount))
-						{
-							outArg.mMemFlags = BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp;
-							outArg.mInt = primaryInt;
-							curNodeIdx += advanceTokenCount;
-							return true;
-						}
-						else
-						{
-							Fail(StrFormat("Found \"%s\", expected integer or identifier", NodeToString(nodes[curNodeIdx]).c_str()), instNode);
-							return false;
-						}
-					};
-				std::function<bool(BfInlineAsmInstruction::AsmArg&)> readArgMemMulExpr = [&](BfInlineAsmInstruction::AsmArg& outArg) -> bool
-					{
-						BfInlineAsmInstruction::AsmArg exprArgLeft, exprArgRight;
-
-						if (!readArgMemPrimaryExpr(exprArgLeft))
-							return false;
-
-						if (!readToken(BfToken_Star, "", true))
-						{
-							outArg = exprArgLeft;
-							return true;
-						}
-
-						++curNodeIdx;
-						if (!readArgMemMulExpr(exprArgRight))
-							return false;
-
-						bool leftIdent = (exprArgLeft.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg) != 0;
-						bool rightIdent = (exprArgRight.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg) != 0;
-						if (leftIdent && rightIdent)
-						{
-							Fail("Memory expressions can only scale by an integer", instNode);
-							return false;
-						}
-						else if (leftIdent || rightIdent)
-						{
-							if (leftIdent)
-							{
-								outArg = exprArgLeft;
-								outArg.mAdjRegScalar = exprArgRight.mInt;
-							}
-							else
-							{
-								outArg = exprArgRight;
-								outArg.mAdjRegScalar = exprArgLeft.mInt;
-							}
-
-							outArg.mMemFlags &= ~BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg;
-							outArg.mMemFlags |= BfInlineAsmInstruction::AsmArg::ARGMEMF_AdjReg;
-							outArg.mAdjReg = outArg.mReg;
-							outArg.mReg.clear();
-						}
-						else
-						{
-							outArg = exprArgLeft;
-							outArg.mInt = exprArgLeft.mInt * exprArgRight.mInt;
-						}
-
-						return true;
-					};
-				std::function<bool(BfInlineAsmInstruction::AsmArg&, bool)> readArgMemAddExpr = [&](BfInlineAsmInstruction::AsmArg& outArg, bool subtractLeft) -> bool // can't use 'auto' here since it's recursive
-					{
-						BfInlineAsmInstruction::AsmArg exprArgLeft, exprArgRight;
-
-						if (!readArgMemMulExpr(exprArgLeft))
-							return false;
-
-						if (subtractLeft)
-						{
-							if (exprArgLeft.mMemFlags != BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp)
-							{
-								Fail("Memory expressions can only subtract by an integer", instNode);
-								return false;
-							}
-
-							exprArgLeft.mInt = -exprArgLeft.mInt;
-						}
-
-						bool subtract = false;
-						if (!readToken(BfToken_Plus, "", true))
-						{
-							if (!readToken(BfToken_Minus, "", true))
-							{
-								outArg = exprArgLeft;
-								return true;
-							}
-							else
-								subtract = true;
-						}
-
-						++curNodeIdx;
-						if (!readArgMemAddExpr(exprArgRight, subtract))
-							return false;
-
-						bool leftScaling = (exprArgLeft.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_AdjReg) != 0;
-						bool rightScaling = (exprArgRight.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_AdjReg) != 0;
-						if (leftScaling && rightScaling)
-						{
-							Fail("Memory expressions can only have one scaling register and one non-scaling register", instNode);
-							return false;
-						}
-						BfInlineAsmInstruction::AsmArg* scaledArg = leftScaling ? &exprArgLeft : (rightScaling ? &exprArgRight : nullptr);
-
-						if (scaledArg)
-						{
-							BfInlineAsmInstruction::AsmArg* otherArg = leftScaling ? &exprArgRight : &exprArgLeft;
-
-							outArg = *scaledArg;
-							outArg.mMemFlags |= otherArg->mMemFlags;
-							if (otherArg->mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg)
-							{
-								if (scaledArg->mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg)
-								{
-									Fail("Memory expressions can involve at most two registers", instNode);
-									return false;
-								}
-								outArg.mReg = otherArg->mReg;
-							}
-							if (otherArg->mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp)
-							{
-								outArg.mInt += otherArg->mInt;
-							}
-						}
-						else
-						{
-							outArg.mInt = 0;
-							if (exprArgLeft.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp)
-							{
-								outArg.mMemFlags |= BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp;
-								outArg.mInt += exprArgLeft.mInt;
-							}
-							if (exprArgRight.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp)
-							{
-								outArg.mMemFlags |= BfInlineAsmInstruction::AsmArg::ARGMEMF_ImmediateDisp;
-								outArg.mInt += exprArgRight.mInt;
-							}
-
-							bool leftIdent = (exprArgLeft.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg) != 0;
-							bool rightIdent = (exprArgRight.mMemFlags & BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg) != 0;
-
-							if (leftIdent && rightIdent)
-							{
-								outArg.mMemFlags |= (BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg | BfInlineAsmInstruction::AsmArg::ARGMEMF_AdjReg);
-								outArg.mReg = exprArgLeft.mReg;
-								outArg.mAdjReg = exprArgRight.mReg;
-								outArg.mAdjRegScalar = 1;
-							}
-							else if (leftIdent)
-							{
-								outArg.mMemFlags |= BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg;
-								outArg.mReg = exprArgLeft.mReg;
-							}
-							else if (rightIdent)
-							{
-								outArg.mMemFlags |= BfInlineAsmInstruction::AsmArg::ARGMEMF_BaseReg;
-								outArg.mReg = exprArgRight.mReg;
-							}
-						}
-
-						return true;
-					};
-
-				auto parseArg = [&](BfInlineAsmInstruction::AsmArg& outArg) -> bool
-					{
-						bool keepGoing = true;
-						while (keepGoing)
-						{
-							keepGoing = false;
-
-							int peekInt;
-							String peekStr;
-							int advanceTokenCount;
-							if (readInteger(peekInt, "", true, advanceTokenCount))
-							{
-								outArg.mType = BfInlineAsmInstruction::AsmArg::ARGTYPE_Immediate;
-								outArg.mInt = peekInt;
-								curNodeIdx += advanceTokenCount;
-							}
-							else if (readIdent(peekStr, false, "", true))
-							{
-								++curNodeIdx;
-								String s(peekStr);
-								replaceWithLower(s);
-
-								String tempIdent;
-
-								if ((s == "cs" || s == "ds" || s == "es" || s == "fs" || s == "gs" || s == "ss") && readToken(BfToken_Colon, "", true))
-								{
-									++curNodeIdx;
-									outArg.mSegPrefix = s;
-									keepGoing = true;
-								}
-								else if (s == "st" && readToken(BfToken_LParen, "", true))
-								{
-									++curNodeIdx;
-									outArg.mType = BfInlineAsmInstruction::AsmArg::ARGTYPE_FloatReg;
-									if (!readInteger(peekInt, "integer floating-point register number", false, advanceTokenCount))
-										return false;
-									outArg.mInt = peekInt;
-									if (!readToken(BfToken_RParen, "')'", false))
-										return false;
-								}
-								else if ((s == "byte" || s == "word" || s == "dword" || s == "qword" || s == "xword" || s == "xmmword" || s == "opaque") && readIdent(tempIdent, true, "", true))
-								{
-									if (tempIdent != "ptr")
-									{
-										Fail(StrFormat("Found \"%s\", expected \"ptr\"", NodeToString(nodes[curNodeIdx]).c_str()), instNode);
-										return false;
-									}
-									++curNodeIdx;
-									outArg.mSizePrefix = s;
-									keepGoing = true;
-								}
-								else
-								{
-									outArg.mType = BfInlineAsmInstruction::AsmArg::ARGTYPE_IntReg;
-									outArg.mReg = peekStr;
-								}
-							}
-							else if (readToken(BfToken_LBracket, "", true))
-							{
-								++curNodeIdx;
-
-								BfInlineAsmInstruction::AsmArg exprArgLeft;
-								if (!readArgMemAddExpr(exprArgLeft, false))
-									return false;
-								if (!readToken(BfToken_RBracket, "']'", false))
-									return false;
-								if (readToken(BfToken_Dot, "", true))
-								{
-									++curNodeIdx;
-									if (!readIdent(outArg.mMemberSuffix, false, "struct member suffix identifier", false))
-										return false;
-								}
-
-								outArg.mType = BfInlineAsmInstruction::AsmArg::ARGTYPE_Memory;
-								outArg.mMemFlags = exprArgLeft.mMemFlags;
-								//outArg.mSegPrefix = already_set_leave_me_alone;
-								//outArg.mSizePrefix = already_set_leave_me_alone;
-								outArg.mInt = exprArgLeft.mInt;
-								outArg.mReg = exprArgLeft.mReg;
-								outArg.mAdjReg = exprArgLeft.mAdjReg;
-								outArg.mAdjRegScalar = exprArgLeft.mAdjRegScalar;
-								//outArg.mMemberSuffix = already_set_leave_me_alone;
-
-								return true;
-							}
-							else
-								return false;
-						}
-
-						return true;
-					};
-
-				BfInlineAsmInstruction::AsmInst& outInst = instNode->mAsmInst;
-
-				// instruction / instruction prefix / label
-				String opStr;
-				if (!readIdent(opStr, false, "instruction, instruction prefix, or label", false))
-					return nullptr;
-
-				if (readToken(BfToken_Colon, "", true))
-				{
-					++curNodeIdx;
-					outInst.mLabel = opStr;
-					if (curNodeIdx >= nodeCount)
-						return instNode;
-
-					if (!readIdent(opStr, false, "instruction or instruction prefix", false))
-						return nullptr;
-				}
-
-				replaceWithLower(opStr);
-
-				// check for instruction prefix(s)
-				while (opStr == "lock" || opStr == "rep" || opStr == "repe" || opStr == "repne" || opStr == "repz" || opStr == "repnz")
-				{
-					if (curNodeIdx >= nodeCount) // in case prefix is listed like a separate instruction
-						break;
-					outInst.mOpPrefixes.push_back(opStr);
-
-					if (!readIdent(opStr, true, "instruction or instruction prefix", false))
-						return nullptr;
-				}
-
-				outInst.mOpCode = opStr;
-
-				BfInlineAsmInstruction::AsmArg asmArg;
-				while (parseArg(asmArg))
-				{
-					outInst.mArgs.push_back(asmArg);
-					asmArg = BfInlineAsmInstruction::AsmArg();
-
-					if (!readToken(BfToken_Comma, "", true))
-						break;
-					++curNodeIdx;
-				}
-
-				if (curNodeIdx < nodeCount)
-					return (BfInlineAsmInstruction*)Fail(StrFormat("Found unexpected \"%s\"", NodeToString(nodes[curNodeIdx]).c_str()), instNode);
-
-				//String testStr = outInst.ToString();
-
-				int unusedLineChar = 0;
-				auto bfParser = instNode->GetSourceData()->ToParserData();
-				if (bfParser != NULL)
-					bfParser->GetLineCharAtIdx(instNode->GetSrcStart(), outInst.mDebugLine, unusedLineChar);
-				//return (BfInlineAsmInstruction*)Fail(StrFormat("Line %d\n", outInst.mDebugLine), instNode);
-
-				return instNode;
-			};
-
-		// split nodes by newlines into individual instructions, skipping empty lines
-
-		Array<BfAstNode*> instrNodes;
-		Array<BfInlineAsmInstruction*> dstInstructions;
-
-		//BCF: Add this back
-		/*for (auto child = asmStatement->mChildren.mHead; child; child = child->mNext)
+		auto checkNode = mVisitorPos.Get(checkIdx);
+		if ((checkNode == NULL) || (IsToken(checkNode, BfToken_Semicolon)) || (IsToken(checkNode, BfToken_Asm)))
+			break;
+		asmBlock = BfNodeDynCast<BfInlineAsmBlock>(checkNode);
+		if (asmBlock != NULL)
 		{
-		auto childToken = BfNodeDynCast<BfTokenNode>(child);
-		if (childToken && childToken->GetToken() == BfToken_AsmNewline)
-		{
-		if (!instrNodes.empty())
-		{
-		BfInlineAsmInstruction* instNode = processInstrNodes(instrNodes);
-		if (instNode)
-		dstInstructions.push_back(instNode);
-		instrNodes.clear();
+			headerEnd = checkIdx;
+			break;
 		}
-		}
-		else if (childToken && childToken->GetToken() == BfToken_Asm)
-		{
-		// ignore the actual 'asm' keyword as we no longer need it
-		continue; //CDH FIXME this is because ReplaceNode adds the original 'asm' keyword as a child, which I don't need; maybe I'm missing how the CST->AST replacment pattern is intended to work?
-		}
-		else
-		{
-		instrNodes.push_back(child);
-		}
-		}*/
-
-		if (!instrNodes.empty())
-		{
-			BfInlineAsmInstruction* instNode = processInstrNodes(instrNodes);
-			if (instNode)
-				dstInstructions.push_back(instNode);
-			instrNodes.Clear();
-		}
-
-		for (auto& instNode : dstInstructions)
-			MoveNode(instNode, asmStatement);
-		asmStatement->mInstructions = std::move(dstInstructions);
 	}
 
-	return asmStatement;
+	if ((asmBlock == NULL) && (IsToken(mVisitorPos.Get(headerStart), BfToken_LParen)))
+	{
+		// We don't have a body, but we still want the bindings
+		headerEnd = headerStart + 1;
+		while ((mVisitorPos.Get(headerEnd) != NULL) && (!IsToken(mVisitorPos.Get(headerEnd), BfToken_Semicolon)))
+			headerEnd++;
+		int closeIdx = GetInlineAsmGroupEnd(headerStart, headerEnd);
+		if (closeIdx != headerStart)
+			headerEnd = closeIdx + 1;
+		else
+		{
+			// This is still being typed, so the following lines are only ours if they continue the list of bindings
+			for (int checkIdx = headerStart + 1; checkIdx < headerEnd; checkIdx++)
+			{
+				auto prevNode = mVisitorPos.Get(checkIdx - 1);
+				auto checkNode = mVisitorPos.Get(checkIdx);
+				bool isNewLine = false;
+				for (int srcIdx = prevNode->GetSrcEnd(); srcIdx < checkNode->GetSrcStart(); srcIdx++)
+				{
+					if (mSource->mSrc[srcIdx] == '\n')
+						isNewLine = true;
+				}
+				if (!isNewLine)
+					continue;
+
+				bool isBinding = ((IsToken(prevNode, BfToken_LParen)) || (IsToken(prevNode, BfToken_Comma))) &&
+					((checkNode->Equals("in")) || (checkNode->Equals("out")) || (checkNode->Equals("inout")) || (checkNode->Equals("clobbers")));
+				if ((!isBinding) && (!IsToken(checkNode, BfToken_Comma)))
+					headerEnd = checkIdx;
+			}
+		}
+	}
+
+	if (headerEnd > headerStart)
+	{
+		CreateInlineAsmHeader(asmStmt, headerStart, headerEnd);
+		mVisitorPos.mReadPos = headerEnd - 1;
+		MoveNode(mVisitorPos.GetCurrent(), asmStmt);
+	}
+
+	if (asmBlock == NULL)
+	{
+		if ((asmStmt->mOpenParen == NULL) || (asmStmt->mCloseParen != NULL))
+			FailAfter("Expected inline assembly block", asmStmt);
+		return asmStmt;
+	}
+
+	mVisitorPos.mReadPos = headerEnd;
+	MEMBER_SET(asmStmt, mOpenBrace, asmBlock->mOpenBrace);
+	CreateInlineAsmBody(asmStmt, asmBlock);
+	if (asmBlock->mCloseBrace != NULL)
+		MEMBER_SET(asmStmt, mCloseBrace, asmBlock->mCloseBrace);
+	MoveNode(asmBlock, asmStmt);
+
+	return asmStmt;
 }

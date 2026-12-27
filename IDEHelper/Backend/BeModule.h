@@ -46,6 +46,7 @@ class BeStoreInst;
 class BeSetCanMergeInst;
 class BeMemSetInst;
 class BeFenceInst;
+class BeInlineAsmInst;
 class BeStackSaveInst;
 class BeStackRestoreInst;
 class BeGEPInst;
@@ -82,6 +83,7 @@ public:
 	virtual void Visit(BeNotInst* notInst) {}
 	virtual void Visit(BeBinaryOpInst* binaryOpInst) {}
 	virtual void Visit(BeFenceInst* fenceInst) {}
+	virtual void Visit(BeInlineAsmInst* inlineAsmInst) {}
 	virtual void Visit(BeStackSaveInst* stackSaveInst) {}
 	virtual void Visit(BeStackRestoreInst* stackRestoreInst) {}
 	virtual void Visit(BeCmpInst* cmpInst) {}
@@ -177,6 +179,7 @@ public:
 	virtual void Visit(BeBinaryOpInst* binaryOpInst) override;
 	virtual void Visit(BeCmpInst* cmpInst) override;
 	virtual void Visit(BeFenceInst* fenceInst) override;
+	virtual void Visit(BeInlineAsmInst* inlineAsmInst) override;
 	virtual void Visit(BeStackSaveInst* stackSaveInst) override;
 	virtual void Visit(BeStackRestoreInst* stackRestoreInst) override;
 	virtual void Visit(BeObjectAccessCheckInst* objectAccessCheckInst) override;
@@ -1170,6 +1173,54 @@ public:
 	virtual void HashInst(BeHashContext& hashCtx) override
 	{
 		hashCtx.Mixin(TypeId);
+	}
+};
+
+struct BeInlineAsmOperand : public BfIRInlineAsmOperandBase
+{
+	BeValue* mValue; // Only for In and InOut, otherwise NULL
+	BeValue* mAddr; // Only for Out, InOut, and Mem, otherwise NULL
+};
+
+class BeInlineAsmInst : public BeInst
+{
+public:
+	BE_VALUE_TYPE(BeInlineAsmInst, BeInst);
+
+	BfIRInlineAsmBase mInlineAsm;
+	Array<BeInlineAsmOperand> mOperands;
+
+	virtual void HashInst(BeHashContext& hashCtx) override
+	{
+		hashCtx.Mixin(TypeId);
+		hashCtx.MixinStr(mInlineAsm.mText);
+		hashCtx.MixinStr(mInlineAsm.mLocation);
+		hashCtx.Mixin(mInlineAsm.mFlags);
+		for (auto& operand : mOperands)
+		{
+			hashCtx.Mixin(operand.mKind);
+			hashCtx.Mixin(operand.mRegClass);
+			hashCtx.Mixin(operand.mFlags);
+			hashCtx.Mixin(operand.mBitSize);
+			hashCtx.Mixin(operand.mAlign);
+			hashCtx.MixinStr(operand.mRegister);
+			hashCtx.MixinStr(operand.mSuggestedRegister);
+			if (operand.mValue != NULL)
+				operand.mValue->HashReference(hashCtx);
+			if (operand.mAddr != NULL)
+				operand.mAddr->HashReference(hashCtx);
+		}
+		hashCtx.Mixin((int)mInlineAsm.mClobbers.size());
+		for (auto& clobber : mInlineAsm.mClobbers)
+			hashCtx.MixinStr(clobber);
+		hashCtx.Mixin((int)mInlineAsm.mFreeRegisters.size());
+		for (auto& freeRegister : mInlineAsm.mFreeRegisters)
+			hashCtx.MixinStr(freeRegister);
+		for (auto& line : mInlineAsm.mLines)
+		{
+			hashCtx.Mixin(line.mLine);
+			hashCtx.Mixin(line.mColumn);
+		}
 	}
 };
 

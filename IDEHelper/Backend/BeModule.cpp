@@ -250,6 +250,21 @@ void BeInliner::Visit(BeFenceInst* fenceInst)
 	auto destFenceInst = AllocInst(fenceInst);
 }
 
+void BeInliner::Visit(BeInlineAsmInst* inlineAsmInst)
+{
+	auto destInlineAsmInst = AllocInstOwned(inlineAsmInst);
+	destInlineAsmInst->mInlineAsm = inlineAsmInst->mInlineAsm;
+	for (auto& operand : inlineAsmInst->mOperands)
+	{
+		BeInlineAsmOperand destOperand = operand;
+		if (operand.mValue != NULL)
+			destOperand.mValue = Remap(operand.mValue);
+		if (operand.mAddr != NULL)
+			destOperand.mAddr = Remap(operand.mAddr);
+		destInlineAsmInst->mOperands.Add(destOperand);
+	}
+}
+
 void BeInliner::Visit(BeStackSaveInst* stackSaveInst)
 {
 	auto destStackSaveInst = AllocInst(stackSaveInst);
@@ -2423,6 +2438,53 @@ String BeModule::ToString(BeFunction* wantFunc)
 				DISPLAY_INST1(BeSetCanMergeInst, "setCanMerge", mVal);
 				DISPLAY_INST4(BeMemSetInst, "memset", mAddr, mVal, mSize, mAlignment);
 				DISPLAY_INST0(BeFenceInst, "fence");
+				case BeInlineAsmInst::TypeId:
+					{
+						auto castedInst = (BeInlineAsmInst*)inst;
+						auto& inlineAsm = castedInst->mInlineAsm;
+						str += "asm";
+						if ((inlineAsm.mFlags & BfIRInlineAsmFlags_ClobbersMemory) != 0)
+							str += " memory";
+						if ((inlineAsm.mFlags & BfIRInlineAsmFlags_UsesStack) != 0)
+							str += " stack";
+						for (int operandIdx = 0; operandIdx < castedInst->mOperands.size(); operandIdx++)
+						{
+							auto& operand = castedInst->mOperands[operandIdx];
+							const char* kindNames[] = { "in", "out", "inout", "mem" };
+							str += StrFormat("%s $%d:%s", (operandIdx == 0) ? "" : ",", operandIdx, kindNames[operand.mKind]);
+							if ((operand.mFlags & BfIRInlineAsmOperandFlags_Modified) != 0)
+								str += " modified";
+							if (!operand.mRegister.IsEmpty())
+								str += " " + operand.mRegister;
+							if (!operand.mSuggestedRegister.IsEmpty())
+								str += " (" + operand.mSuggestedRegister + ")";
+							if (operand.mValue != NULL)
+							{
+								str += " ";
+								dc.ToString(str, operand.mValue);
+							}
+							if (operand.mAddr != NULL)
+							{
+								str += " @";
+								dc.ToString(str, operand.mAddr);
+							}
+						}
+						str += " clobbers(";
+						for (int clobberIdx = 0; clobberIdx < inlineAsm.mClobbers.size(); clobberIdx++)
+						{
+							if (clobberIdx > 0)
+								str += ", ";
+							str += inlineAsm.mClobbers[clobberIdx];
+						}
+						str += ")\n    ";
+						for (char c : inlineAsm.mText)
+						{
+							str += c;
+							if (c == '\n')
+								str += "    ";
+						}
+					}
+					break;
 				DISPLAY_INST0(BeStackSaveInst, "stackSave");
 				DISPLAY_INST1(BeStackRestoreInst, "stackRestore", mStackVal);
 				DISPLAY_INST3(BeGEPInst, "gep", mPtr, mIdx0, mIdx1);

@@ -129,6 +129,14 @@ public:
 class BfAutoComplete : public AutoCompleteBase
 {
 public:
+	// Which entries CheckIdentifier adds
+	enum IdentifierKind
+	{
+		IdentifierKind_Any,
+		IdentifierKind_InlineAsmOperand, // Anything that can be part of a constant or a variable
+		IdentifierKind_InlineAsmBinding // Only values
+	};
+
 	class MethodMatchEntry
 	{
 	public:
@@ -198,6 +206,7 @@ public:
 	bool mHasFriendSet;
 	bool mUncertain; // May be an unknown identifier, do not aggressively autocomplete
 	bool mForceAllowNonStatic;
+	IdentifierKind mIdentifierKind;
 	int mCursorLineStart;
 	int mCursorLineEnd;
 
@@ -241,6 +250,7 @@ public:
 	void UpdateReplaceData();
 	void AddTypeInstanceEntry(BfTypeInstance* typeInst);
 	bool CheckDocumentation(AutoCompleteEntry* entry, BfCommentNode* documentation);
+	void SetDocumentation(AutoCompleteEntry* entry, const StringImpl& documentation);
 	bool GetMethodInfo(BfMethodInstance* methodInst, StringImpl* methodName, StringImpl* insertString, bool isImplementing, bool isExplicitInterface);
 	void FixitGetParamString(const BfTypeVector& paramTypes, StringImpl& outStr);
 	int FixitGetMemberInsertPos(BfTypeDef* typeDef);

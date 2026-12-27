@@ -1,5 +1,6 @@
 #include "BfSourceClassifier.h"
 #include "BfParser.h"
+#include "BfInlineAsm.h"
 #include "BeefySysLib/util/BeefPerf.h"
 
 USING_NS_BF;
@@ -897,15 +898,37 @@ void BfSourceClassifier::Visit(BfRootNode* rootNode)
 
 void BfSourceClassifier::Visit(BfInlineAsmStatement* asmStmt)
 {
-	if (asmStmt->mOpenBrace != NULL)
-		Visit(asmStmt->mOpenBrace);
-	if (asmStmt->mCloseBrace != NULL)
-		Visit(asmStmt->mCloseBrace);
+	BfElementVisitor::Visit(asmStmt);
 
-	//VisitMembers(asmStmt);
+	// 'inout' and 'clobbers' are contextual, so they are identifiers unlike 'in' and 'out'
+	for (auto& binding : asmStmt->mBindings)
+	{
+		if (binding->GetKind() != BfInlineAsmBindingKind_None)
+			SetElementType(binding->mKindNode, BfSourceElementType_Keyword);
+		for (auto& regNode : binding->mRegisters)
+		{
+			if ((regNode != NULL) && (BfAsmIsCallerSavedName(regNode->ToStringView())))
+				SetElementType(regNode, BfSourceElementType_Keyword);
+		}
+	}
 }
 
 void BfSourceClassifier::Visit(BfInlineAsmInstruction* asmInst)
 {
-	//VisitMembers(asmInst);
+	BfElementVisitor::Visit(asmInst);
+
+	for (auto& prefix : asmInst->mPrefixes)
+		SetElementType(prefix, BfSourceElementType_Keyword);
+	SetElementType(asmInst->mMnemonic, BfSourceElementType_Method);
+	// The names of registers depend on the target, so those get their type when the statement gets resolved
+	SetElementType(asmInst->mLabel, BfSourceElementType_Namespace);
+}
+
+void BfSourceClassifier::Visit(BfInlineAsmOperand* asmOperand)
+{
+	BfElementVisitor::Visit(asmOperand);
+
+	SetElementType(asmOperand->mSizeNode, BfSourceElementType_Keyword);
+	SetElementType(asmOperand->mPtrNode, BfSourceElementType_Keyword);
+	SetElementType(asmOperand->mSegmentNode, BfSourceElementType_Keyword);
 }

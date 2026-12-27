@@ -317,6 +317,8 @@
     <ClCompile Include="Compiler\BfElementVisitor.cpp" />
     <ClCompile Include="Compiler\BfExprEvaluator.cpp" />
     <ClCompile Include="Compiler\BfIRBuilder.cpp" />
+    <ClCompile Include="Compiler\BfInlineAsm.cpp" />
+    <ClCompile Include="Compiler\BfInlineAsmEvaluator.cpp" />
     <ClCompile Include="Compiler\BfIRCodeGen.cpp" />
     <ClCompile Include="Compiler\BfModuleTypeUtils.cpp" />
     <ClCompile Include="Compiler\BfNamespaceVisitor.cpp" />
@@ -387,6 +389,7 @@
     <ClInclude Include="Compiler\BfExprEvaluator.h" />
     <ClInclude Include="Compiler\BfFixits.h" />
     <ClInclude Include="Compiler\BfIRBuilder.h" />
+    <ClInclude Include="Compiler\BfInlineAsm.h" />
     <ClInclude Include="Compiler\BfIRCodeGen.h" />
     <ClInclude Include="Compiler\BfModuleTypeUtils.h" />
     <ClInclude Include="Compiler\BfNamespaceVisitor.h" />

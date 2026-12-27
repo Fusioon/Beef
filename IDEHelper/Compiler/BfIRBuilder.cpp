@@ -5207,6 +5207,34 @@ void BfIRBuilder::CreateFence(BfIRFenceType fenceType)
 	NEW_CMD_INSERTED;
 }
 
+void BfIRBuilder::CreateInlineAsm(const BfIRInlineAsm& inlineAsm)
+{
+	if (mIgnoreWrites)
+		return;
+
+	// This must match BfIRReadInlineAsm
+	WriteCmd(BfIRCmd_InlineAsm, inlineAsm.mText, inlineAsm.mLocation, (int)inlineAsm.mFlags, inlineAsm.mLabelCount, (int)inlineAsm.mOperands.size());
+	for (auto& operand : inlineAsm.mOperands)
+	{
+		WriteArg((int)operand.mKind, (int)operand.mRegClass, (int)operand.mFlags, operand.mBitSize, operand.mAlign, operand.mRegister,
+			operand.mSuggestedRegister);
+		if (operand.HasValue())
+			Write(operand.mValue);
+		if (operand.HasAddr())
+			Write(operand.mAddr);
+	}
+	Write((int)inlineAsm.mClobbers.size());
+	for (auto& clobber : inlineAsm.mClobbers)
+		Write(clobber);
+	Write((int)inlineAsm.mFreeRegisters.size());
+	for (auto& freeRegister : inlineAsm.mFreeRegisters)
+		Write(freeRegister);
+	Write((int)inlineAsm.mLines.size());
+	for (auto& line : inlineAsm.mLines)
+		WriteArg(line.mLine, line.mColumn);
+	NEW_CMD_INSERTED;
+}
+
 BfIRValue BfIRBuilder::CreateStackSave()
 {
 	BfIRValue retVal = WriteCmd(BfIRCmd_StackSave);

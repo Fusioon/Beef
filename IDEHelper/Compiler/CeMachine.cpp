@@ -3590,6 +3590,10 @@ void CeBuilder::Build()
 				break;
 			case BeFenceInst::TypeId:
 				break;
+			case BeInlineAsmInst::TypeId:
+				Emit(CeOp_Error);
+				Emit((int32)CeErrorKind_InlineAsm);
+				break;
 			case BeStackSaveInst::TypeId:
 				{
 					result = FrameAlloc(mIntPtrType);
@@ -8610,6 +8614,9 @@ bool CeContext::Execute(CeFunction* startFunction, uint8* startStackPtr, uint8* 
 				break;
 			case CeErrorKind_ObjectDynCheckFailed:
 				_Fail("Dynamic cast check failed");
+				break;
+			case CeErrorKind_InlineAsm:
+				_Fail("Inline assembly cannot be executed at compile time");
 				break;
 			default:
 				_Fail("Operation not allowed");

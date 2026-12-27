@@ -208,7 +208,8 @@ enum BeMCOperandKind
 	BeMCOperandKind_MemCpyInfo,
 	BeMCOperandKind_VRegPair,
 	BeMCOperandKind_Phi,
-	BeMCOperandKind_PreserveFlag
+	BeMCOperandKind_PreserveFlag,
+	BeMCOperandKind_InlineAsm
 };
 
 enum BeMCPreserveFlag
@@ -249,6 +250,7 @@ public:
 		BeMemCpyInfo mMemCpyInfo;
 		BeVRegPair mVRegPair;
 		BeMCPreserveFlag mPreserveFlag;
+		int mInlineAsmIdx;
 	};
 
 public:
@@ -468,6 +470,14 @@ public:
 		operand.mPreserveFlag = preserveFlag;
 		return operand;
 	}
+
+	static BeMCOperand FromInlineAsm(int inlineAsmIdx)
+	{
+		BeMCOperand operand;
+		operand.mKind = BeMCOperandKind_InlineAsm;
+		operand.mInlineAsmIdx = inlineAsmIdx;
+		return operand;
+	}
 };
 
 struct BeNotResult
@@ -497,6 +507,7 @@ enum BeMCInstKind
 	BeMCInstKind_TLSSetup,
 	BeMCInstKind_PreserveVolatiles,
 	BeMCInstKind_RestoreVolatiles,
+	BeMCInstKind_InlineAsmArg, // A variable that the following InlineAsm addresses directly
 	BeMCInstKind_Unwind_PushReg,
 	BeMCInstKind_Unwind_SaveXMM,
 	BeMCInstKind_Unwind_Alloc,
@@ -510,6 +521,7 @@ enum BeMCInstKind
 	BeMCInstKind_EnsureInstructionAt,
 	BeMCInstKind_DbgBreak,
 	BeMCInstKind_MFence,
+	BeMCInstKind_InlineAsm,
 	BeMCInstKind_Mov,
 	BeMCInstKind_MovRaw,
 	BeMCInstKind_MovSX,
@@ -788,6 +800,7 @@ public:
 	bool mAwaitingDbgStart;
 	bool mHasAmbiguousInitialization;
 	bool mIsRetVal;
+	bool mDisableRetVal; // Needs its own storage, so it can't share the address of the return value
 	bool mForceMerge; // Original param, not the 'debug holder'
 	bool mDefOnFirstUse;
 	bool mDisableR11; // Special case when this vreg is reserved for temporary (it's the last volatile int reg)
@@ -846,6 +859,7 @@ public:
 		mVolatileVRegSave = -1;
 		mMustExist = false;
 		mIsRetVal = false;
+		mDisableRetVal = false;
 		mFoundLastUse = false;
 	}
 
@@ -1382,6 +1396,37 @@ enum BeMCOverflowCheckKind
 	BeMCOverflowCheckKind_O
 };
 
+// An 'asm' block. Every operand has a fixed register before register allocation, so this becomes:
+//   PreserveVolatiles <asm>
+//   Mov <reg>, <operand> ..
+//   InlineAsmArg &<variable>, <operandIdx> ..
+//   InlineAsm <asm>
+//   Mov <operand>, <reg> ..
+//   RestoreVolatiles <asm>
+// The operands on the other side of these MOVs are always in memory, so the order of them doesn't matter.
+class BeMCInlineAsm
+{
+public:
+	BeInlineAsmInst* mInst;
+	Array<X64CPURegister> mTouchedRegs; // Everything that doesn't keep its value, as full registers. Nothing else can be live in these.
+	// What replaces the placeholder of an operand. This is empty for an InlineAsmArg, we only know the location of that during emission.
+	Array<String> mOperandTexts;
+	Array<int> mOperandOffsets; // Added to the address of an InlineAsmArg
+	Array<BeDbgLoc*> mLineLocs; // For every line of text, or NULL for lines without an instruction
+
+public:
+	bool Touches(X64CPURegister fullReg)
+	{
+		return mTouchedRegs.Contains(fullReg);
+	}
+
+	void AddTouched(X64CPURegister fullReg)
+	{
+		if ((fullReg != X64Reg_None) && (!mTouchedRegs.Contains(fullReg)))
+			mTouchedRegs.Add(fullReg);
+	}
+};
+
 // This class only processes one function per instantiation
 class BeMCContext
 {
@@ -1396,6 +1441,7 @@ public:
 	BeVTrackingContext mVRegInitializedContext;
 	OwnedVector<BeMCBlock> mMCBlockAlloc;
 	OwnedVector<BeMCPhi> mPhiAlloc;
+	OwnedVector<BeMCInlineAsm> mInlineAsms;
 	BeMCColorizer mColorizer;
 
 	BumpAllocator mAlloc;
@@ -1420,6 +1466,7 @@ public:
 	int mStackSize;
 	bool mUseBP;
 	bool mHasVAStart;
+	bool mHasInlineAsm;
 	int mCurLabelIdx;
 	int mCurPhiIdx;
 	int mMaxCallParamCount; // -1 if we have no calls
@@ -1464,6 +1511,8 @@ public:
 	BeMCOperand ImmediateTargetToVReg(const BeMCOperand& operand);
 	BeMCOperand CreateLoad(const BeMCOperand& mcTarget);
 	void CreateStore(BeMCInstKind instKind, const BeMCOperand& val, const BeMCOperand& ptr);
+	void CreateInlineAsm(BeInlineAsmInst* inst);
+	bool AreFlagsStomped(BeValue* value, BeBlock* useBlock, int useInstIdx);
 	void CreateMemSet(const BeMCOperand& addr, uint8 val, int size, int align);
 	void CreateMemCpy(const BeMCOperand& dest, const BeMCOperand& src, int size, int align);
 	void CreateTableSwitchSection(BeSwitchInst* switchInst, int startIdx, int endIdx);
@@ -1512,6 +1561,7 @@ public:
 	void SetVTrackingValue(BeMCOperand& operand, BeVTrackingValue& vTrackingValue);
 
 	bool IsVolatileReg(X64CPURegister reg);
+	bool IsPreservingReg(BeMCInst* inst, X64CPURegister reg);
 	bool IsXMMReg(X64CPURegister reg);
 	X64CPURegister ResizeRegister(X64CPURegister reg, int numBits);
 	X64CPURegister ResizeRegister(X64CPURegister reg, BeType* type);
@@ -1564,6 +1614,7 @@ public:
 	bool EmitIntXMMInst(BeMCInstForm instForm, BeMCInst* inst, uint8 opcode);
 	bool EmitIntBitwiseXMMInst(BeMCInstForm instForm, BeMCInst* inst, uint8 opcode);
 	void EmitAggMov(const BeMCOperand& dest, const BeMCOperand& src);
+	void EmitInlineAsm(BeMCInst* inst, Array<String>& argTexts, int funcCodePos);
 
 	void DoTLSSetup();
 	void DoChainedBlockMerge();

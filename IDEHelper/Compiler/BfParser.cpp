@@ -827,6 +827,9 @@ BfBlock* BfParser::ParseInlineBlock(int spaceIdx, int endIdx)
 	int usedLineNum = mLineNum;
 	int usedLineStart = mLineStart;
 
+	// Preprocessor directives aren't assembly, even when they occur inside an 'asm' block
+	SetAndRestoreValue<bool> prevInAsmBlock(mInAsmBlock, false);
+
 	while (true)
 	{
 		NextToken(endIdx + 1, false, true);
@@ -1552,7 +1555,9 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 	if (mSyntaxToken == BfSyntaxToken_EOF)
 		Fail("Unexpected end of file");
 
-	mTriviaStart = mSrcIdx;
+	// The newlines in an 'asm' block are tokens, but they must still be part of the trivia of whatever comes after them
+	if ((prevToken != BfToken_AsmNewline) || (mSrc[mTokenStart] != '\n'))
+		mTriviaStart = mSrcIdx;
 
 	bool isLineStart = true;
 	bool isVerbatim = false;
@@ -2259,6 +2264,7 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 								mToken = BfToken_LBrace;
 								newBlock->mOpenBrace = (BfTokenNode*)CreateNode();
 								newBlock->Init(this);
+								SetAndRestoreValue<bool> prevInAsmBlock(mInAsmBlock, false);
 								ParseBlock(newBlock, 1, true);
 								if (mToken == BfToken_RBrace)
 								{
@@ -2273,7 +2279,7 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 								}
 								else if ((mSyntaxToken == BfSyntaxToken_Token) && (mToken == BfToken_Comma))
 									hasAlignment = true;
-								mInAsmBlock = false;
+								prevInAsmBlock.Restore();
 								interpolateExpressions.Add(newBlock);
 							}
 
@@ -2308,6 +2314,7 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 								mTriviaStart = mTokenStart;
 								mTokenEnd = mTokenStart;
 								alignBlock->Init(this);
+								SetAndRestoreValue<bool> prevInAsmBlock(mInAsmBlock, false);
 								ParseBlock(alignBlock, 1, true);
 								if (mToken == BfToken_RBrace)
 								{
@@ -2322,7 +2329,7 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 								{
 									mPassInstance->FailAt("Expected ':' or '}'", mSourceData, mTokenStart, 1);
 								}
-								mInAsmBlock = false;
+								prevInAsmBlock.Restore();
 								interpolateAlignExpressions.Add(alignBlock);
 								interpolateAlignOffsets.Add((int)strLiteral.length());
 							}
@@ -3645,12 +3652,38 @@ void BfParser::NextToken(int endIdx, bool outerIsInterpolate, bool disablePrepro
 static int gParseBlockIdx = 0;
 static int gParseMemberIdx = 0;
 
+// An 'asm' body normally follows the closing paren of the bindings. When the bindings aren't terminated (ie: they're still being typed)
+//  then we don't want to lex the body as normal Beef code, so we also accept a '{' that starts a line and isn't indented any further
+//  than the line with the 'asm' token. Any other '{' inside the parens belongs to a binding expression.
+bool BfParser::IsAsmBodyInHeader(int asmStart, int braceStart)
+{
+	int braceIndent = 0;
+	int checkIdx = braceStart - 1;
+	for ( ; (checkIdx >= 0) && (mSrc[checkIdx] != '\n'); checkIdx--)
+	{
+		if ((mSrc[checkIdx] != ' ') && (mSrc[checkIdx] != '\t'))
+			return false;
+		braceIndent++;
+	}
+
+	int lineStart = asmStart;
+	while ((lineStart > 0) && (mSrc[lineStart - 1] != '\n'))
+		lineStart--;
+	int asmIndent = 0;
+	while ((mSrc[lineStart + asmIndent] == ' ') || (mSrc[lineStart + asmIndent] == '\t'))
+		asmIndent++;
+
+	return (checkIdx >= lineStart) && (braceIndent <= asmIndent);
+}
+
 void BfParser::ParseBlock(BfBlock* astNode, int depth, bool isInterpolate)
 {
 	gParseBlockIdx++;
 	int startParseBlockIdx = gParseBlockIdx;
 
-	bool isAsmBlock = false;
+	int asmStart = -1; // Set between an 'asm' token and its '{'
+	int asmParenDepth = 0;
+	bool asmHadParens = false;
 	bool isTernary = false;
 	bool forceAllowNext = false;
 
@@ -3661,14 +3694,6 @@ void BfParser::ParseBlock(BfBlock* astNode, int depth, bool isInterpolate)
 
 	while (true)
 	{
-		if ((mSyntaxToken == BfSyntaxToken_Token) && (mToken == BfToken_Asm))
-		{
-			if (isAsmBlock || mInAsmBlock)
-				mPassInstance->Fail("Already inside an 'asm' block", astNode);
-			else
-				isAsmBlock = true;
-		}
-
 		NextToken(-1, isInterpolate && (parenDepth == 0) && (bracketDepth == 0) && (!forceAllowNext));
 		forceAllowNext = false;
 
@@ -3702,32 +3727,25 @@ void BfParser::ParseBlock(BfBlock* astNode, int depth, bool isInterpolate)
 		if (mToken == BfToken_LBrace)
 		{
 			BfBlock* newBlock;
-			BfInlineAsmStatement* asmBlock = nullptr;
-			BfBlock* genBlock = nullptr;
-			/*if (isAsmBlock)
+			bool isAsmBlock = (asmStart != -1) && ((asmParenDepth == 0) || (IsAsmBodyInHeader(asmStart, mTokenStart)));
+			if (isAsmBlock)
 			{
-			asmBlock = mAlloc->Alloc<BfInlineAsmStatement>();
-			asmBlock->mOpenBrace = (BfTokenNode*)CreateNode();
-			newBlock = asmBlock;
-			mInAsmBlock = true;
-			isAsmBlock = false;
+				newBlock = mAlloc->Alloc<BfInlineAsmBlock>();
+				asmStart = -1;
 			}
-			else*/
-			{
-				genBlock = mAlloc->Alloc<BfBlock>();
-				genBlock->mParserBlockId = ++mCurBlockId;
-				genBlock->mOpenBrace = (BfTokenNode*)CreateNode();
-				newBlock = genBlock;
-			}
+			else
+				newBlock = mAlloc->Alloc<BfBlock>();
+			newBlock->mParserBlockId = ++mCurBlockId;
+			newBlock->mOpenBrace = (BfTokenNode*)CreateNode();
 			newBlock->Init(this);
+
+			SetAndRestoreValue<bool> prevInAsmBlock(mInAsmBlock, mInAsmBlock || isAsmBlock);
 			ParseBlock(newBlock, depth + 1);
+			prevInAsmBlock.Restore();
+
 			if (mToken == BfToken_RBrace)
 			{
-				if (genBlock)
-					genBlock->mCloseBrace = (BfTokenNode*)CreateNode();
-				else if (asmBlock)
-					asmBlock->mCloseBrace = (BfTokenNode*)CreateNode();
-
+				newBlock->mCloseBrace = (BfTokenNode*)CreateNode();
 				newBlock->SetSrcEnd(mSrcIdx);
 			}
 			else
@@ -3735,7 +3753,6 @@ void BfParser::ParseBlock(BfBlock* astNode, int depth, bool isInterpolate)
 				if (mSyntaxToken == BfSyntaxToken_EOF)
 					mPassInstance->FailAfterAt("Expected '}'", mSourceData, newBlock->GetSrcEnd() - 1);
 			}
-			mInAsmBlock = false;
 			astNode->Add(newBlock);
 			childArr.push_back(newBlock);
 		}
@@ -3776,6 +3793,29 @@ void BfParser::ParseBlock(BfBlock* astNode, int depth, bool isInterpolate)
 				bracketDepth++;
 			else if (mToken == BfToken_RBracket)
 				bracketDepth--;
+
+			if (mToken == BfToken_Asm)
+			{
+				if (!mInAsmBlock)
+				{
+					asmStart = mTokenStart;
+					asmParenDepth = 0;
+					asmHadParens = false;
+				}
+			}
+			else if (asmStart != -1)
+			{
+				// Only a single set of parens is allowed between the 'asm' and the '{'
+				if ((mToken == BfToken_LParen) && ((asmParenDepth > 0) || (!asmHadParens)))
+				{
+					asmParenDepth++;
+					asmHadParens = true;
+				}
+				else if ((asmParenDepth == 0) || (mToken == BfToken_Semicolon))
+					asmStart = -1;
+				else if (mToken == BfToken_RParen)
+					asmParenDepth--;
+			}
 
 			if ((isInterpolate) && (parenDepth == 0) && (bracketDepth == 0))
 			{

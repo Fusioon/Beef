@@ -148,6 +148,8 @@ file(GLOB SRC_FILES
     Compiler/BfNamespaceVisitor.cpp
     Compiler/BfExprEvaluator.cpp
     Compiler/BfIRBuilder.cpp
+    Compiler/BfInlineAsm.cpp
+    Compiler/BfInlineAsmEvaluator.cpp
     Compiler/BfIRCodeGen.cpp
     Compiler/BfMangler.cpp
     Compiler/BfModule.cpp

@@ -140,8 +140,12 @@ public:
 	virtual void Visit(BfNamespaceDeclaration* namespaceDeclaration);
 	virtual void Visit(BfBlock* block);
 	virtual void Visit(BfRootNode* rootNode);
+	virtual void Visit(BfInlineAsmBlock* asmBlock);
 	virtual void Visit(BfInlineAsmStatement* asmStmt);
+	virtual void Visit(BfInlineAsmBinding* asmBinding);
 	virtual void Visit(BfInlineAsmInstruction* asmInst);
+	virtual void Visit(BfInlineAsmOperand* asmOperand);
+	virtual void Visit(BfInlineAsmMemTerm* asmMemTerm);
 };
 
 NS_BF_END

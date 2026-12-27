@@ -129,6 +129,7 @@ public:
 	void ExpectIndent();
 	void ExpectUnindent();
 	void VisitChildNextLine(BfAstNode* node);
+	void VisitInlineAsmCommas(const BfSizedArray<ASTREF(BfTokenNode*)>& commas, int& commaIdx, int srcEnd);
 	void DoBlockOpen(BfAstNode* prevNode, BfTokenNode* blockOpen, BfTokenNode* blockClose, bool queue, BlockState& blockState);
 	void DoBlockClose(BfAstNode* prevNode, BfTokenNode* blockOpen, BfTokenNode* blockClose, bool queue, BlockState& blockState);
 	void HandleBlock(BfBlock* block, bool isCompact = false, StringImpl* endString = NULL);
@@ -255,6 +256,10 @@ public:
 	virtual void Visit(BfBlock* block) override;
 	virtual void Visit(BfRootNode* rootNode) override;
 	virtual void Visit(BfInlineAsmStatement* asmStmt) override;
+	virtual void Visit(BfInlineAsmBinding* asmBinding) override;
+	virtual void Visit(BfInlineAsmInstruction* asmInst) override;
+	virtual void Visit(BfInlineAsmOperand* asmOperand) override;
+	virtual void Visit(BfInlineAsmMemTerm* asmMemTerm) override;
 };
 
 NS_BF_END

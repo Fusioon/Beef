@@ -238,6 +238,7 @@ public:
 	bool IsUnwarnedAt(BfAstNode* node);
 	bool SrcPtrHasToken(const char* name);
 	uint32 GetTokenHash();
+	bool IsAsmBodyInHeader(int asmStart, int braceStart);
 	void ParseBlock(BfBlock* astNode, int depth, bool isInterpolate = false);
 	double ParseLiteralDouble();
 	void AddErrorNode(int startIdx, int endIdx);

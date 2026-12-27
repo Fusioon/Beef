@@ -8,6 +8,7 @@
 #include "DebugVisualizers.h"
 #include "RadixMap.h"
 #include "Compiler/BfDemangler.h"
+#include "Compiler/BfInlineAsm.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "BeefySysLib/util/BeefPerf.h"
 #include "NetManager.h"
@@ -714,6 +715,8 @@ BF_EXPORT void BF_CALLTYPE IDEHelper_ProgramDone()
 {
 	//TODO:
 	//::MessageBoxA(NULL, "Done", "Done", MB_OK);
+
+	BfAsmTarget::Shutdown();
 
 	BF_ASSERT(gDebugger == NULL);
 

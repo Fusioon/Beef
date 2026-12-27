@@ -134,6 +134,7 @@ public:
 	String mTargetCPU;
     String mModuleName;
 	llvm::LLVMContext* mLLVMContext;
+	Array<String> mInlineAsmLocations; // The 'srcloc' metadata of an asm block is the index in here
 	llvm::Module* mLLVMModule;
 	llvm::Function* mActiveFunction;
 	// AllowFMA: a*b +- c is fused only when the fmul is a direct operand, i.e. within one expression
@@ -282,6 +283,8 @@ public:
 		}
 	}
 
+	bool HandleInlineAsmDiagnostic(const llvm::DiagnosticInfo& diagInfo);
+	void CreateInlineAsm();
 	void HandleNextCmd() override;
 	void SetCodeGenOptions(BfCodeGenOptions codeGenOptions);
 	void SetConfigConst(int idx, int value) override;

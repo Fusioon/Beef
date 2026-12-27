@@ -144,6 +144,7 @@ public:
 	virtual void Visit(BfRootNode* rootNode) override;
 	virtual void Visit(BfInlineAsmStatement* asmStmt) override;
 	virtual void Visit(BfInlineAsmInstruction* asmInst) override;
+	virtual void Visit(BfInlineAsmOperand* asmOperand) override;
 };
 
 NS_BF_END

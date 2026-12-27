@@ -711,14 +711,34 @@ void BfStructuralVisitor::Visit(BfRootNode* rootNode)
 	Visit(rootNode->ToBase());
 }
 
+void BfStructuralVisitor::Visit(BfInlineAsmBlock* asmBlock)
+{
+	Visit(asmBlock->ToBase());
+}
+
 void BfStructuralVisitor::Visit(BfInlineAsmStatement* asmStmt)
 {
 	Visit(asmStmt->ToBase());
 }
 
+void BfStructuralVisitor::Visit(BfInlineAsmBinding* asmBinding)
+{
+	Visit(asmBinding->ToBase());
+}
+
 void BfStructuralVisitor::Visit(BfInlineAsmInstruction* asmInst)
 {
 	Visit(asmInst->ToBase());
+}
+
+void BfStructuralVisitor::Visit(BfInlineAsmOperand* asmOperand)
+{
+	Visit(asmOperand->ToBase());
+}
+
+void BfStructuralVisitor::Visit(BfInlineAsmMemTerm* asmMemTerm)
+{
+	Visit(asmMemTerm->ToBase());
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -1686,7 +1706,7 @@ const char* Beefy::BfTokenToString(BfToken token)
 
 bool Beefy::BfTokenIsKeyword(BfToken token)
 {
-	return (token >= BfToken_Abstract) && (token <= BfToken_Yield);
+	return (token >= BfToken_Abstract) && (token <= BfToken_Yield) && (token != BfToken_AsmNewline);
 }
 
 bool Beefy::BfTokenIsTypeDecl(BfToken token)
@@ -2081,117 +2101,20 @@ bool Beefy::BfIsCommentBlock(BfCommentKind commentKind)
 		(commentKind == BfCommentKind_Documentation_Block_Post);
 }
 
-BfInlineAsmInstruction::AsmArg::AsmArg()
-	: mType(ARGTYPE_Immediate)
-	, mMemFlags(0)
-	, mInt(0)
-	, mAdjRegScalar(1)
-{}
-
-#pragma warning(disable:4996)
-String BfInlineAsmInstruction::AsmArg::ToString()
+BfInlineAsmBindingKind BfInlineAsmBinding::GetKind()
 {
-	String s;
-
-	if (!mSizePrefix.empty())
+	if (mKindNode == NULL)
+		return BfInlineAsmBindingKind_None;
+	if (auto tokenNode = BfNodeDynCast<BfTokenNode>(mKindNode))
 	{
-		s += mSizePrefix;
-		s += " ptr ";
+		if (tokenNode->mToken == BfToken_In)
+			return BfInlineAsmBindingKind_In;
+		if (tokenNode->mToken == BfToken_Out)
+			return BfInlineAsmBindingKind_Out;
 	}
-	if (!mSegPrefix.empty())
-	{
-		s += mSegPrefix;
-		s += ":";
-	}
-	switch(mType)
-	{
-	case ARGTYPE_Immediate:
-		{
-			char buf[64];
-			sprintf(buf, "%d", mInt);
-			s += buf;
-		}
-		break;
-	case ARGTYPE_FloatReg:
-		{
-			char buf[64];
-			sprintf(buf, "st(%d)", mInt);
-			s += buf;
-		}
-		break;
-	case ARGTYPE_IntReg:
-		{
-			s += mReg;
-		}
-		break;
-	case ARGTYPE_Memory:
-		{
-			s += "[";
-			if (mMemFlags & ARGMEMF_BaseReg)
-			{
-				s += mReg;
-				if (mMemFlags != ARGMEMF_BaseReg)
-					s += " + ";
-			}
-			if (mMemFlags & ARGMEMF_AdjReg)
-			{
-				s += mAdjReg;
-				if (mAdjRegScalar != 1)
-				{
-					char buf[64];
-					sprintf(buf, "%d", mAdjRegScalar);
-					s += "*";
-					s += buf;
-				}
-				if (mMemFlags & ARGMEMF_ImmediateDisp)
-					s += " + ";
-			}
-			if (mMemFlags & ARGMEMF_ImmediateDisp)
-			{
-				char buf[64];
-				sprintf(buf, "%d", mInt);
-				s += buf;
-			}
-			s += "]";
-			if (!mMemberSuffix.empty())
-			{
-				s += ".";
-				s += mMemberSuffix;
-			}
-		}
-		break;
-	}
-
-	return s;
-}
-
-BfInlineAsmInstruction::AsmInst::AsmInst()
-	: mDebugLine(0)
-{}
-
-String BfInlineAsmInstruction::AsmInst::ToString()
-{
-	String s;
-
-	if (!mLabel.empty())
-	{
-		s += mLabel;
-		s += ": ";
-	}
-
-	for (auto const& p : mOpPrefixes)
-	{
-		s += p;
-		s += " ";
-	}
-	s += mOpCode;
-	s += " ";
-	for (int i=0; i<(int)mArgs.size(); ++i)
-	{
-		if (i > 0)
-			s += ", ";
-		s += mArgs[i].ToString();
-	}
-
-	return s;
+	else if (mKindNode->Equals("inout"))
+		return BfInlineAsmBindingKind_InOut;
+	else if (mKindNode->Equals("clobbers"))
+		return BfInlineAsmBindingKind_Clobbers;
+	return BfInlineAsmBindingKind_None;
 }

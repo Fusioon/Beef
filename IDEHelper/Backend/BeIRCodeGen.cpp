@@ -109,6 +109,7 @@ static const char* gIRCmdNames[] =
 	"AlignedStore",
 	"MemSet",
 	"Fence",
+	"InlineAsm",
 	"StackSave",
 	"StackRestore",
 	"GlobalVariable",
@@ -2327,6 +2328,13 @@ void BeIRCodeGen::HandleNextCmd()
 		{
 			BfIRFenceType fenceType = (BfIRFenceType)mStream->Read();
 			mBeModule->AllocInst<BeFenceInst>();
+		}
+		break;
+	case BfIRCmd_InlineAsm:
+		{
+			auto inst = mBeModule->AllocInstOwned<BeInlineAsmInst>();
+			BfIRReadInlineAsm(*this, inst->mInlineAsm, inst->mOperands);
+			SetResult(curId, inst);
 		}
 		break;
 	case BfIRCmd_StackSave:

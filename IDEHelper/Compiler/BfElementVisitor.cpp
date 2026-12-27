@@ -1310,12 +1310,82 @@ void BfElementVisitor::Visit(BfRootNode* rootNode)
 	VisitMembers(rootNode);
 }
 
+void BfElementVisitor::Visit(BfInlineAsmBlock* asmBlock)
+{
+	Visit(asmBlock->ToBase());
+}
+
 void BfElementVisitor::Visit(BfInlineAsmStatement* asmStmt)
 {
 	Visit(asmStmt->ToBase());
+
+	VisitChild(asmStmt->mAsmToken);
+	VisitChild(asmStmt->mOpenParen);
+	for (auto& binding : asmStmt->mBindings)
+		VisitChild(binding);
+	for (auto& comma : asmStmt->mCommas)
+		VisitChild(comma);
+	VisitChild(asmStmt->mCloseParen);
+	VisitChild(asmStmt->mOpenBrace);
+	for (auto& asmInst : asmStmt->mInstructions)
+		VisitChild(asmInst);
+	for (auto& semicolon : asmStmt->mSemicolons)
+		VisitChild(semicolon);
+	VisitChild(asmStmt->mCloseBrace);
+}
+
+void BfElementVisitor::Visit(BfInlineAsmBinding* asmBinding)
+{
+	Visit(asmBinding->ToBase());
+
+	VisitChild(asmBinding->mKindNode);
+	VisitChild(asmBinding->mNameNode);
+	VisitChild(asmBinding->mEqualsToken);
+	VisitChild(asmBinding->mExpression);
+	VisitChild(asmBinding->mOpenParen);
+	for (auto& reg : asmBinding->mRegisters)
+		VisitChild(reg);
+	for (auto& comma : asmBinding->mCommas)
+		VisitChild(comma);
+	VisitChild(asmBinding->mCloseParen);
 }
 
 void BfElementVisitor::Visit(BfInlineAsmInstruction* asmInst)
 {
 	Visit(asmInst->ToBase());
+
+	VisitChild(asmInst->mLabel);
+	VisitChild(asmInst->mColonToken);
+	for (auto& prefix : asmInst->mPrefixes)
+		VisitChild(prefix);
+	VisitChild(asmInst->mMnemonic);
+	for (auto& operand : asmInst->mOperands)
+		VisitChild(operand);
+	for (auto& comma : asmInst->mCommas)
+		VisitChild(comma);
+}
+
+void BfElementVisitor::Visit(BfInlineAsmOperand* asmOperand)
+{
+	Visit(asmOperand->ToBase());
+
+	VisitChild(asmOperand->mSizeNode);
+	VisitChild(asmOperand->mPtrNode);
+	VisitChild(asmOperand->mSegmentNode);
+	VisitChild(asmOperand->mSegColonToken);
+	VisitChild(asmOperand->mOpenBracket);
+	for (auto& term : asmOperand->mTerms)
+		VisitChild(term);
+	VisitChild(asmOperand->mCloseBracket);
+	VisitChild(asmOperand->mExpression);
+}
+
+void BfElementVisitor::Visit(BfInlineAsmMemTerm* asmMemTerm)
+{
+	Visit(asmMemTerm->ToBase());
+
+	VisitChild(asmMemTerm->mSignToken);
+	VisitChild(asmMemTerm->mExpression);
+	VisitChild(asmMemTerm->mMulToken);
+	VisitChild(asmMemTerm->mScale);
 }

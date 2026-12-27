@@ -10324,6 +10324,12 @@ BF_EXPORT const char* BF_CALLTYPE BfCompiler_GetCollapseRegions(BfCompiler* bfCo
 			BfElementVisitor::Visit(whileStatement);
 		}
 
+		virtual void Visit(BfInlineAsmStatement* asmStatement) override
+		{
+			Add(asmStatement->mAsmToken, asmStatement->mCloseBrace);
+			BfElementVisitor::Visit(asmStatement);
+		}
+
 		virtual void Visit(BfDoStatement* doStatement) override
 		{
 			Add(doStatement->mDoToken, doStatement->mEmbeddedStatement);

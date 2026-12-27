@@ -195,6 +195,7 @@ BfAutoComplete::BfAutoComplete(BfResolveType resolveType, bool doFuzzyAutoComple
 	mHasFriendSet = false;
 	mUncertain = false;
 	mForceAllowNonStatic = false;
+	mIdentifierKind = IdentifierKind_Any;
 	mMethodMatchInfo = NULL;
 	mIsGetDefinition =
 		(resolveType == BfResolveType_GetSymbolInfo) ||
@@ -548,6 +549,10 @@ bool BfAutoComplete::IsAttribute(BfTypeInstance* typeInst)
 
 void BfAutoComplete::AddMethod(BfTypeInstance* typeInstance, BfMethodDef* methodDef, BfMethodInstance* methodInstance, BfMethodDeclaration* methodDecl, const StringImpl& methodName, const StringImpl& filter)
 {
+	// An 'asm' statement can't use the result of a call
+	if ((mIdentifierKind != IdentifierKind_Any) && (mIsAutoComplete))
+		return;
+
 	int wantPrefixCount = 0;
 	const char* filterStr = filter.c_str();
 	while (filterStr[0] == '@')
@@ -1508,9 +1513,12 @@ void BfAutoComplete::AddTopLevelTypes(BfAstNode* identifierNode, bool onlyAttrib
 		mInsertEndIdx = identifierNode->GetSrcEnd();
 	}
 
-	AddEntry(AutoCompleteEntry("token", "function"), filter);
-	AddEntry(AutoCompleteEntry("token", "delegate"), filter);
-	AddEntry(AutoCompleteEntry("token", "decltype"), filter);
+	if (mIdentifierKind == IdentifierKind_Any)
+	{
+		AddEntry(AutoCompleteEntry("token", "function"), filter);
+		AddEntry(AutoCompleteEntry("token", "delegate"), filter);
+		AddEntry(AutoCompleteEntry("token", "decltype"), filter);
+	}
 
 	if (mModule->mCurTypeInstance != NULL)
 	{
@@ -1658,11 +1666,13 @@ void BfAutoComplete::CheckIdentifier(BfAstNode* identifierNode, bool isInExpress
 		return;
 	}
 
-	AddTopLevelNamespaces(identifierNode);
+	if (mIdentifierKind != IdentifierKind_InlineAsmBinding)
+		AddTopLevelNamespaces(identifierNode);
 	if (isUsingDirective)
 		return; // Only do namespaces
 
-	AddTopLevelTypes(identifierNode);
+	if (mIdentifierKind != IdentifierKind_InlineAsmBinding)
+		AddTopLevelTypes(identifierNode);
 
 	String filter;
 	if (identifierNode != NULL)
@@ -1862,7 +1872,20 @@ void BfAutoComplete::CheckIdentifier(BfAstNode* identifierNode, bool isInExpress
 		checkMethodState = checkMethodState->mPrevMethodState;
 	}
 
-	if (isInExpression)
+	if (mIdentifierKind != IdentifierKind_Any)
+	{
+		const char* tokens[] =
+		{
+			"alignof", "false", "offsetof", "sizeof", "strideof", "true"
+		};
+
+		if (mIdentifierKind == IdentifierKind_InlineAsmOperand)
+		{
+			for (int i = 0; i < sizeof(tokens) / sizeof(char*); i++)
+				AddEntry(AutoCompleteEntry("token", tokens[i]), filter);
+		}
+	}
+	else if (isInExpression)
 	{
 		const char* tokens [] =
 		{
@@ -3463,6 +3486,12 @@ bool BfAutoComplete::CheckDocumentation(AutoCompleteEntry* entry, BfCommentNode*
 	}
 
 	return true;
+}
+
+void BfAutoComplete::SetDocumentation(AutoCompleteEntry* entry, const StringImpl& documentation)
+{
+	if (entry != NULL)
+		entry->mDocumentation = mAlloc.AllocString(documentation);
 }
 
 void BfAutoComplete::CheckEmptyStart(BfAstNode* prevNode, BfType* type)

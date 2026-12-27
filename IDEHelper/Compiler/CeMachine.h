@@ -66,7 +66,8 @@ enum CeErrorKind
 	CeErrorKind_GlobalVariable,
 	CeErrorKind_FunctionPointer,
 	CeErrorKind_Intrinsic,
-	CeErrorKind_ObjectDynCheckFailed
+	CeErrorKind_ObjectDynCheckFailed,
+	CeErrorKind_InlineAsm
 };
 
 enum CeOp : int16

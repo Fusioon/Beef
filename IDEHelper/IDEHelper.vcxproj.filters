@@ -168,6 +168,12 @@
     <ClCompile Include="Backend\BeLibManger.cpp">
       <Filter>Backend</Filter>
     </ClCompile>
+    <ClCompile Include="Compiler\BfInlineAsm.cpp">
+      <Filter>Compiler</Filter>
+    </ClCompile>
+    <ClCompile Include="Compiler\BfInlineAsmEvaluator.cpp">
+      <Filter>Compiler</Filter>
+    </ClCompile>
     <ClCompile Include="Compiler\BfIRCodeGen.cpp">
       <Filter>Compiler</Filter>
     </ClCompile>
@@ -331,6 +337,9 @@
       <Filter>Compiler</Filter>
     </ClInclude>
     <ClInclude Include="Compiler\BfIRBuilder.h">
+      <Filter>Compiler</Filter>
+    </ClInclude>
+    <ClInclude Include="Compiler\BfInlineAsm.h">
       <Filter>Compiler</Filter>
     </ClInclude>
     <ClInclude Include="Compiler\BfIRCodeGen.h">

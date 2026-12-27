@@ -3393,6 +3393,149 @@ void BfPrinter::Visit(BfRootNode* rootNode)
 	}
 }
 
+// Visits the commas before 'srcEnd'. While a list is being edited there can be commas without an element, so the index of a comma
+//  doesn't tell us which element it follows.
+void BfPrinter::VisitInlineAsmCommas(const BfSizedArray<ASTREF(BfTokenNode*)>& commas, int& commaIdx, int srcEnd)
+{
+	while (commaIdx < (int)commas.size())
+	{
+		BfTokenNode* comma = commas[commaIdx];
+		if (comma->GetSrcStart() >= srcEnd)
+			break;
+		VisitChild(comma);
+		ExpectSpace();
+		commaIdx++;
+	}
+}
+
 void BfPrinter::Visit(BfInlineAsmStatement* asmStmt)
 {
+	Visit(asmStmt->ToBase());
+
+	VisitChild(asmStmt->mAsmToken);
+	if (asmStmt->mOpenParen != NULL)
+	{
+		ExpectSpace();
+		VisitChild(asmStmt->mOpenParen);
+		int commaIdx = 0;
+		for (auto& asmBinding : asmStmt->mBindings)
+		{
+			VisitInlineAsmCommas(asmStmt->mCommas, commaIdx, asmBinding->GetSrcStart());
+			VisitChild(asmBinding);
+		}
+		VisitInlineAsmCommas(asmStmt->mCommas, commaIdx, asmStmt->GetSrcEnd());
+		VisitChild(asmStmt->mCloseParen);
+	}
+
+	if (asmStmt->mOpenBrace == NULL)
+		return;
+
+	BlockState blockState;
+	SetAndRestoreValue<BlockState*> prevBlockState(mCurBlockState, &blockState);
+	DoBlockOpen(NULL, asmStmt->mOpenBrace, asmStmt->mCloseBrace, false, blockState);
+
+	int semicolonIdx = 0;
+	auto _VisitSemicolons = [&](int endPos)
+		{
+			while ((semicolonIdx < (int)asmStmt->mSemicolons.size()) && (asmStmt->mSemicolons[semicolonIdx]->GetSrcStart() < endPos))
+			{
+				VisitChild(asmStmt->mSemicolons[semicolonIdx]);
+				semicolonIdx++;
+			}
+		};
+
+	for (auto& asmInst : asmStmt->mInstructions)
+	{
+		_VisitSemicolons(asmInst->GetSrcStart());
+		SetAndRestoreValue<int> prevVirtualIndent(mNextStateModify.mWantVirtualIndent);
+		ExpectNewLine();
+		VisitChild(asmInst);
+	}
+	_VisitSemicolons(asmStmt->GetSrcEnd());
+
+	DoBlockClose(NULL, asmStmt->mOpenBrace, asmStmt->mCloseBrace, false, blockState);
+	ExpectNewLine();
+}
+
+void BfPrinter::Visit(BfInlineAsmBinding* asmBinding)
+{
+	Visit(asmBinding->ToBase());
+
+	VisitChild(asmBinding->mKindNode);
+	VisitChildWithPrecedingSpace(asmBinding->mNameNode);
+	VisitChildWithPrecedingSpace(asmBinding->mEqualsToken);
+	VisitChildWithPrecedingSpace(asmBinding->mExpression);
+	VisitChild(asmBinding->mOpenParen);
+	int commaIdx = 0;
+	for (auto& registerNode : asmBinding->mRegisters)
+	{
+		VisitInlineAsmCommas(asmBinding->mCommas, commaIdx, registerNode->GetSrcStart());
+		VisitChild(registerNode);
+	}
+	VisitInlineAsmCommas(asmBinding->mCommas, commaIdx, asmBinding->GetSrcEnd());
+	VisitChild(asmBinding->mCloseParen);
+}
+
+void BfPrinter::Visit(BfInlineAsmInstruction* asmInst)
+{
+	if (asmInst->mLabel != NULL)
+	{
+		// Labels line up with the braces
+		ExpectUnindent();
+		Visit(asmInst->ToBase());
+		VisitChild(asmInst->mLabel);
+		VisitChild(asmInst->mColonToken);
+		mNextStateModify.mWantVirtualIndent++;
+		ExpectSpace();
+	}
+	else
+		Visit(asmInst->ToBase());
+
+	for (auto& prefix : asmInst->mPrefixes)
+	{
+		VisitChild(prefix);
+		ExpectSpace();
+	}
+	VisitChild(asmInst->mMnemonic);
+	int commaIdx = 0;
+	for (auto& asmOperand : asmInst->mOperands)
+	{
+		VisitInlineAsmCommas(asmInst->mCommas, commaIdx, asmOperand->GetSrcStart());
+		ExpectSpace();
+		VisitChild(asmOperand);
+	}
+	VisitInlineAsmCommas(asmInst->mCommas, commaIdx, asmInst->GetSrcEnd());
+}
+
+void BfPrinter::Visit(BfInlineAsmOperand* asmOperand)
+{
+	Visit(asmOperand->ToBase());
+
+	VisitChildWithProceedingSpace(asmOperand->mSizeNode);
+	VisitChildWithProceedingSpace(asmOperand->mPtrNode);
+	VisitChild(asmOperand->mSegmentNode);
+	VisitChild(asmOperand->mSegColonToken);
+	VisitChild(asmOperand->mOpenBracket);
+	for (int i = 0; i < (int)asmOperand->mTerms.size(); i++)
+	{
+		if (i > 0)
+			ExpectSpace();
+		VisitChild(asmOperand->mTerms[i]);
+	}
+	VisitChild(asmOperand->mCloseBracket);
+	VisitChild(asmOperand->mExpression);
+}
+
+void BfPrinter::Visit(BfInlineAsmMemTerm* asmMemTerm)
+{
+	bool isFirst = !mNextStateModify.mExpectingSpace;
+
+	Visit(asmMemTerm->ToBase());
+
+	VisitChild(asmMemTerm->mSignToken);
+	if (!isFirst)
+		ExpectSpace();
+	VisitChild(asmMemTerm->mExpression);
+	VisitChild(asmMemTerm->mMulToken);
+	VisitChild(asmMemTerm->mScale);
 }

@@ -279,6 +279,15 @@ public:
 	BfRepeatStatement* CreateRepeatStatement(BfAstNode* node);
 	BfAstNode* CreateTopLevelObject(BfTokenNode* tokenNode, BfAttributeDirective* attributes, BfAstNode* deferredHeadNode = NULL, bool isAnonymous = false);
 	BfAstNode* HandleTopLevel(BfBlock* node);
+	void AddInlineAsmErrorNodes(int startIdx, int endIdx, bool reportUnexpected);
+	int GetInlineAsmGroupEnd(int idx, int endIdx);
+	BfExpression* CreateInlineAsmExpression(int startIdx, int endIdx);
+	BfInlineAsmBinding* CreateInlineAsmBinding(int startIdx, int headerEndIdx, int& outEndIdx);
+	void CreateInlineAsmHeader(BfInlineAsmStatement* asmStmt, int startIdx, int endIdx);
+	void CreateInlineAsmMemTerms(BfInlineAsmOperand* operand, int startIdx, int endIdx);
+	BfInlineAsmOperand* CreateInlineAsmOperand(int startIdx, int endIdx);
+	BfInlineAsmInstruction* CreateInlineAsmInstruction(int startIdx, int endIdx, int& outEndIdx);
+	void CreateInlineAsmBody(BfInlineAsmStatement* asmStmt, BfInlineAsmBlock* asmBlock);
 	BfInlineAsmStatement* CreateInlineAsmStatement(BfAstNode* asmNode);
 
 	void HandleBlock(BfBlock* block, bool allowEndingExpression = false);
